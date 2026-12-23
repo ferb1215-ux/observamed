@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+# =====================================================================
+#  OBS-FOTOS-REVISTA — fotos propias de la revista, hechas por ChatGPT
+#  (Codex CLI con la cuenta de ChatGPT, herramienta de imágenes).
+#  Una foto por nota del borrador → prototipo/revista/fotos/semana/<fecha>-<n>.jpg
+#  hacer-revista.py las usa antes que el banco fijo; si una falla, esa nota
+#  usa la del banco. No repite las que ya existen.
+#
+#  Uso:  obs-fotos-revista agentes/borradores/boletin-AAAA-MM-DD.md
+# =====================================================================
+import os as _os, pathlib as _pl  # OBS_ROOT: project root (env var, else this repo, else the Mac folder)
+_HERE = _pl.Path(__file__).resolve().parent
+OBS_ROOT = _os.environ.get("OBS_ROOT") or (str(_HERE.parent) if (_HERE.parent / "prototipo").is_dir() else _os.path.expanduser("~/Documents/Claude/Projects/Observamed"))
+import sys, re, pathlib, subprocess, importlib.util, importlib.machinery, tempfile
+
+RAIZ = pathlib.Path(OBS_ROOT)
+DEST = RAIZ / "prototipo/revista/fotos/semana"
+CODEX = pathlib.Path.home() / ".npm-global/bin/codex"
+
+ESTILO = (
+    "Editorial news photograph for a serious Colombian weekly magazine about medicines, drug prices and health policy. "
+    "Realistic photojournalism, natural light, shallow depth of field, horizontal 3:2 framing, contemporary Colombian or "
+    "Latin American setting, sober cool palette (blues and greys) with one warm accent, clean empty space at the top for a headline. "
+    "STRICTLY FORBIDDEN: any text, letters, numbers, logos, brand names, pharmacy or drug brands, coats of arms, flags, "
+    "real people or recognizable faces (people only from behind, hands, silhouettes or out of focus). "
+    "Before saving, inspect the image closely (boxes, screens, papers, windows, clothes, background); if it contains any text, "
+    "letter, number, logo or recognizable face, generate it again.")
+
+
+def cargar_revista():
+    loader = importlib.machinery.SourceFileLoader("revista", str(RAIZ / "portada/hacer-revista.py"))
+    mod = importlib.util.module_from_spec(importlib.util.spec_from_loader("revista", loader))
+    loader.exec_module(mod)
+    return mod
+
+
+def generar(nota, salida):
+    escena = nota["titulo"] + ". " + " ".join(nota["texto"])[:500]
+    with tempfile.TemporaryDirectory() as tmp:
+        pedido = (f"Use your image generation tool to create ONE photo that illustrates this news story (written in Spanish; "
+                  f"do not put any of its words in the image): «{escena}». Style: {ESTILO} "
+                  f"Save the final image in the current directory as foto.png and reply only with its path.")
+        r = subprocess.run([str(CODEX), "exec", "--skip-git-repo-check", "--sandbox", "workspace-write", pedido],
+                           cwd=tmp, capture_output=True, text=True, timeout=600)
+        png = pathlib.Path(tmp) / "foto.png"
+        if not png.exists():
+            print(f"  ✗ sin foto: {nota['titulo'][:60]} ({(r.stderr or r.stdout)[-200:].strip()})")
+            return False
+        # JPG de 1600 px para que el PDF no pese demasiado
+        subprocess.run(["/usr/bin/sips", "-s", "format", "jpeg", "-s", "formatOptions", "80", "-Z", "1600",
+                        str(png), "--out", str(salida)], capture_output=True)
+    return salida.exists()
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit("uso: obs-fotos-revista BORRADOR.md")
+    md = pathlib.Path(sys.argv[1])
+    fecha = re.search(r"(\d{4}-\d{2}-\d{2})", md.name).group(1)
+    _, notas = cargar_revista().leer_notas(md)
+    DEST.mkdir(parents=True, exist_ok=True)
+    hechas = 0
+    for i, nota in enumerate(notas, 1):
+        salida = DEST / f"{fecha}-{i}.jpg"
+        if salida.exists() or generar(nota, salida):
+            hechas += 1
+            print(f"  ✓ {salida.name} · {nota['titulo'][:60]}")
+    print(f"{hechas} de {len(notas)} fotos de la semana listas en {DEST}")
+    sys.exit(0 if hechas == len(notas) else 1)
+
+
+if __name__ == "__main__":
+    main()

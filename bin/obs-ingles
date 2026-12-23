@@ -1,0 +1,579 @@
+#!/usr/bin/env python3
+# =====================================================================
+#  OBS-INGLES — Arma la versión en inglés del sitio (prototipo/en/).
+#
+#  Toma las páginas en español y escribe su copia traducida en prototipo/en/,
+#  con las rutas corregidas para que imágenes y enlaces funcionen desde /en/.
+#  Solo traduce el texto que se ve (y alt, title, placeholder, aria-label,
+#  meta description/og); el código, las URL, el CSS y el JS quedan intactos.
+#
+#  Caché: agentes/traducciones/en.json (clave = hash del texto en español).
+#  Cada lunes solo se le manda a Claude (Sonnet) lo NUEVO o lo que cambió.
+#
+#  También inyecta el selector ES/EN entre <!--IDIOMA--> ... <!--/IDIOMA-->
+#  (y los hreflang entre <!--IDIOMA-HEAD--> ... <!--/IDIOMA-HEAD-->) en las
+#  páginas en español y en las inglesas. Es idempotente: si hacer-portada o
+#  cualquier otro script borra el bloque, la siguiente corrida lo vuelve a poner.
+#  Por eso va DE ÚLTIMO en obs-semanal, justo antes de obs-subir.
+#
+#  Los boletines biscom*.html (cientos de tablas) NO se traducen: las páginas
+#  inglesas enlazan a la versión en español, marcada "(in Spanish)".
+#
+#  Uso:  obs-ingles                 traduce lo que falte y arma en/
+#        obs-ingles --sin-claude    no llama a Claude; falla si falta algo en la caché
+#        obs-ingles --solo-selector solo (re)pone el selector ES/EN, sin traducir
+#  Variables: OBS_INGLES_PARALELO (llamadas simultáneas, por defecto 2)
+#             OBS_SITIO (URL pública para hreflang)
+#  Sale con 0 si todo quedó bien; con 1 y un mensaje claro si algo falló
+#  (en ese caso no escribe ninguna página a medias).
+# =====================================================================
+import os as _os, pathlib as _pl  # OBS_ROOT: project root (env var, else this repo, else the Mac folder)
+_HERE = _pl.Path(__file__).resolve().parent
+OBS_ROOT = _os.environ.get("OBS_ROOT") or (str(_HERE.parent) if (_HERE.parent / "prototipo").is_dir() else _os.path.expanduser("~/Documents/Claude/Projects/Observamed"))
+import os, sys, re, json, glob, hashlib, html, posixpath, subprocess, tempfile, shutil, threading
+from concurrent.futures import ThreadPoolExecutor
+
+HOME = os.path.expanduser("~")
+RAIZ = OBS_ROOT
+PROTO = f"{RAIZ}/prototipo"
+CACHE = f"{RAIZ}/agentes/traducciones/en.json"
+RESPALDOS = f"{RAIZ}/respaldos"
+SITIO = os.environ.get("OBS_SITIO", "https://jazzy-malasada-956fbc.netlify.app").rstrip("/")
+CLAUDE = os.environ.get("CLAUDE_BIN", "claude")
+PARALELO = int(os.environ.get("OBS_INGLES_PARALELO", "2"))
+LOTE_CHARS, LOTE_MAX = 7000, 70
+
+FIJAS = ["index.html", "sentencia.html", "glosario.html", "sistema.html", "buscador.html",
+         "boletin.html", "boletin-22.html", "boletines/index.html", "revista/index.html"]
+
+def paginas():
+    ps = list(FIJAS) + sorted(os.path.relpath(p, PROTO) for p in glob.glob(f"{PROTO}/boletines/analisis-*.html"))
+    return [p for p in ps if os.path.isfile(f"{PROTO}/{p}")]
+
+def falla(msg):
+    sys.exit(f"obs-ingles: ERROR — {msg}")
+
+# ---------------------------------------------------------------- lexer
+TAG = r"<(/?)([a-zA-Z][^\s/>]*)((?:\s+[^\s=/>]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+))?)*)\s*(/?)>"
+LEX = re.compile(r"(<!--.*?-->)|(<![^>]*>)|" + TAG, re.S)
+ATTR = re.compile(r"(\s+)([^\s=/>]+)(?:(\s*=\s*)(\"[^\"]*\"|'[^']*'|[^\s>]+))?")
+
+def lexer(s):
+    """Tokens (tipo, texto, nombre, cierre) cubriendo s byte a byte."""
+    out, i, n = [], 0, len(s)
+    while i < n:
+        m = LEX.search(s, i)
+        if not m:
+            out.append(("txt", s[i:], None, False)); break
+        if m.start() > i:
+            out.append(("txt", s[i:m.start()], None, False))
+        if m.group(1) or m.group(2):
+            out.append(("raw", m.group(0), None, False)); i = m.end(); continue
+        nombre = m.group(4).lower()
+        out.append(("tag", m.group(0), nombre, bool(m.group(3))))
+        i = m.end()
+        if nombre in ("script", "style", "textarea") and not m.group(3):
+            fin = re.compile(r"</%s\s*>" % nombre, re.I).search(s, i)
+            j = fin.start() if fin else n
+            if j > i:
+                out.append(("code", s[i:j], nombre, False))
+            i = j
+    return out
+
+def atributos(tag):
+    m = re.match(TAG, tag, re.S)
+    d = {}
+    for a in ATTR.finditer(m.group(3) or ""):
+        v = a.group(4)
+        if v is not None and v[:1] in "\"'":
+            v = v[1:-1]
+        d[a.group(2).lower()] = html.unescape(v) if v is not None else ""
+    return d
+
+def reescribir_tag(tag, fn):
+    """fn(nombre_attr, valor_crudo_sin_comillas) -> nuevo valor crudo o None (deja igual)."""
+    m = re.match(TAG, tag, re.S)
+    ini, fin = m.start(3), m.end(3)
+    def sub(a):
+        if a.group(4) is None:
+            return a.group(0)
+        v = a.group(4); q = v[:1] if v[:1] in "\"'" else ""
+        crudo = v[1:-1] if q else v
+        nuevo = fn(a.group(2).lower(), crudo, q or '"')
+        if nuevo is None or nuevo == crudo:
+            return a.group(0)
+        return a.group(1) + a.group(2) + a.group(3) + (q or '"') + nuevo + (q or '"')
+    return tag[:ini] + ATTR.sub(sub, tag[ini:fin]) + tag[fin:]
+
+def esc_attr(t, q):
+    t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return t.replace('"', "&quot;") if q == '"' else t.replace("'", "&#39;")
+
+# ---------------------------------------------------------------- rutas
+EN = set()
+SOLO_ES = []   # se llena por página: hay enlaces a páginas solo en español
+
+def arreglar(u, src):
+    """Ruta u escrita en la página src (relativa a prototipo/) -> ruta válida desde en/src."""
+    if not u or re.match(r"^(#|[a-zA-Z][a-zA-Z0-9+.-]*:|//|\$\{|/)", u):
+        return u, False
+    m = re.match(r"([^?#]*)(.*)", u, re.S)
+    ruta, resto = m.group(1), m.group(2)
+    if not ruta:
+        return u, False
+    tgt = posixpath.normpath(posixpath.join(posixpath.dirname(src), ruta))
+    if tgt.startswith(".."):
+        return u, False
+    barra = ruta.endswith("/")
+    pagina = tgt + "/index.html" if (barra or tgt == ".") else tgt
+    if tgt == ".":
+        pagina = "index.html"
+    dest = ("en/" + pagina) if pagina in EN else tgt
+    if dest.startswith("en/") and (barra or tgt == "."):
+        dest = posixpath.dirname(dest)
+    base = posixpath.dirname("en/" + src)
+    nuevo = posixpath.relpath(dest, base)
+    if barra and not nuevo.endswith("/"):
+        nuevo += "/"
+    solo_es = pagina.endswith(".html") and pagina not in EN
+    return nuevo + resto, solo_es
+
+def arreglar_css(css, src):
+    return re.sub(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)",
+                  lambda m: "url(%s%s%s)" % (m.group(1), arreglar(m.group(2), src)[0], m.group(1)), css)
+
+JS_RUTA = re.compile(r"(?<=[\"'`])((?:\.\./)*(?:img|boletines|docs|revista)/[^\"'`$\s]*|(?:\.\./)*[\w-]+\.html)")
+def arreglar_js(js, src):
+    return JS_RUTA.sub(lambda m: arreglar(m.group(1), src)[0], js)
+
+# ------------------------------------------------------------ traducción
+INLINE = {"a", "abbr", "b", "bdi", "bdo", "br", "cite", "em", "i", "mark", "q", "s", "small",
+          "span", "strong", "sub", "sup", "time", "u", "wbr", "del", "ins", "dfn"}
+VACIOS = {"br", "wbr"}
+SIN_TRADUCIR = {"code", "pre", "kbd", "samp", "var"}
+ATTR_TXT = {"alt", "title", "placeholder", "aria-label", "data-title", "data-t"}
+META_TXT = {"description", "og:title", "og:description", "og:image:alt", "twitter:title",
+            "twitter:description", "twitter:image:alt"}
+URL_ATTRS = {"href", "src", "data-image", "data-src", "poster", "action", "data-href"}
+JS_FIJAS = {"' Ver logos actuales'": "' See current logos'",
+            "' Ver propuesta de rebranding'": "' See rebranding proposal'",
+            "' publicación'": "' publication'", "' publicaciones'": "' publications'"}
+
+def clave(tipo, t):
+    return hashlib.sha1((tipo + "\0" + t).encode("utf-8")).hexdigest()[:20]
+
+def traducible(t):
+    t = t.strip()
+    if not re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñü]{2}", t):
+        return False
+    if re.fullmatch(r"(https?://|www\.)\S+|\S+@\S+\.\S+", t):
+        return False
+    if len(t) <= 7 and re.fullmatch(r"[A-Z0-9][A-Za-z0-9.&/+\-]*", t) and sum(c.isupper() for c in t) >= 2:
+        return False   # siglas sueltas: INVIMA, SISMED, CNPMyDM (SUSCRIBIRSE sí se traduce)
+    return True
+
+class Traductor:
+    def __init__(self, cache):
+        self.cache, self.faltan = cache, {}
+    def pedir(self, tipo, t):
+        """Devuelve la traducción si está en caché; si no, la anota y devuelve None."""
+        k = clave(tipo, t)
+        if k in self.cache:
+            return self.cache[k]["en"], True
+        self.faltan[k] = (tipo, t)
+        return None, False
+    def plano(self, t):
+        if not traducible(t):
+            return t
+        nucleo = t.strip()
+        en, ok = self.pedir("txt", nucleo)
+        if not ok or en is None:
+            return t
+        a = t[:len(t) - len(t.lstrip())]; z = t[len(t.rstrip()):]
+        return a + en + z
+
+PH = re.compile(r"</?t\d+/?>")
+def placeholders_ok(origen, trad):
+    if sorted(PH.findall(origen)) != sorted(PH.findall(trad)):
+        return False
+    pila = []
+    for p in PH.findall(trad):
+        if p.endswith("/>"):
+            continue
+        if p.startswith("</"):
+            if not pila or pila.pop() != p[2:-1]:
+                return False
+        else:
+            pila.append(p[1:-1])
+    return not pila
+
+def limpiar_html(t):
+    t = re.sub(r"&(?!#?\w+;)", "&amp;", t)
+    return re.sub(r"<(?!/?t\d+/?>)", "&lt;", t)
+
+# ----------------------------------------------------------- construir
+def construir(src, texto, tr):
+    """Página española -> página inglesa (string). tr: Traductor."""
+    toks = lexer(texto)
+    salida, corrida = [], []
+    pila_no = []          # etiquetas dentro de las que no se traduce
+    solo_es = [False]
+
+    def atr_fn(nombre_tag, attrs):
+        def fn(a, crudo, q):
+            if a in URL_ATTRS or (a == "content" and attrs.get("property") == "og:image"):
+                nuevo, es = arreglar(html.unescape(crudo), src)
+                if a == "href" and nombre_tag == "a" and es:
+                    solo_es[0] = True
+                return None if nuevo == html.unescape(crudo) else esc_attr(nuevo, q)
+            if a == "srcset":
+                return ", ".join(" ".join([arreglar(p.split()[0], src)[0]] + p.split()[1:])
+                                 for p in crudo.split(",") if p.strip())
+            if a == "style" and "url(" in crudo:
+                return arreglar_css(crudo, src)
+            if nombre_tag == "html" and a == "lang":
+                return "en"
+            traducir = a in ATTR_TXT or (a == "content" and nombre_tag == "meta" and
+                        (attrs.get("name") in META_TXT or attrs.get("property") in META_TXT))
+            if a == "content" and attrs.get("property") == "og:locale":
+                return "en_US"
+            if traducir and not pila_no:
+                v = html.unescape(crudo)
+                en = tr.plano(v)
+                return None if en == v else esc_attr(en, q)
+            return None
+        return fn
+
+    def tag_nuevo(tok):
+        tipo, t, nombre, cierre = tok
+        if cierre:
+            return t
+        attrs = atributos(t)
+        solo_es[0] = False
+        nt = reescribir_tag(t, atr_fn(nombre, attrs))
+        if nombre == "a" and solo_es[0] and "hreflang" not in attrs:
+            nt = re.sub(r"\s*/?>$", lambda m: ' hreflang="es"' + m.group(0), nt, count=1)
+        return nt
+
+    def crudo(x):
+        return x[4] if x[0] == "tag" else x[1]
+
+    def vaciar():
+        if not corrida:
+            return
+        items = list(corrida); corrida.clear()
+        # bordes: etiquetas al principio/fin de la corrida quedan fuera
+        a, z = 0, len(items)
+        while a < z and items[a][0] == "tag": a += 1
+        while z > a and items[z - 1][0] == "tag": z -= 1
+        salida.extend(crudo(x) for x in items[:a])
+        medio = items[a:z]
+        if medio:
+            salida.append(traducir_medio(medio))
+        salida.extend(crudo(x) for x in items[z:])
+
+    def traducir_medio(medio):
+        textos = "".join(x[1] for x in medio if x[0] == "txt")
+        if pila_no or not traducible(html.unescape(textos)):
+            return "".join(crudo(x) for x in medio)
+        if not any(x[0] == "tag" for x in medio):
+            return tr.plano(medio[0][1]) if len(medio) == 1 else tr.plano("".join(x[1] for x in medio))
+        # plantilla con marcadores <tN>
+        plantilla, mapa, pila, n, ok = [], {}, [], 0, True
+        for x in medio:
+            if x[0] == "txt":
+                plantilla.append(x[1]); continue
+            _, _orig, nombre, cierre, nuevo = x
+            if nombre in VACIOS:
+                n += 1; p = f"<t{n}/>"; mapa[p] = nuevo; plantilla.append(p)
+            elif not cierre:
+                n += 1; p = f"<t{n}>"; mapa[p] = nuevo; pila.append((nombre, n)); plantilla.append(p)
+            else:
+                if not pila or pila[-1][0] != nombre:
+                    ok = False; break
+                _, k = pila.pop(); p = f"</t{k}>"; mapa[p] = nuevo; plantilla.append(p)
+        if ok and not pila:
+            plantilla = "".join(plantilla)
+            nucleo = plantilla.strip()
+            en, hay = tr.pedir("html", nucleo)
+            if not hay:
+                return "".join(x[1] if x[0] == "txt" else x[4] for x in medio)
+            if en is not None:
+                pre = plantilla[:len(plantilla) - len(plantilla.lstrip())]
+                pos = plantilla[len(plantilla.rstrip()):]
+                return pre + PH.sub(lambda m: mapa[m.group(0)], en) + pos
+        # sin plantilla válida: texto por texto
+        return "".join(tr.plano(x[1]) if x[0] == "txt" else x[4] for x in medio)
+
+    for tok in toks:
+        tipo, t, nombre, cierre = tok
+        if tipo == "txt":
+            corrida.append(tok); continue
+        if tipo == "tag" and nombre in INLINE:
+            corrida.append(tok + (tag_nuevo(tok),)); continue
+        vaciar()
+        if tipo == "raw":
+            salida.append(t)
+        elif tipo == "code":
+            salida.append(codigo(src, t, nombre, tr, salida))
+        else:
+            if nombre in SIN_TRADUCIR or (not cierre and re.search(r'\btranslate\s*=\s*["\']?no', t)):
+                if not cierre:
+                    pila_no.append(nombre)
+            if cierre and pila_no and pila_no[-1] == nombre:
+                pila_no.pop()
+            salida.append(tag_nuevo(tok))
+    vaciar()
+    return "".join(salida)
+
+def traducir_json(obj, tr, llaves, saltar=("author", "publisher", "isPartOf", "provider")):
+    if isinstance(obj, dict):
+        return {k: (v if k in saltar else
+                    tr.plano(v) if (k in llaves and isinstance(v, str)) else traducir_json(v, tr, llaves, saltar))
+                for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [traducir_json(v, tr, llaves, saltar) for v in obj]
+    return obj
+
+def codigo(src, t, nombre, tr, salida):
+    if nombre == "style":
+        return arreglar_css(t, src)
+    if nombre == "textarea":
+        return tr.plano(t)
+    abre = salida[-1] if salida else ""
+    if "ld+json" in abre:
+        try:
+            d = json.loads(t)
+        except ValueError:
+            return t
+        d = traducir_json(d, tr, {"name", "text", "headline", "description", "alternativeHeadline"})
+        return "\n" + json.dumps(d, ensure_ascii=False) + "\n"
+    m = re.search(r"var BUSCA\s*=\s*", t)
+    if m:
+        try:
+            d, fin = json.JSONDecoder().raw_decode(t, m.end())
+            d = [dict(x, **{k: tr.plano(x[k]) for k in ("t", "s") if isinstance(x.get(k), str)}) for x in d]
+            t = t[:m.end()] + json.dumps(d, ensure_ascii=False) + t[fin:]
+        except (ValueError, TypeError):
+            pass
+    for es, en in JS_FIJAS.items():
+        t = t.replace(es, en)
+    return arreglar_js(t, src)
+
+# ---------------------------------------------------------- selector ES/EN
+RE_BLOQUE = re.compile(r"<!--IDIOMA-->.*?<!--/IDIOMA-->\n?", re.S)
+RE_HEAD = re.compile(r"<!--IDIOMA-HEAD-->.*?<!--/IDIOMA-HEAD-->\n?", re.S)
+CSS_SEL = ("<style>.obs-idioma{all:initial;position:fixed;right:20px;bottom:104px;z-index:75;display:flex;"
+           "background:#fff;border:1px solid #CBD2DC;border-radius:999px;overflow:hidden;"
+           "box-shadow:0 4px 14px rgba(11,18,32,.16);font:700 12px/1 -apple-system,BlinkMacSystemFont,"
+           "'Segoe UI',Arial,sans-serif;letter-spacing:.04em}"
+           ".obs-idioma>a,.obs-idioma>span{all:unset;display:block;padding:9px 12px;color:#374151;"
+           "font:inherit;letter-spacing:inherit;cursor:pointer}"
+           ".obs-idioma>a:hover{background:#EEF3FC}.obs-idioma>[aria-current]{background:#2A52C4;color:#fff;cursor:default}"
+           "@media(max-width:600px){.obs-idioma{right:12px;bottom:92px}}"
+           "@media print{.obs-idioma{display:none}}%s</style>")
+CSS_EN = ("a[hreflang=es]:not(:has(img)):not(.obs-idioma a)::after{content:\" (in Spanish)\";font-size:.78em;"
+          "font-weight:400;opacity:.7;white-space:nowrap}")
+
+def url_publica(p):
+    return SITIO + "/" + (p[:-len("index.html")] if p.endswith("index.html") else p)
+
+def bloques(p, idioma):
+    """(bloque_head, bloque_body) para la página p (ruta española) en el idioma dado."""
+    head = ("<!--IDIOMA-HEAD-->"
+            f'<link rel="alternate" hreflang="es" href="{url_publica(p)}"/>'
+            f'<link rel="alternate" hreflang="en" href="{url_publica("en/" + p)}"/>'
+            f'<link rel="alternate" hreflang="x-default" href="{url_publica(p)}"/>'
+            "<!--/IDIOMA-HEAD-->")
+    if idioma == "es":
+        otra = posixpath.relpath("en/" + p, posixpath.dirname(p) or ".")
+        enl = (f'<span aria-current="true" lang="es">ES</span>'
+               f'<a href="{otra}" hreflang="en" lang="en" title="Read this page in English">EN</a>')
+        css = CSS_SEL % ""
+    else:
+        otra = posixpath.relpath(p, posixpath.dirname("en/" + p))
+        enl = (f'<a href="{otra}" hreflang="es" lang="es" title="Leer esta página en español">ES</a>'
+               f'<span aria-current="true" lang="en">EN</span>')
+        css = CSS_SEL % CSS_EN
+    body = (f'<!--IDIOMA-->{css}<div class="obs-idioma" role="navigation" aria-label="Idioma / Language">{enl}</div>'
+            "<!--/IDIOMA-->")
+    return head, body
+
+def poner(texto, regex, bloque, antes):
+    if regex.search(texto):
+        return regex.sub(lambda m: bloque + ("\n" if m.group(0).endswith("\n") else ""), texto, count=1)
+    i = texto.lower().rfind(antes)
+    if i < 0:
+        return texto + bloque + "\n"
+    return texto[:i] + bloque + "\n" + texto[i:]
+
+def con_selector(texto, p, idioma):
+    h, b = bloques(p, idioma)
+    if "</head>" in texto.lower():
+        texto = poner(texto, RE_HEAD, h, "</head>")
+    return poner(texto, RE_BLOQUE, b, "</body>")
+
+def sin_selector(texto):
+    return RE_HEAD.sub("", RE_BLOQUE.sub("", texto))
+
+# ------------------------------------------------------------- Claude
+SISTEMA = """You are a professional Spanish-to-English translator for the website of Fundación Observamed STAR, a Colombian medicines observatory (drug prices, health regulation, court rulings).
+Input: a JSON object mapping ids to Spanish strings. Output: ONLY a JSON object with exactly the same ids mapping to the English translation. No commentary, no code fences.
+Rules:
+- Neutral, professional, clear English for a general international audience (journalists, researchers, patients).
+- Some strings contain placeholders like <t1>, </t1>, <t2/>. Keep every placeholder exactly once, unchanged, around the corresponding words (you may move them to follow English word order). Never add HTML.
+- Keep HTML entities (&nbsp; &amp; &quot; etc.) as entities.
+- Do NOT translate: drug/active-ingredient names, brand and company names, people's names, acronyms (INVIMA, SISMED, CNPMyDM, MiPres, EPS, IPS, ADRES, CONPES, SGSSS, BisCoM, VMI-CFN), URLs, emails, code. Keep "Observamed STAR", "Med-Informática", "BisCoM", "Fundación Observamed STAR" as is.
+- Colombian institutions: Consejo de Estado -> Council of State (Consejo de Estado); Corte Constitucional -> Constitutional Court; Ministerio de Salud y Protección Social / MinSalud -> Ministry of Health and Social Protection (MinSalud); Superintendencia Nacional de Salud -> National Health Superintendency (Supersalud); Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos -> National Commission on Medicine and Medical Device Prices (CNPMyDM); Observatorio del Medicamento -> Medicines Observatory.
+- Legal terms: sentencia -> ruling; tutela -> tutela (constitutional injunction); Ley 2386 de 2024 -> Law 2386 of 2024; Resolución 1809 de 2026 -> Resolution 1809 of 2026; Circular 22 de 2026 -> Circular 22 of 2026; Decreto -> Decree; precio máximo de venta -> maximum sale price; control directo -> direct price control; registro sanitario -> marketing authorization (registro sanitario); giro directo -> direct payment (giro directo); presupuestos máximos -> maximum budgets (presupuestos máximos); genérico -> generic.
+- Numbers: keep digits and figures exact. "billones" = trillion (10^12), "mil millones" = billion, "millones" = million. Peso amounts like "$9,6 billones" -> "COP 9.6 trillion"; in prose use English decimal/thousand separators. Dates like "14 al 20 de septiembre de 2026" -> "September 14–20, 2026".
+- If a string is already English, a proper name, or should stay unchanged, return it unchanged.
+- Preserve leading capitalization style and punctuation such as "·", "—", "→", "←", "«»" (you may use English quotes for «»)."""
+
+def llamar(lote):
+    pedido = json.dumps({f"s{i}": t for i, (_, (_, t)) in enumerate(lote)}, ensure_ascii=False, indent=0)
+    cmd = [CLAUDE, "-p", "--model", "sonnet", "--tools", "", "--no-session-persistence",
+           "--strict-mcp-config", "--system-prompt", SISTEMA]
+    r = subprocess.run(cmd, input=pedido, capture_output=True, text=True, timeout=900, cwd=tempfile.gettempdir())
+    m = re.search(r"\{.*\}", r.stdout, re.S)
+    if r.returncode != 0 or not m:
+        raise RuntimeError(f"Claude falló (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+    try:
+        d = json.loads(m.group(0))
+    except ValueError as e:
+        raise RuntimeError(f"Claude devolvió JSON inválido: {e}")
+    return {k: d.get(f"s{i}") for i, (k, _) in enumerate(lote)}
+
+def guardar_cache(cache):
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(CACHE), suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    os.replace(tmp, CACHE)
+
+def traducir_faltantes(faltan, cache, ronda, stats):
+    items = sorted(faltan.items(), key=lambda kv: kv[1][1])
+    lotes, act, tam = [], [], 0
+    for kv in items:
+        if act and (tam + len(kv[1][1]) > LOTE_CHARS or len(act) >= LOTE_MAX):
+            lotes.append(act); act, tam = [], 0
+        act.append(kv); tam += len(kv[1][1])
+    if act:
+        lotes.append(act)
+    print(f"  ronda {ronda}: {len(items)} textos nuevos en {len(lotes)} llamadas a Claude (Sonnet)", flush=True)
+    candado, errores = threading.Lock(), []
+
+    def uno(lote):
+        try:
+            res = llamar(lote)
+        except Exception as e:      # noqa: BLE001 — se reporta y se reintenta en la ronda siguiente
+            with candado:
+                errores.append(str(e)); stats["llamadas"] += 1
+            return
+        with candado:
+            stats["llamadas"] += 1
+            for k, (tipo, t) in lote:
+                en = res.get(k)
+                if not isinstance(en, str) or not en.strip():
+                    continue
+                if tipo == "html":
+                    en = limpiar_html(en.strip())
+                    if not placeholders_ok(t, en):
+                        en = None if ronda >= 2 else ""   # 1ª vez: se reintenta; 2ª: se traduce texto por texto
+                        if en == "":
+                            continue
+                else:
+                    en = en.strip()
+                cache[k] = {"es": t, "en": en}
+            guardar_cache(cache)
+            hechas = stats["llamadas"]
+        print(f"    lote {hechas}/{len(lotes)} listo", flush=True)
+
+    with ThreadPoolExecutor(max_workers=max(1, PARALELO)) as ex:
+        list(ex.map(uno, lotes))
+    return errores
+
+# ------------------------------------------------------------- principal
+def respaldar(p):
+    destino = f"{RESPALDOS}/{p.replace('/', '__')}.antes-ingles"
+    if not os.path.exists(destino):
+        os.makedirs(RESPALDOS, exist_ok=True)
+        shutil.copy2(f"{PROTO}/{p}", destino)
+
+def escribir(ruta, texto):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    if os.path.exists(ruta) and open(ruta, encoding="utf-8").read() == texto:
+        return False
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(ruta), prefix=".obs-ingles-", suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(texto)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, ruta)
+    return True
+
+def main():
+    args = set(sys.argv[1:])
+    if args - {"--sin-claude", "--solo-selector", "-h", "--help"}:
+        falla(f"opción desconocida {sorted(args)}. Uso: obs-ingles [--sin-claude|--solo-selector]")
+    if args & {"-h", "--help"}:
+        print(__doc__ or open(__file__, encoding="utf-8").read().split("import os")[0]); return
+    ps = paginas()
+    if not ps:
+        falla(f"no encontré páginas en {PROTO}")
+    EN.update(ps)
+    fuentes = {p: open(f"{PROTO}/{p}", encoding="utf-8").read() for p in ps}
+
+    resultado = {}
+    if "--solo-selector" not in args:
+        try:
+            cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
+        except ValueError as e:
+            falla(f"la caché {CACHE} está dañada ({e}); revísela o bórrela")
+        stats = {"llamadas": 0}
+        for ronda in range(1, 5):
+            tr = Traductor(cache)
+            resultado = {p: construir(p, sin_selector(t), tr) for p, t in fuentes.items()}
+            if not tr.faltan:
+                break
+            if "--sin-claude" in args:
+                falla(f"faltan {len(tr.faltan)} textos en la caché y se pidió --sin-claude")
+            if ronda == 4:
+                falla(f"después de 3 rondas Claude no tradujo {len(tr.faltan)} textos; no escribí nada. "
+                      f"Ejemplo: {next(iter(tr.faltan.values()))[1][:120]!r}")
+            errores = traducir_faltantes(tr.faltan, cache, ronda, stats)
+            for e in errores[:3]:
+                print(f"  AVISO: {e}", file=sys.stderr)
+        n_txt = sum(1 for v in cache.values() if v.get("en") is not None)
+        print(f"traducción: {len(cache)} textos en caché ({n_txt} válidos), {stats['llamadas']} llamadas a Claude")
+
+    # todo armado en memoria: ahora sí se escribe
+    cambiadas = []
+    for p in ps:
+        if p in resultado:
+            en = con_selector(resultado[p], p, "en")
+            if escribir(f"{PROTO}/en/{p}", en):
+                cambiadas.append("en/" + p)
+        es = con_selector(fuentes[p], p, "es")
+        if es != fuentes[p]:
+            respaldar(p)
+            escribir(f"{PROTO}/{p}", es)
+            cambiadas.append(p + " (selector)")
+    if "--solo-selector" not in args:
+        hechas = {f"{PROTO}/en/{p}" for p in ps}
+        for viejo in glob.glob(f"{PROTO}/en/**/*.html", recursive=True):
+            if viejo not in hechas:
+                os.remove(viejo); cambiadas.append("borrada " + os.path.relpath(viejo, PROTO))
+    print(f"páginas: {len(ps)} · cambiadas: {len(cambiadas)}")
+    for c in cambiadas:
+        print("  " + c)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        falla("interrumpido; no quedó ninguna página a medias")
+    except SystemExit:
+        raise
+    except Exception as e:   # noqa: BLE001
+        falla(f"{type(e).__name__}: {e}")

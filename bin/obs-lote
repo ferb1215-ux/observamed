@@ -1,0 +1,42 @@
+#!/bin/bash
+OBS_ROOT="${OBS_ROOT:-$(d="$(cd "$(dirname "$0")/.." && pwd)"; [ -d "$d/prototipo" ] && echo "$d" || echo "$HOME/Documents/Claude/Projects/Observamed")}"  # project root
+OBS_BIN="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+# obs-lote — procesa varias ediciones del doctor: lee tablas y arma páginas.
+# Máximo 2 agentes a la vez.
+set -u
+A="$OBS_ROOT/agentes"
+L="$A/lote"
+mkdir -p "$L"
+LISTA="${1:-$L/pendientes.txt}"
+[ -f "$LISTA" ] || { echo "no encuentro $LISTA"; exit 1; }
+
+TOTAL=$(grep -c . "$LISTA")
+echo "=== Lote: $TOTAL ediciones · 2 a la vez ==="
+date "+inicio %F %T"
+
+i=0
+while read -r U; do
+  [ -z "$U" ] && continue
+  i=$((i+1))
+  ED=$(basename "$U" .htm)
+  if [ -f "$A/tablas/$ED/tablas.json" ]; then
+    echo "[$i/$TOTAL] $ED — ya estaba, salto"
+    continue
+  fi
+  ( obs-tablas "$U" > "$L/$ED.log" 2>&1
+    if [ -f "$A/tablas/$ED/tablas.json" ]; then
+      echo "OK $ED" >> "$L/estado.txt"
+    else
+      echo "FALLO $ED" >> "$L/estado.txt"
+    fi ) &
+  echo "[$i/$TOTAL] lanzado $ED"
+  while [ "$(jobs -rp | wc -l)" -ge 2 ]; do sleep 5; done
+done < "$LISTA"
+wait
+
+echo; echo "=== armando las páginas ==="
+for D in "$A"/tablas/*/tablas.json; do
+  ED=$(basename "$(dirname "$D")")
+  obs-armar "$ED" > "$L/armar-$ED.log" 2>&1 && echo "  ✓ $ED" || echo "  ✗ $ED"
+done
+date "+fin %F %T"

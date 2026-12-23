@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""obs-buscar-edicion — decide QUÉ edición del doctor trabaja esta semana el agente.
+
+1. ¿Hay edición NUEVA? El índice BisCoM.htm del doctor no enlaza las de este año, así que se
+   calculan las direcciones: la edición N de un año es la semana ISO N (lunes a domingo), con nombre
+   BisCoM<N>de<año>_<dd>a<dd><mes><aa>.htm (o <dd><mes><dd><mes><aa> si cruza de mes).
+2. Si no hay nueva, se RESCATA del archivo: la edición más reciente del doctor que aún no está en
+   nuestro sitio (las enlazadas en su índice + las calculadas del año pasado).
+Una edición "ya está en el sitio" si tiene carpeta en agentes/tablas/ o salió en un borrador anterior.
+
+Imprime JSON: {"url": ..., "edicion": ..., "nueva": true/false}  o  {"url": null}
+"""
+import os as _os, pathlib as _pl  # OBS_ROOT: project root (env var, else this repo, else the Mac folder)
+_HERE = _pl.Path(__file__).resolve().parent
+OBS_ROOT = _os.environ.get("OBS_ROOT") or (str(_HERE.parent) if (_HERE.parent / "prototipo").is_dir() else _os.path.expanduser("~/Documents/Claude/Projects/Observamed"))
+import datetime, glob, json, os, re, urllib.request
+
+A = os.path.join(OBS_ROOT, "agentes")
+BASE = "https://www.med-informatica.net/BIS/"
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def nombre(numero, anio):
+    lunes = datetime.date.fromisocalendar(anio, numero, 1)
+    domingo = lunes + datetime.timedelta(days=6)
+    aa = f"{domingo.year % 100:02d}"
+    if lunes.month == domingo.month:
+        rango = f"{lunes.day:02d}a{domingo.day:02d}{MESES[domingo.month - 1]}{aa}"
+    else:
+        rango = f"{lunes.day:02d}{MESES[lunes.month - 1]}{domingo.day:02d}{MESES[domingo.month - 1]}{aa}"
+    return f"BisCoM{numero}de{anio}_{rango}"
+
+
+HEADERS = {"User-Agent": "curl/8.7.1", "Accept": "*/*"}   # el servidor del doctor rechaza otros (406)
+
+
+def existe(url):
+    """True/False; si el servidor falla (no es un 404) reintenta, para no dar por inexistente lo que sí está."""
+    import time, urllib.error
+    for intento in range(4):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return r.status == 200
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return False
+        except Exception:
+            pass
+        time.sleep(1.5 * (intento + 1))
+    return False
+
+
+def ya_trabajadas():
+    hechas = {os.path.basename(d).lower() for d in glob.glob(f"{A}/tablas/*")}
+    for md in glob.glob(f"{A}/borradores/*.md") + glob.glob(f"{A}/aprobados/*.md") + glob.glob(f"{A}/publicados/*.md"):
+        for m in re.findall(r"(Bis\w+?de\d{4}_[0-9a-z]+)\.htm", open(md, errors="ignore").read(), re.I):
+            hechas.add(m.lower())
+    return hechas
+
+
+def main():
+    hechas = ya_trabajadas()
+    hoy = datetime.date.today()
+    anio, semana, _ = hoy.isocalendar()
+
+    # 1. nueva: de la semana pasada hacia atrás, hasta 8 semanas
+    for atras in range(1, 9):
+        dia = hoy - datetime.timedelta(weeks=atras)
+        a, n, _ = dia.isocalendar()
+        ed = nombre(n, a)
+        if ed.lower() in hechas:
+            break                         # de aquí para atrás ya está todo trabajado
+        if existe(BASE + ed + ".htm"):
+            print(json.dumps({"url": BASE + ed + ".htm", "edicion": ed, "nueva": True}))
+            return
+
+    # 2. archivo: año por año hacia atrás (todas las semanas, con los dos nombres que ha usado el
+    #    doctor: BisCoM y BisBcm) más los enlaces de su índice; se toma la más reciente no trabajada.
+    from concurrent.futures import ThreadPoolExecutor
+    enlazadas = {}
+    try:
+        html = urllib.request.urlopen(urllib.request.Request("https://www.med-informatica.net/BisCoM.htm",
+                                      headers=HEADERS), timeout=25).read().decode("latin1")
+        for url, ed, a in re.findall(r'href="(https?://www\.med-informatica\.net/BIS/(Bis\w+?de(\d{4})_[0-9a-z]+)\.htm)', html, re.I):
+            enlazadas.setdefault(int(a), []).append((ed, url.replace("http://", "https://")))
+    except Exception:
+        pass
+
+    def numero(ed):
+        m = re.search(r"Bis\w*?(\d+)de", ed, re.I)
+        return int(m.group(1)) if m else 0
+
+    for a in range(anio, 2009, -1):
+        candidatas = list(enlazadas.get(a, []))
+        for n in range(1, 53):
+            if a == anio and n >= semana:
+                continue
+            for prefijo in ("BisCoM", "BisBcm"):
+                ed = nombre(n, a).replace("BisCoM", prefijo)
+                candidatas.append((ed, BASE + ed + ".htm"))
+        candidatas = [c for c in dict(candidatas).items() if c[0].lower() not in hechas]
+        with ThreadPoolExecutor(4) as pool:
+            vivas = [c for c, ok in zip(candidatas, pool.map(lambda c: existe(c[1]), candidatas)) if ok]
+        if vivas:
+            ed, url = max(vivas, key=lambda c: numero(c[0]))
+            print(json.dumps({"url": url, "edicion": ed, "nueva": False}))
+            return
+    print(json.dumps({"url": None}))
+
+
+if __name__ == "__main__":
+    main()

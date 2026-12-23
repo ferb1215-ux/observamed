@@ -1,0 +1,134 @@
+#!/bin/bash
+OBS_ROOT="${OBS_ROOT:-$(d="$(cd "$(dirname "$0")/.." && pwd)"; [ -d "$d/prototipo" ] && echo "$d" || echo "$HOME/Documents/Claude/Projects/Observamed")}"  # project root
+OBS_BIN="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+# =====================================================================
+#  OBS-INFOGRAFIA — Hace UNA infografía horizontal (PNG 1920x1080, tipo hoja
+#  resumen) de un boletín y la pone arriba en la(s) página(s) de ese boletín.
+#
+#  Uso:  obs-infografia <EDICION o slug>         ej. BisCoM38de2026_14a20sep26
+#                                                    bisbcm11de2019-11a17mar19
+#                                                    analisis-res2445de2026
+#        obs-infografia <slug> --solo-insertar   vuelve a poner el bloque con la PNG ya hecha
+#                                                (p. ej. después de que obs-armar regeneró la página)
+#  Todos los boletines (después del piloto; ~30 s–2 min c/u, Sonnet):
+#        ls $OBS_ROOT/prototipo/boletines/*.html \
+#          | sed -E 's#.*/##; s/(-[0-9]+)?\.html$//' | grep -v '^index$' | sort -u \
+#          | while read s; do obs-infografia "$s"; done
+#
+#  Cómo trabaja:
+#   1. infografia.py fuente: junta el texto del boletín (páginas, tablas.json, material y PDF
+#      del doctor con OCR) en agentes/infografias/fuentes/<slug>.txt
+#   2. Claude (sonnet, sin web) escribe el contenido como JSON: título, contexto y 2–5 paneles
+#      de tipos fijos (list, pros_cons, table, timeline, figures, recommendations)
+#   3. infografia.py validar: TODA cifra (número, fecha, %, pesos) debe estar literal en la
+#      fuente; lo que no, se cae (y si es el título o la cifra central, se cae la hoja entera)
+#   4. infografia.py render: HTML con iconos propios -> Chrome headless -> PNG; si no cabe,
+#      achica la letra un paso; si nunca cabe, falla
+#   5. infografia.py insertar: bloque <!--INFOGRAFIA-->…<!--/INFOGRAFIA--> en cada página
+#      (idempotente; respaldo en respaldos/<pagina>.antes-infografia-<fecha>)
+#  Deja: agentes/infografias/<slug>.json (contenido verificado, rechazos, tiempos)
+#        prototipo/boletines/img/infografia/<slug>.png
+#  Escribe en prototipo/ solo con el turno (agentes/.turno). No publica nada.
+# =====================================================================
+set -u
+export PATH="$OBS_BIN:$HOME/.local/bin:$PATH"
+P="$OBS_ROOT"
+D="$P/agentes/infografias"
+PY="$D/infografia.py"
+LOG="$D/infografias.log"
+MODELO="sonnet"
+ARG="${1:-}"
+[ -z "$ARG" ] && { echo "uso: obs-infografia <EDICION o slug> [--solo-insertar]"; exit 1; }
+SLUG=$(basename "$ARG" .html | tr 'A-Z_' 'a-z-')
+OUT="$P/prototipo/boletines/img/infografia/$SLUG.png"
+mkdir -p "$D/fuentes" "$(dirname "$OUT")"
+log() { echo "[$(date '+%F %T')] $SLUG: $*" >> "$LOG"; }
+
+source "$OBS_BIN/obs-turno.sh"
+
+if [ "${2:-}" = "--solo-insertar" ]; then
+  tomar_turno "obs-infografia $SLUG" || exit 1
+  python3 "$PY" insertar "$SLUG" 2>&1 | tee -a "$LOG"; R=${PIPESTATUS[0]}
+  soltar_turno; exit $R
+fi
+
+log "inicio"
+python3 "$PY" fuente "$SLUG" >> "$LOG" 2>&1 || { echo "❌ no pude armar la fuente de $SLUG (ver $LOG)"; log "falla fuente"; exit 1; }
+TITULO=$(python3 -c "import json;print(json.load(open('$D/fuentes/$SLUG.info.json'))['titulo_pagina'])")
+ETQ=$(python3 -c "import json;print(json.load(open('$D/fuentes/$SLUG.info.json'))['etiqueta'])")
+CRUDO="$D/$SLUG.crudo.json"
+rm -f "$CRUDO"
+echo "Infografía de $ETQ — «${TITULO}» (toma 1–3 minutos)…"
+
+PROMPT="
+Eres el editor de infografías del Boletín de Observamed STAR (Dr. Óscar Iván Andía Salazar, Observatorio
+del Medicamento, Colombia). Vas a resumir UN boletín en UNA hoja horizontal densa e informativa, como una
+hoja resumen de NotebookLM: título grande, una línea de contexto y de 2 a 5 paneles con títulos.
+
+LEE con Read: $D/fuentes/$SLUG.txt   (el boletín: es la ÚNICA fuente de cifras)
+Contexto opcional de redacción (NO es fuente de cifras): $D/fuentes/$SLUG.contexto.txt
+Boletín: $ETQ — «${TITULO}»
+
+REGLAS (se verifican con un programa; lo que no cumpla se borra de la hoja):
+1. Cada número, fecha, porcentaje o valor en pesos debe aparecer LITERALMENTE en $SLUG.txt
+   (cópialo tal cual: '14,8 billones', '1.012 millones', '7,43%', '19 de junio de 2026'). Nada redondeado,
+   nada calculado por ti (no sumes, no restes, no saques porcentajes). Si dudas de una cifra, no la pongas.
+2. Sin inferencias propias ni tendencias que el texto no dice. Tercera persona, sobrio, español neutro y simple.
+   Prohibido: 'estafa', 'deberían', 'año tras año', 'sin pausa'. No menciones Gemini ni NotebookLM.
+3. Habla de lo que trata ESTE boletín (su tema central y sus hallazgos), no de la cinta de la sentencia ni del sitio.
+4. Densa pero legible: título <= 95 caracteres; contexto <= 240; títulos de ítem <= 55; texto de ítem <= 150
+   (1–2 líneas). Entre 3 y 5 ítems por panel. En total, entre 12 y 20 ítems/filas en la hoja.
+   No repitas la misma cifra o el mismo hecho en dos lugares (la cifra central no vuelve a salir en los paneles).
+5. Escoge los paneles que mejor cuenten ESTE boletín (no uses todos los tipos):
+   - list: puntos clave con icono            - pros_cons: fortalezas vs debilidades (análisis normativos)
+   - table: hasta 6 filas x 4 columnas, celdas <= 38 caracteres (datos de una tabla del boletín)
+   - timeline: fechas/hitos en orden           - figures: 3 a 6 cifras grandes (valor <= 16 caracteres)
+   - recommendations: qué propone o pide el boletín/el doctor
+   Usa 'table' o 'figures' si el boletín tiene datos; 'pros_cons' si el material los plantea.
+6. Iconos (campo icono), SOLO estos: law money bank hospital pill warning check cross calendar chart people
+   shield scale document clock factory globe search trend_up trend_down lightbulb lock receipt heart flask
+   target building link
+
+Escribe con Write SOLO el archivo $CRUDO, JSON válido (UTF-8), con esta forma:
+{
+ \"titulo\": \"…\",
+ \"contexto\": \"una línea: qué es, quién lo expide o analiza, de qué trata\",
+ \"cifra_central\": {\"valor\": \"7,43%\", \"texto\": \"qué es esa cifra, <= 70 caracteres\"},   (opcional: omítelo si no hay una cifra clave)
+ \"fuente\": \"documento de origen, p. ej. Boletín BisCoM 38 de 2026 · Dr. Óscar Iván Andía Salazar\",
+ \"paneles\": [
+  {\"tipo\": \"list\", \"titulo\": \"Marco general\", \"items\": [{\"icono\": \"law\", \"titulo\": \"…\", \"texto\": \"…\"}]},
+  {\"tipo\": \"pros_cons\", \"titulo\": \"Fortalezas vs debilidades\", \"titulo_pros\": \"Fortalezas\", \"titulo_contras\": \"Debilidades\",
+   \"pros\": [{\"icono\": \"check\", \"titulo\": \"…\", \"texto\": \"…\"}], \"contras\": [{\"icono\": \"warning\", \"titulo\": \"…\", \"texto\": \"…\"}]},
+  {\"tipo\": \"table\", \"titulo\": \"…\", \"columnas\": [\"…\"], \"filas\": [[\"…\"]], \"nota\": \"opcional, fuente de la tabla\"},
+  {\"tipo\": \"timeline\", \"titulo\": \"…\", \"items\": [{\"fecha\": \"19 jun 2026\", \"icono\": \"calendar\", \"titulo\": \"…\", \"texto\": \"…\"}]},
+  {\"tipo\": \"figures\", \"titulo\": \"…\", \"items\": [{\"valor\": \"119\", \"icono\": \"chart\", \"titulo\": \"…\", \"texto\": \"…\"}]},
+  {\"tipo\": \"recommendations\", \"titulo\": \"Lo que propone el boletín\", \"items\": [{\"icono\": \"lightbulb\", \"titulo\": \"…\", \"texto\": \"…\"}]}
+ ]
+}
+Orden de los paneles: los primeros van en la columna izquierda y los últimos en la derecha.
+No escribas ningún otro archivo. No uses Bash.
+"
+T0=$(date +%s)
+printf '%s' "$PROMPT" | claude -p --model "$MODELO" --allowedTools "Read,Write" >> "$LOG" 2>&1
+T1=$(date +%s)
+log "claude ($MODELO) $((T1 - T0)) s"
+[ -s "$CRUDO" ] || { echo "❌ el agente no dejó $CRUDO (ver $LOG)"; log "falla: sin JSON"; exit 1; }
+
+python3 "$PY" validar "$SLUG" 2>&1 | tee -a "$LOG"
+[ "${PIPESTATUS[0]}" = 0 ] || { log "falla: verificación"; exit 1; }
+python3 - "$D/$SLUG.json" "$MODELO" "$((T1 - T0))" <<'PY'
+import json, sys, time
+f, m, s = sys.argv[1], sys.argv[2], int(sys.argv[3])
+d = json.load(open(f)); d["modelo"] = m; d["segundos_claude"] = s; d["hecha"] = time.strftime("%Y-%m-%d %H:%M")
+json.dump(d, open(f, "w"), ensure_ascii=False, indent=1)
+PY
+
+# ---- escribir en el sitio: con el turno ----
+tomar_turno "obs-infografia $SLUG" || exit 1
+python3 "$PY" render "$SLUG" "$OUT" 2>&1 | tee -a "$LOG"
+if [ "${PIPESTATUS[0]}" != 0 ]; then soltar_turno; log "falla: render"; exit 1; fi
+python3 "$PY" insertar "$SLUG" 2>&1 | tee -a "$LOG"
+R=${PIPESTATUS[0]}
+soltar_turno
+log "fin (estado $R, total $(( $(date +%s) - T0 )) s)"
+exit $R

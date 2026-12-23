@@ -1,0 +1,81 @@
+#!/bin/bash
+OBS_ROOT="${OBS_ROOT:-$(d="$(cd "$(dirname "$0")/.." && pwd)"; [ -d "$d/prototipo" ] && echo "$d" || echo "$HOME/Documents/Claude/Projects/Observamed")}"  # project root
+OBS_BIN="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+# =====================================================================
+#  OBS-GRAFICAS — Hace las 2 a 4 gráficas clave de UNA edición, con
+#  cifras textuales de su tablas.json, y las revisa antes de aceptarlas.
+#
+#  Uso:  obs-graficas <EDICION>        (ej. BisCoM39de2026_21a27sep26)
+#  Lee:  agentes/tablas/<EDICION>/tablas.json   (lo deja obs-tablas)
+#  Deja: agentes/graficos/<slug>.json + prototipo/boletines/img/graf/<slug>-gN.png
+#  Solo escribe archivos de SU edición. Respeta el turno (agentes/.turno).
+# =====================================================================
+set -u
+export PATH="$OBS_BIN:$HOME/.local/bin:$PATH"
+P="$OBS_ROOT"
+A="$P/agentes"
+ED="${1:-}"
+[ -z "$ED" ] && { echo "uso: obs-graficas <EDICION>"; exit 1; }
+SLUG=$(echo "$ED" | tr 'A-Z_' 'a-z-')
+JSON="$A/tablas/$ED/tablas.json"
+[ -f "$JSON" ] || { echo "❌ no existe $JSON — primero obs-tablas"; exit 1; }
+MAN="$A/graficos/$SLUG.json"
+GDIR="$P/prototipo/boletines/img/graf"
+mkdir -p "$A/graficos" "$GDIR"
+LOG="$A/graficas.log"
+
+# ---- turno: un solo agente escribiendo a la vez ----
+source "$OBS_BIN/obs-turno.sh"
+tomar_turno "obs-graficas $ED" || exit 1
+
+N=$(echo "$ED" | sed -E 's/^BisCoM([0-9]+)de([0-9]{4}).*/BisCoM \1 de \2/')
+echo "[$(date '+%F %T')] gráficas de $ED" >> "$LOG"
+echo "Haciendo las gráficas de $N — toma unos minutos."
+PROMPT="
+Eres el diseñador de datos del Boletín BisCoM (Observamed STAR, Dr. Óscar Andía).
+Haz entre 2 y 4 gráficas claras para la edición $ED con datos de: $JSON
+(léelo con python3; campos: titulo_edicion, intro, tablas[] con titulo, columnas, filas, demuestra).
+
+REGLAS:
+1. Cada cifra de cada gráfica debe aparecer LITERALMENTE en ese JSON. Nada inventado, nada redondeado.
+2. Nada de tendencias que el dato no prueba: prohibido 'cada año', 'año tras año', 'sin pausa',
+   'constante', 'sostenido', 'creciente' salvo que la serie completa año por año esté en la gráfica.
+3. Titular = el hallazgo en una frase (máx 90 caracteres). Antetítulo = '$N · <tema>'.
+   'Qué significa' = una frase simple para alguien que no es experto. Fuente = tabla o documento · $N.
+4. Nada de inferencias propias (ej. 'deberían mostrar…'). Tercera persona, sobrio. No usar 'estafa'.
+5. Barras: máx 6, etiquetas de máx 28 caracteres, nombres cortos sin códigos.
+
+Herramienta (Bash): obs-grafico \"<spec>\" <salida.png> \"<Titular>\" \"<Antetítulo>\" \"<Qué significa>\" \"<Fuente>\"
+Specs: 'cifra | N :: texto' · 'contra | rót izq :: valor :: rót der :: valor :: remate' ·
+       'barras | et :: valor || et :: valor ...' · 'linea | fecha :: texto || ...'
+Salidas: $GDIR/$SLUG-g1.png, -g2.png … (g1 = hallazgo central). Mira cada PNG con Read; si algo se corta, corrígelo.
+Escribe el manifiesto con Write en $MAN :
+{\"edicion\":\"$ED\",\"graficos\":[{\"archivo\":\"img/graf/$SLUG-g1.png\",\"titular\":\"…\",\"antetitulo\":\"…\",
+ \"que_significa\":\"…\",\"fuente\":\"…\",\"spec\":\"…\",\"evidencia\":[\"cita textual del JSON con cada cifra\"]}]}
+No toques ningún otro archivo.
+"
+printf '%s' "$PROMPT" | claude -p --model sonnet --allowedTools "Bash,Read,Write" >> "$LOG" 2>&1
+
+# ---- revisión automática: lo que no pase, se cae ----
+python3 - "$MAN" "$JSON" <<'PY'
+import json, re, sys
+man, src = sys.argv[1], sys.argv[2]
+try: d = json.load(open(man))
+except Exception: print("❌ el agente no dejó manifiesto"); sys.exit(1)
+fuente = open(src, encoding="utf-8").read()
+prohibidas = re.compile(r"cada año|año tras año|sin pausa|constante|sostenid|creciente|estafa|deberían", re.I)
+buenas, malas = [], []
+for g in d.get("graficos", []):
+    nums = re.findall(r"\d[\d.,]*\d|\d", g.get("spec", "") + " " + g.get("titular", ""))
+    faltan = [n for n in nums if len(n) > 1 and n not in fuente]
+    frase = prohibidas.search(g.get("titular", "") + " " + g.get("que_significa", ""))
+    if faltan or frase:
+        malas.append((g["archivo"], faltan[:4], frase.group(0) if frase else ""))
+    else:
+        buenas.append(g)
+d["graficos"] = buenas
+json.dump(d, open(man, "w"), ensure_ascii=False, indent=1)
+for a, f, w in malas: print(f"  ✗ descartada {a}: cifras no encontradas {f} {('· frase: ' + w) if w else ''}")
+print(f"✅ {len(buenas)} gráficas aprobadas · {len(malas)} descartadas")
+PY
+soltar_turno

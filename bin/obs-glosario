@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+# =====================================================================
+#  OBS-GLOSARIO — Arma la página del glosario desde glosario.json
+#  Uso:  obs-glosario
+# =====================================================================
+import os as _os, pathlib as _pl  # OBS_ROOT: project root (env var, else this repo, else the Mac folder)
+_HERE = _pl.Path(__file__).resolve().parent
+OBS_ROOT = _os.environ.get("OBS_ROOT") or (str(_HERE.parent) if (_HERE.parent / "prototipo").is_dir() else _os.path.expanduser("~/Documents/Claude/Projects/Observamed"))
+import os, sys, json, html, unicodedata, subprocess
+sys.path.insert(0, os.path.join(OBS_ROOT, "portada"))
+from glosario_terminos import slug as ancla   # glosario.html#t-<sigla>: la revista enlaza aquí
+
+HOME=os.path.expanduser("~")
+A=f"{OBS_ROOT}/agentes"
+SAL=_os.path.join(OBS_ROOT, "prototipo")
+d=json.load(open(f"{A}/glosario.json",encoding="utf-8"))
+
+def sin(t):
+    return unicodedata.normalize("NFD",t).encode("ascii","ignore").decode().lower()
+
+chips=['<button class="ch on" data-g="">Todos</button>']
+tarjetas=[]
+for g in d["grupos"]:
+    chips.append(f'<button class="ch" data-g="{html.escape(g["nombre"])}">'
+                 f'<i style="background:{g["color"]}"></i>{html.escape(g["nombre"])}</button>')
+    for t in g["terminos"]:
+        busca=sin(" ".join([t["sigla"],t["nombre"],t["que"],t["porque"],t.get("tambien","")]))
+        alias=(f'<div class="alias">También aparece como: <b>{html.escape(t["tambien"])}</b></div>'
+               if t.get("tambien") else "")
+        tarjetas.append(f"""<article class="term" id="{ancla(t['sigla'])}" data-g="{html.escape(g['nombre'])}" data-b="{html.escape(busca)}">
+  <div class="cab"><span class="sig" style="background:{g['color']}">{html.escape(t['sigla'])}</span>
+    <span class="grp" style="color:{g['color']}">{html.escape(g['nombre'])}</span></div>
+  <h3>{html.escape(t['nombre'])}</h3>
+  <p class="que">{html.escape(t['que'])}</p>
+  <div class="por"><b>Por qué importa.</b> {html.escape(t['porque'])}</div>
+  {alias}
+</article>""")
+
+total=sum(len(g["terminos"]) for g in d["grupos"])
+PAG=f"""<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Glosario — Entender las palabras del Observatorio del Medicamento</title>
+<meta name="description" content="Qué significan CUM, PreMaxRef, PRA, SISMED, CNPMyDM y los demás términos que aparecen en los boletines del Observatorio del Medicamento."/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"/>
+<style>
+:root{{--azul-oscuro:#2A52C4;--azul-rey:#3B7AE0;--turquesa:#00A3C4;--gris-medio:#E4E7EC;
+--gris-borde:#DDE2EA;--text-dark:#111827;--text-med:#374151;--text-light:#6B7280}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#F7FAFF;
+color:var(--text-dark);line-height:1.7}}
+nav{{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:#fff;
+border-bottom:1px solid var(--gris-medio);position:sticky;top:0;z-index:20}}
+nav img{{height:44px}} nav a{{color:var(--text-med);text-decoration:none;font-weight:700;font-size:.9rem}}
+header{{padding:44px 22px 10px;text-align:center;
+background:radial-gradient(800px 380px at 50% -20%,rgba(0,163,196,.10),transparent 62%),#F7FAFF}}
+.k{{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:900;letter-spacing:.14em;
+text-transform:uppercase;color:var(--azul-oscuro);margin-bottom:12px}}
+.k::before{{content:'';width:22px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--azul-rey),var(--turquesa))}}
+h1{{font-size:clamp(1.8rem,4.2vw,2.7rem);font-weight:900;letter-spacing:-1.2px;margin-bottom:10px}}
+header p{{color:var(--text-med);max-width:620px;margin:0 auto;font-size:1.03rem}}
+main{{max-width:1080px;margin:0 auto;padding:26px 22px 70px}}
+.buscar{{position:sticky;top:73px;z-index:15;background:#F7FAFF;padding:14px 0 10px}}
+#q{{width:100%;border:2px solid var(--gris-borde);border-radius:14px;padding:13px 16px;font-size:1rem;
+font-family:inherit;outline:0;background:#fff;transition:border-color .2s,box-shadow .2s}}
+#q:focus{{border-color:var(--azul-rey);box-shadow:0 0 0 4px rgba(59,122,224,.13)}}
+.chips{{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}}
+.ch{{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--gris-borde);background:#fff;
+color:var(--text-med);font-family:inherit;font-size:.82rem;font-weight:800;padding:7px 14px;
+border-radius:99px;cursor:pointer;transition:all .18s}}
+.ch i{{width:8px;height:8px;border-radius:99px}}
+.ch:hover{{border-color:var(--azul-rey)}}
+.ch.on{{background:var(--text-dark);border-color:var(--text-dark);color:#fff}}
+.ch.on i{{background:#fff!important}}
+.rejilla{{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:15px;margin-top:8px}}
+.term{{background:#fff;border:1px solid var(--gris-medio);border-radius:18px;padding:20px 22px;
+box-shadow:0 2px 12px rgba(42,82,196,.06);transition:transform .2s,box-shadow .2s}}
+.term:hover{{transform:translateY(-3px);box-shadow:0 8px 26px rgba(42,82,196,.12)}}
+.term:target{{outline:3px solid #F4BC3F;outline-offset:3px;box-shadow:0 10px 30px rgba(42,82,196,.22)}}
+.term{{scroll-margin-top:190px}}
+.cab{{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}}
+.sig{{color:#fff;font-weight:900;font-size:.82rem;letter-spacing:.02em;padding:5px 13px;border-radius:99px}}
+.grp{{font-size:.64rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase}}
+.term h3{{font-size:1.02rem;font-weight:800;letter-spacing:-.3px;line-height:1.3;margin-bottom:8px}}
+.que{{color:var(--text-med);font-size:.93rem;text-align:justify;hyphens:auto;margin-bottom:12px}}
+.por{{background:#F7FAFF;border-left:3px solid var(--azul-rey);border-radius:0 10px 10px 0;
+padding:10px 14px;font-size:.88rem;color:var(--text-med);text-align:justify;hyphens:auto}}
+.por b{{color:var(--azul-oscuro)}}
+.alias{{margin-top:10px;font-size:.8rem;color:var(--text-light)}}
+.alias b{{color:var(--text-med)}}
+#vacio{{display:none;text-align:center;color:var(--text-light);padding:40px 0}}
+footer{{text-align:center;color:var(--text-light);font-size:.8rem;padding:26px;border-top:1px solid var(--gris-medio)}}
+</style></head><body>
+<nav><a href="index.html"><img src="img/marca.svg" alt="Observamed STAR"/></a>
+<a href="boletines/index.html">Boletín de la Salud →</a></nav>
+<header>
+  <div class="k">Glosario</div>
+  <h1>Las palabras del observatorio,<br/>explicadas</h1>
+  <p>Los boletines usan términos técnicos que no todo el mundo tiene por qué conocer.
+  Aquí están los {total}, con lo que significan y por qué importan.</p>
+</header>
+<main>
+  <div class="buscar">
+    <input id="q" type="search" placeholder="Buscar un término: CUM, precio, SISMED, genérico…"/>
+    <div class="chips">{''.join(chips)}</div>
+  </div>
+  <div class="rejilla" id="lista">{''.join(tarjetas)}</div>
+  <p id="vacio">Ningún término coincide con la búsqueda.</p>
+</main>
+<footer>Fundación Observamed STAR · Observatorio del Medicamento «Samay Tatiana Andia Rey»</footer>
+<script>
+(function(){{
+  var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.ch')),
+      terms=[].slice.call(document.querySelectorAll('.term')), grupo='';
+  function aplica(){{
+    var t=(q.value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase(), v=0;
+    terms.forEach(function(el){{
+      var ok=(!grupo||el.dataset.g===grupo)&&(!t||el.dataset.b.indexOf(t)>-1);
+      el.style.display=ok?'':'none'; if(ok)v++;
+    }});
+    document.getElementById('vacio').style.display=v?'none':'block';
+  }}
+  q.addEventListener('input',aplica);
+  chips.forEach(function(c){{c.addEventListener('click',function(){{
+    chips.forEach(function(x){{x.classList.remove('on')}}); c.classList.add('on');
+    grupo=c.dataset.g; aplica();
+  }})}});
+}})();
+</script>
+</body></html>"""
+# Si la página ya existe, solo se cambian los términos (chips, tarjetas, conteo y estilo del ancla):
+# el encabezado, la franja de aliados y el menú del celular los ponen otros scripts y se conservan.
+import re
+_ruta = f"{SAL}/glosario.html"
+if os.path.exists(_ruta):
+    _pag = open(_ruta, encoding="utf-8").read()
+    _pag, n1 = re.subn(r'<div class="chips">.*?</div>', lambda m: f'<div class="chips">{"".join(chips)}</div>', _pag, count=1, flags=re.S)
+    _pag, n2 = re.subn(r'<div class="rejilla" id="lista">.*?</div>(\s*<p id="vacio">)',
+                       lambda m: f'<div class="rejilla" id="lista">{"".join(tarjetas)}</div>' + m.group(1), _pag, count=1, flags=re.S)
+    _pag = re.sub(r"Aquí están los \d+", f"Aquí están los {total}", _pag)
+    if ".term:target" not in _pag:
+        _pag = _pag.replace("</style>", ".term:target{outline:3px solid #F4BC3F;outline-offset:3px;box-shadow:0 10px 30px rgba(42,82,196,.22)}\n.term{scroll-margin-top:190px}\n</style>", 1)
+    if n1 != 1 or n2 != 1:
+        sys.exit("glosario.html no tiene la estructura esperada; no lo toqué")
+    PAG = _pag
+open(_ruta,"w",encoding="utf-8").write(PAG)
+print(f"  ✓ glosario.html · {total} términos en {len(d['grupos'])} grupos")
+if not os.environ.get("OBS_AUTO"): subprocess.run(["open", f"{SAL}/glosario.html"])

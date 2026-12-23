@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# Vista previa de un boletín markdown con etiquetas de color por tipo.
+import os as _os, pathlib as _pl  # OBS_ROOT: project root (env var, else this repo, else the Mac folder)
+_HERE = _pl.Path(__file__).resolve().parent
+OBS_ROOT = _os.environ.get("OBS_ROOT") or (str(_HERE.parent) if (_HERE.parent / "prototipo").is_dir() else _os.path.expanduser("~/Documents/Claude/Projects/Observamed"))
+import sys, os, re, html, subprocess
+if len(sys.argv) < 2: sys.exit("uso: obs-vista archivo.md")
+src = sys.argv[1]
+md = open(src, encoding="utf-8").read()
+
+TIPOS = {  # etiqueta → (color texto, fondo, borde)
+ "Noticia":       ("#1D4ED8", "#EFF6FF", "#BFDBFE"),
+ "Investigación": ("#6D28D9", "#F5F3FF", "#DDD6FE"),
+ "Alerta":        ("#B91C1C", "#FEF2F2", "#FECACA"),
+ "Regulación":    ("#B45309", "#FFFBEB", "#FDE68A"),
+}
+
+def enlaces(t):
+    t = re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'<a href="\2" target="_blank">\1</a>', t)
+    return re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
+
+out, parr = [], []
+def cierra():
+    if parr:
+        out.append("<p>"+enlaces(" ".join(parr))+"</p>"); parr.clear()
+
+for ln in md.splitlines():
+    s = ln.strip()
+    m = re.match(r'^Tipo:\s*(Noticia|Investigación|Alerta|Regulación)\s*$', s)
+    if s.startswith("# "):   cierra(); out.append("<h1>"+html.escape(s[2:])+"</h1>")
+    elif s.startswith("## "): cierra(); out.append("<h2>"+html.escape(s[3:])+"</h2>")
+    elif m:
+        cierra(); c,f,b = TIPOS[m.group(1)]
+        out.append(f'<span class="tipo" style="color:{c};background:{f};border-color:{b}">{m.group(1)}</span>')
+    elif s.startswith("Temas:"):
+        cierra(); out.append('<div class="temas">'+html.escape(s[6:]).strip()+"</div>")
+    elif s.startswith("Fuente:"):
+        cierra(); out.append('<div class="fuente">◈ Fuente: '+enlaces(html.escape(s[7:]))+"</div>")
+    elif s.startswith("> "):  cierra(); out.append('<div class="aviso">'+html.escape(s[2:])+"</div>")
+    elif not s:               cierra()
+    else:                     parr.append(s)
+cierra()
+
+out2 = out
+
+pagina = """<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vista previa — Boletín de la Salud</title><style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;max-width:760px;
+margin:0 auto;padding:34px 22px;color:#111827;line-height:1.65;background:#F7FAFF}
+h1{font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.2;
+border-bottom:3px solid #3B7AE0;padding-bottom:12px}
+h2{font-size:17px;font-weight:800;margin:28px 0 4px;color:#111827}
+p{color:#374151;margin:6px 0 8px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+a{color:#3B7AE0}
+.tipo{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:1.2px;
+text-transform:uppercase;padding:3px 11px;border-radius:99px;border:1px solid;margin:2px 0 4px}
+.fuente{font-size:13px;color:#6B7280;font-weight:600;border-left:3px solid #E4E7EC;
+padding-left:10px;margin:2px 0 4px}
+.fuente a{font-weight:800}
+.temas{font-size:11.5px;color:#9CA3AF;font-weight:700;letter-spacing:.3px;margin:0 0 4px}
+.aviso{background:#FFFBEB;border:1px solid #FCD9A0;color:#B45309;font-weight:700;
+font-size:13px;padding:10px 14px;border-radius:10px;margin:14px 0}
+</style></head><body>""" + "\n".join(out2) + "</body></html>"
+
+dest = os.path.splitext(src)[0] + ".html"
+open(dest, "w", encoding="utf-8").write(pagina)
+subprocess.run(["open", dest])
+print(dest)

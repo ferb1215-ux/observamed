@@ -1,0 +1,5 @@
+# The public site lives in prototipo/. If this repo is still linked to Netlify,
+# this keeps publishing only the site (not portada/, agentes/ or bin/).
+[build]
+  publish = "prototipo"
+  command = ""

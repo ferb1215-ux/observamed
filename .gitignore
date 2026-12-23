@@ -1,0 +1,40 @@
+# Private or internal material: never in this public repo
+cotizacion/
+reuniones/
+brochures/
+entregas/
+respaldos/
+migracion-windows/
+instagram/
+odd/
+/OBSERVAMED-TODO.md
+/RESUMEN-*.md
+/CONTEXTO-*.md
+agentes/borradores/
+agentes/aprobados/
+agentes/publicados/
+agentes/descartado*/
+agentes/estudios/
+agentes/lote/
+agentes/tablas/
+agentes/infografias/
+agentes/pendientes.txt
+agentes/solicitudes-al-equipo.txt
+agentes/envio-grupo-*.json
+agentes/*.log
+agentes/.turno*
+# WhatsApp, Tails, e-mail and secrets
+*wa-outbox*
+*tails*
+*.env
+.env*
+*token*
+*secret*
+*.pem
+*.key
+# Build leftovers
+__pycache__/
+*.pyc
+.DS_Store
+.laminas/
+prototipo/revista/*-borrador.pdf

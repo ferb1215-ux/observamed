@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# =====================================================================
+#  OBS-GLOSARIO-NUEVOS — antes de cada revista: busca en las notas las siglas,
+#  marcas y palabras técnicas que la gente del común no conoce y que todavía no
+#  están en el glosario; Claude (Sonnet) escribe su explicación sencilla y se
+#  agregan a agentes/glosario.json. Luego regenera glosario.html (obs-glosario).
+#  La revista enlaza cada término a su tarjeta (portada/glosario_terminos.py).
+#
+#  Uso:  obs-glosario-nuevos agentes/borradores/boletin-AAAA-MM-DD.md
+# =====================================================================
+import os as _os, pathlib as _pl  # OBS_ROOT: project root (env var, else this repo, else the Mac folder)
+_HERE = _pl.Path(__file__).resolve().parent
+OBS_ROOT = _os.environ.get("OBS_ROOT") or (str(_HERE.parent) if (_HERE.parent / "prototipo").is_dir() else _os.path.expanduser("~/Documents/Claude/Projects/Observamed"))
+import json, os, re, subprocess, sys, pathlib, importlib.util, importlib.machinery
+
+RAIZ = pathlib.Path(OBS_ROOT)
+sys.path.insert(0, str(RAIZ / "portada"))
+import glosario_terminos as GT  # noqa: E402
+
+CLAUDE = os.environ.get("CLAUDE_BIN", "claude")
+
+
+def notas_de(md):
+    loader = importlib.machinery.SourceFileLoader("revista", str(RAIZ / "portada/hacer-revista.py"))
+    mod = importlib.util.module_from_spec(importlib.util.spec_from_loader("revista", loader))
+    loader.exec_module(mod)
+    _, notas = mod.leer_notas(pathlib.Path(md))
+    return "\n\n".join(n["titulo"] + "\n" + " ".join(n["texto"]) for n in notas)
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit("uso: obs-glosario-nuevos BORRADOR.md")
+    texto = notas_de(sys.argv[1])
+    datos = json.loads(GT.GLOSARIO.read_text(encoding="utf-8"))
+    grupos = [g["nombre"] for g in datos["grupos"]]
+    existentes = sorted({f for t in GT.terminos() for f in (t.get("buscar") or []) + [t["sigla"], t["nombre"]]})
+    pedido = f"""Eres el editor del glosario de una revista colombiana sobre medicamentos y salud pública, leída por gente del común.
+
+TEXTO DE LAS NOTAS DE ESTA SEMANA:
+<<<
+{texto}
+>>>
+
+YA ESTÁN EN EL GLOSARIO (no los repitas, ni sus variantes): {", ".join(existentes)}
+
+Encuentra en el texto TODAS las siglas, nombres comerciales de medicamentos, empresas, entidades, figuras legales o
+trámites y términos médicos o técnicos que una persona sin formación en salud no entendería, y que NO estén ya en el
+glosario. No incluyas nombres de personas, países, ciudades, ni números de leyes o resoluciones sueltos.
+
+Devuelve SOLO un arreglo JSON (sin texto antes ni después). Cada elemento:
+{{"grupo": uno de {json.dumps(grupos, ensure_ascii=False)},
+  "sigla": "la sigla o el término corto tal como aparece",
+  "nombre": "nombre completo o término explicado",
+  "que": "qué es, en una o dos frases sencillas, sin otras siglas sin explicar",
+  "porque": "por qué importa en el contexto de estas notas, una frase",
+  "tambien": "otras formas en que aparece, o cadena vacía",
+  "buscar": ["formas EXACTAS en que aparece escrito en el texto"]}}
+Solo afirma lo que sea cierto y verificable; si no estás seguro del significado de una sigla, no la incluyas.
+Si no falta ninguno, devuelve []."""
+    r = subprocess.run([CLAUDE, "-p", "--model", "sonnet"], input=pedido, capture_output=True, text=True, timeout=600)
+    m = re.search(r"\[.*\]", r.stdout, re.S)
+    if r.returncode != 0 or not m:
+        sys.exit(f"Claude no devolvió el JSON del glosario: {(r.stderr or r.stdout)[-300:]}")
+    nuevos = json.loads(m.group(0))
+    ya = {GT.slug(t["sigla"]) for t in GT.terminos()}
+    por_grupo = {g["nombre"]: g for g in datos["grupos"]}
+    agregados = []
+    for t in nuevos:
+        campos = {k: str(t.get(k, "")).strip() for k in ("sigla", "nombre", "que", "porque", "tambien")}
+        buscar = [b for b in t.get("buscar", []) if isinstance(b, str) and b and b in texto]
+        if not campos["sigla"] or not campos["que"] or not buscar or GT.slug(campos["sigla"]) in ya:
+            continue   # sin explicación, no aparece tal cual en el texto, o ya existe
+        grupo = por_grupo.get(t.get("grupo")) or por_grupo[grupos[-1]]
+        grupo["terminos"].append({**campos, "buscar": buscar})
+        ya.add(GT.slug(campos["sigla"]))
+        agregados.append(campos["sigla"])
+    GT.GLOSARIO.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+    subprocess.run(["obs-glosario"], env={**os.environ, "OBS_AUTO": "1"}, check=True)
+    if os.environ.get("OBS_GLOSARIO_SALIDA"):   # obs-semanal los nombra en el mensaje de la semana
+        pathlib.Path(os.environ["OBS_GLOSARIO_SALIDA"]).write_text("\n".join(agregados), encoding="utf-8")
+    print(f"{len(agregados)} términos nuevos en el glosario: {', '.join(agregados) or 'ninguno'}")
+
+
+if __name__ == "__main__":
+    main()

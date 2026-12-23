@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+# =====================================================================
+#  OBS-MATERIAL — publica en los boletines el material que manda el doctor
+#  (infografías, PDFs, presentaciones) como "Informe especial".
+#
+#  Cada material vive en agentes/del-doctor/<fecha-tema>/ con sus archivos y un
+#  meta.json (id, fecha, fecha_texto, titulo, resumen, parrafos, imagenes, pdf,
+#  pdf_titulo, enlace, enlace_titulo, laminas_pdf, datos). Por cada uno:
+#   - página prototipo/boletines/<id>.html con TODAS sus imágenes (y las láminas
+#     del PDF si laminas_pdf = true), el texto y la descarga del PDF
+#   - portada del archivo en boletines/img/portadas/<id>.webp (primera imagen)
+#   - entrada tipo "especial" en agentes/ediciones.json y archivo regenerado
+#  Se puede correr cuantas veces se quiera: rehace las páginas, no duplica.
+#
+#  Uso:  obs-material                 (convierte imágenes, rehace páginas y el registro)
+#        obs-material --solo-paginas  (solo rehace las páginas con las imágenes ya convertidas)
+# =====================================================================
+import os as _os, pathlib as _pl  # OBS_ROOT: project root (env var, else this repo, else the Mac folder)
+_HERE = _pl.Path(__file__).resolve().parent
+OBS_ROOT = _os.environ.get("OBS_ROOT") or (str(_HERE.parent) if (_HERE.parent / "prototipo").is_dir() else _os.path.expanduser("~/Documents/Claude/Projects/Observamed"))
+import json, html, shutil, subprocess, sys, pathlib
+
+RAIZ = pathlib.Path(OBS_ROOT)
+MAT = RAIZ / "agentes/del-doctor"
+PROTO = RAIZ / "prototipo"
+BOL = PROTO / "boletines"
+IMG = BOL / "img/doctor"
+PORTADAS = BOL / "img/portadas"
+DOCS = PROTO / "docs"
+REG = RAIZ / "agentes/ediciones.json"
+
+# Editorial design (25 nov 2026, "métele más diseño, métele amor"): same look as the topic pages.
+# The shared logo strip, header and footer are added afterwards by portada/franja-boletines.py and
+# portada/estilo-editorial.py. The page avoids <main>/.mig/.lead so editorial.css rules do not reach it.
+PAGINA = """<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{titulo} — Observamed STAR</title>
+<meta name="description" content="{resumen}"/>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"/>
+<style>
+:root{{--papel:#FBFAF7;--tinta:#16181D;--gris:#5B6170;--claro:#8A909C;--regla:#D9D6CE;--azul:#1E3A8A;--azul2:#2A52C4;--vino:#8B1E3F;
+ --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{background:var(--papel);color:var(--tinta);font-family:var(--serif);-webkit-font-smoothing:antialiased}}
+.an-w{{max-width:1240px;margin:0 auto;padding:0 20px}}
+.an-col{{max-width:720px;margin:0 auto}}
+.an-cinta{{margin-top:18px}}
+.an-cab{{padding:46px 0 8px}}
+.an-k{{font-family:var(--sans);font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vino)}}
+.an-k a{{color:var(--azul2);text-decoration:none}}
+.an-cab h1{{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:700;letter-spacing:-.015em;margin:14px 0 16px}}
+.an-dek{{font-size:clamp(1.12rem,2vw,1.32rem);line-height:1.5;color:var(--gris)}}
+.an-firma{{display:flex;flex-wrap:wrap;gap:6px 18px;margin:24px 0 0;padding:12px 0;border-top:1px solid var(--tinta);border-bottom:1px solid var(--regla);font-family:var(--sans);font-size:.8rem;color:var(--gris)}}
+.an-firma b{{color:var(--tinta)}}
+.an-foto{{margin:34px auto 8px;max-width:1040px}}
+.an-foto img{{width:100%;height:auto;display:block;border:1px solid var(--regla)}}
+.an-foto figcaption{{font-family:var(--sans);font-size:.78rem;color:var(--gris);margin-top:8px;padding-top:8px;border-top:1px solid var(--regla)}}
+.an-cuerpo{{margin-top:34px}}
+.an-cuerpo p{{font-size:1.14rem;line-height:1.75;margin:0 0 18px;color:#23262D}}
+.an-cuerpo p:first-child::first-letter{{float:left;font-size:4.1rem;line-height:.86;font-weight:700;margin:6px 10px 0 0;color:var(--vino)}}
+.an-acc{{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:30px 0 0;padding:20px 0;border-top:3px solid var(--tinta);border-bottom:1px solid var(--regla);font-family:var(--sans)}}
+.an-acc a{{font-weight:800;font-size:.92rem;text-decoration:none;color:var(--azul2)}}
+.an-acc a.p{{background:var(--tinta);color:#fff;padding:12px 20px}}
+.an-acc a.p:hover{{background:var(--azul2)}}
+.an-acc a:not(.p):hover{{text-decoration:underline}}
+.an-gal{{margin:60px auto 0;max-width:1240px}}
+.an-gal-h{{border-top:3px solid var(--tinta);padding-top:12px;margin-bottom:22px}}
+.an-gal-h i{{display:block;font-style:normal;font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--azul2)}}
+.an-gal-h h2{{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;margin-top:6px}}
+.an-gal-h p{{font-family:var(--sans);font-size:.88rem;color:var(--gris);margin-top:4px}}
+.an-g{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}}
+.an-g figure{{margin:0}}
+.an-g a{{display:block;text-decoration:none;color:inherit}}
+.an-g img{{width:100%;height:auto;display:block;border:1px solid var(--regla);background:#fff;transition:border-color .2s}}
+.an-g a:hover img{{border-color:var(--tinta)}}
+.an-g figcaption{{font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:8px}}
+.an-pie{{font-family:var(--sans);font-size:.8rem;color:var(--claro);margin:40px auto 60px;max-width:720px}}
+footer{{text-align:center;color:var(--claro);font-size:.78rem;padding:24px;border-top:1px solid var(--regla);font-family:var(--sans)}}
+@media(max-width:900px){{.an-g{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+@media(max-width:520px){{.an-cab{{padding-top:30px}}.an-cuerpo p{{font-size:1.06rem}}.an-g{{grid-template-columns:1fr}}}}
+</style></head><body>
+<nav><a href="../index.html"><img src="../img/marca.svg" alt="Observamed STAR"/></a><a href="index.html">← Todos los boletines</a></nav>
+<div class="an-w"><div class="an-cinta">{cinta}</div>
+<header class="an-col an-cab"><div class="an-k"><a href="index.html">Boletín de la Salud</a> · {etiquetas}</div>
+<h1>{titulo}</h1><p class="an-dek">{resumen}</p>
+<div class="an-firma"><span><b>Fundación Observamed STAR</b></span><span>Dr. Óscar Iván Andía Salazar</span><span>{fecha_texto}</span></div></header>
+{primera}
+<div class="an-col"><div class="an-cuerpo">{parrafos}</div><div class="an-acc">{acciones}</div></div>
+{resto}
+<p class="an-pie">Material de la Fundación Observamed STAR, publicado tal como lo entregó el equipo del Dr. Óscar Iván Andía Salazar.</p>
+</div>
+<footer>Fundación Observamed STAR · Observatorio del Medicamento «Samay Tatiana Andia Rey»</footer>
+</body></html>"""
+
+
+def mig(texto):
+    """The doctor's brand is written MedInfo<em>Grafía</em> (25 nov 2026): "Grafía" in italics."""
+    return texto.replace("MedInfoGrafías", "MedInfo<em>Grafías</em>").replace("MedInfoGrafía", "MedInfo<em>Grafía</em>")
+
+
+def webp(origen, destino, ancho=1800):
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["cwebp", "-quiet", "-q", "82", "-resize", str(ancho), "0", str(origen), "-o", str(destino)], check=True)
+
+
+def figura(src, alt):
+    return f'<figure><a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{html.escape(alt)}" loading="lazy"/></a></figure>'
+
+
+def escribir(meta, imagenes, pdf):
+    """Render boletines/<id>.html and its archive cover from already converted images."""
+    mid, titulo = meta["id"], meta["titulo"]
+    acciones = []
+    if pdf:
+        DOCS.mkdir(parents=True, exist_ok=True)
+        if pdf.exists():
+            shutil.copy2(pdf, DOCS / pdf.name)
+        acciones.append(f'<a class="p" href="../docs/{html.escape(pdf.name)}" target="_blank" rel="noopener">⬇ {html.escape(meta.get("pdf_titulo", "Descargar PDF"))}</a>')
+    enlaces = list(meta.get("enlaces", []))
+    if meta.get("enlace"):
+        enlaces.insert(0, [meta.get("enlace_titulo", "Ver en observamed.org"), meta["enlace"]])
+    for texto, url in enlaces:
+        acciones.append(f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(texto)} →</a>')
+    sys.path.insert(0, str(RAIZ / "portada"))
+    from archivo_boletines import sentencia_ribbon
+    cinta = sentencia_ribbon("../")
+    n = max(1, min(int(meta.get("portada", 1)), len(imagenes))) if imagenes else 0   # which image is the cover (1-based)
+    # The cover links to the doctor's full-size original when meta has "original" (pedido 25 nov 2026:
+    # "La MedInfoGrafía para reducir el tamaño con enlace a la versión original").
+    destino = html.escape(meta.get("original") or (imagenes[n-1] if imagenes else ""))
+    primera = (f'<figure class="an-foto"><a href="{destino}" target="_blank" rel="noopener"><img src="{imagenes[n-1]}" '
+               f'alt="{html.escape(titulo)}"/></a><figcaption>{mig(html.escape(meta.get("portada_pie", "Fundación Observamed STAR")))}</figcaption></figure>') if imagenes else ""
+    resto = ""
+    if len(imagenes) > 1:
+        lam = "".join(f'<figure><a href="{src}" target="_blank" rel="noopener" title="Abrir en grande"><img src="{src}" '
+                      f'alt="{html.escape(titulo)} · lámina {i}" loading="lazy"/></a><figcaption>Lámina {i:02d}</figcaption></figure>'
+                      for i, src in enumerate(imagenes, 1))
+        resto = (f'<section class="an-gal"><div class="an-gal-h"><i>La presentación completa</i><h2>Lámina por lámina</h2>'
+                 f'<p>{len(imagenes)} láminas. Toque cualquiera para verla en grande.</p></div><div class="an-g">{lam}</div></section>')
+    etiquetas = " · ".join(html.escape(x) for x in ([meta.get("seccion", "Análisis de la Fundación")] + list(meta.get("datos", []))))
+    pagina = PAGINA.format(titulo=html.escape(titulo), resumen=html.escape(meta.get("resumen", "")),
+                           fecha_texto=html.escape(meta.get("fecha_texto", meta["fecha"])), primera=primera,
+                           parrafos="".join(f"<p>{html.escape(p)}</p>" for p in meta.get("parrafos", [])),
+                           acciones="".join(acciones), resto=resto, cinta=cinta, etiquetas=etiquetas)
+    (BOL / f"{mid}.html").write_text(pagina, encoding="utf-8")
+    if imagenes:   # archive cover = the chosen cover image
+        PORTADAS.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(BOL / imagenes[n-1], PORTADAS / f"{mid}.webp")
+
+
+def imagenes_existentes(mid):
+    """Images already converted for this material: <id>-N.webp first, then the PDF slides <id>-lNN.webp."""
+    propias = sorted(IMG.glob(f"{mid}-[0-9]*.webp"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
+    laminas = sorted(IMG.glob(f"{mid}-l[0-9]*.webp"), key=lambda p: int(p.stem.rsplit("-l", 1)[1]))
+    return [f"img/doctor/{p.name}" for p in propias + laminas]
+
+
+def publicar(carpeta):
+    meta = json.loads((carpeta / "meta.json").read_text(encoding="utf-8"))
+    mid = meta["id"]
+    imagenes = []   # rutas relativas a boletines/
+    for i, nombre in enumerate(meta.get("imagenes", []), 1):
+        dest = IMG / f"{mid}-{i}.webp"
+        webp(carpeta / nombre, dest)
+        imagenes.append(f"img/doctor/{dest.name}")
+    pdf = carpeta / meta["pdf"] if meta.get("pdf") else None
+    if pdf and meta.get("laminas_pdf"):
+        tmp = carpeta / ".laminas"
+        shutil.rmtree(tmp, ignore_errors=True)
+        subprocess.run([str((_HERE / "obs-pdf2png")), str(pdf), str(tmp)], check=True)
+        for jpg in sorted(tmp.glob("p*.jpg"), key=lambda p: int(p.stem[1:])):
+            dest = IMG / f"{mid}-l{int(jpg.stem[1:]):02d}.webp"
+            webp(jpg, dest, 1600)
+            imagenes.append(f"img/doctor/{dest.name}")
+        shutil.rmtree(tmp, ignore_errors=True)
+    escribir(meta, imagenes, pdf)
+    print(f"  ✓ {mid}.html · {len(imagenes)} imágenes")
+    return {"id": mid, "tipo": "especial", "etiqueta": meta.get("etiqueta", "Análisis de la Fundación · Informe especial"),
+            "fecha": meta.get("fecha_texto", meta["fecha"]), "orden": meta["fecha"], "titulo": meta["titulo"],
+            "resumen": meta.get("resumen", ""), "url": f"{mid}.html", "datos": meta.get("datos", ["Informe especial"])}
+
+
+def main():
+    if "--solo-paginas" in sys.argv:   # rebuild the pages only (no image conversion, no registry change)
+        for c in sorted(MAT.iterdir()):
+            if (c / "meta.json").exists():
+                meta = json.loads((c / "meta.json").read_text(encoding="utf-8"))
+                imgs = imagenes_existentes(meta["id"])
+                escribir(meta, imgs, c / meta["pdf"] if meta.get("pdf") else None)
+                print(f"  ✓ {meta['id']}.html · {len(imgs)} imágenes (solo página)")
+        return
+    entradas = [publicar(c) for c in sorted(MAT.iterdir()) if (c / "meta.json").exists()]
+    reg = json.loads(REG.read_text(encoding="utf-8"))
+    ids = {e["id"] for e in entradas}
+    reg["ediciones"] = [e for e in reg["ediciones"] if e.get("id") not in ids] + entradas
+    REG.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    sys.path.insert(0, str(RAIZ / "portada"))
+    from archivo_boletines import write_index
+    write_index(RAIZ)
+    print(f"  ✓ {len(entradas)} materiales del doctor en el archivo de boletines")
+
+
+if __name__ == "__main__":
+    main()

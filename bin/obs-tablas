@@ -1,0 +1,78 @@
+#!/bin/bash
+OBS_ROOT="${OBS_ROOT:-$(d="$(cd "$(dirname "$0")/.." && pwd)"; [ -d "$d/prototipo" ] && echo "$d" || echo "$HOME/Documents/Claude/Projects/Observamed")}"  # project root
+OBS_BIN="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+# =====================================================================
+#  OBS-TABLAS — Lee las tablas-imagen de un boletín del doctor y las
+#  reconstruye en HTML, validando la aritmética.
+#
+#  Uso:  obs-tablas <URL del boletín>
+#  Deja: agentes/tablas/<edicion>/tablas.json
+# =====================================================================
+set -u
+A="$OBS_ROOT/agentes"
+URL="${1:-}"
+[ -z "$URL" ] && { echo "uso: obs-tablas <URL del boletín>"; exit 1; }
+ED=$(basename "$URL" .htm)
+DIR="$A/tablas/$ED"
+mkdir -p "$DIR"
+LOG="$A/tablas.log"
+source "$OBS_BIN/obs-turno.sh"; tomar_turno "obs-tablas $ED" || exit 1
+
+echo "[$(date '+%F %T')] leyendo tablas de $ED" >> "$LOG"
+echo "Leyendo las tablas-imagen de $ED — esto toma varios minutos."
+
+PROMPT="
+Eres el lector de tablas del Observatorio del Medicamento.
+
+TAREA: abre esta página del Dr. Andía y reconstruye TODAS sus tablas de datos.
+$URL
+
+Las tablas NO están en HTML: son IMÁGENES (archivos .jpg). Debes:
+
+1. Abrir la página con WebFetch y listar cada imagen de tabla que encuentres.
+2. LEER cada imagen con el tool Read (acepta URLs de imagen). Si el texto es pequeño,
+   léela con atención: cada fila importa.
+3. Transcribir TODAS las filas. No resumas, no recortes, no pongas 'etc'.
+4. VALIDAR: en las tablas de precios regulados se cumple que
+   PreMaxRef + Margen IPS = PRA. Comprueba cada fila. Si una no cuadra,
+   márcala con \"dudosa\": true para que el doctor la revise.
+5. Escribir, para CADA tabla, un campo \"demuestra\": 2 a 4 frases que expliquen
+   qué está probando el doctor con esa tabla — por qué la puso ahí, qué se ve
+   cuando uno la mira. Ese texto es lo más importante del trabajo.
+
+Escribe el resultado con el tool Write en: $DIR/tablas.json
+
+Formato JSON exacto:
+{
+  \"edicion\": \"$ED\",
+  \"titulo_edicion\": \"…el titular del doctor…\",
+  \"intro\": \"…el párrafo con que el doctor abre el tema, con sus cifras…\",
+  \"tablas\": [
+    {
+      \"titulo\": \"…como el doctor la titula…\",
+      \"nota\": \"…vigencias o aclaraciones que él escriba junto a la tabla…\",
+      \"imagen\": \"URL de la imagen original\",
+      \"demuestra\": \"…qué prueba esta tabla…\",
+      \"columnas\": [\"CUM\",\"Medicamento\",\"…\"],
+      \"filas\": [ [\"…\",\"…\"], … ],
+      \"dudosas\": [3, 17]   <- NÚMEROS DE FILA EMPEZANDO EN 1 (la primera fila es la 1, no la 0)
+    }
+  ]
+}
+
+IMPORTANTE: transcribe las cifras EXACTAMENTE como aparecen, con sus puntos y comas.
+Si una tabla tiene 119 filas, van las 119.
+"
+
+printf '%s' "$PROMPT" | claude -p --model opus --allowedTools "WebFetch,Read,Write" >> "$LOG" 2>&1
+
+if [ -f "$DIR/tablas.json" ]; then
+  N=$(python3 -c "import json;d=json.load(open('$DIR/tablas.json'));print(len(d.get('tablas',[])))" 2>/dev/null || echo "?")
+  F=$(python3 -c "import json;d=json.load(open('$DIR/tablas.json'));print(sum(len(t.get('filas',[])) for t in d.get('tablas',[])))" 2>/dev/null || echo "?")
+  echo "✅ $N tablas · $F filas → $DIR/tablas.json"
+  osascript -e "display notification \"$N tablas y $F filas reconstruidas\" with title \"Lector de tablas\" sound name \"Glass\""
+  soltar_turno
+  "$OBS_BIN/obs-graficas" "$ED"     # siguiente en la fila: las gráficas de esta edición
+else
+  echo "❌ falló — ver $LOG"; exit 1
+fi

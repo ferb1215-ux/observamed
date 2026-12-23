@@ -1,0 +1,126 @@
+#!/bin/bash
+OBS_ROOT="${OBS_ROOT:-$(d="$(cd "$(dirname "$0")/.." && pwd)"; [ -d "$d/prototipo" ] && echo "$d" || echo "$HOME/Documents/Claude/Projects/Observamed")}"  # project root
+OBS_BIN="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+# =====================================================================
+#  AGENTE INVESTIGADOR — Observamed STAR  (v4: SOLO fuentes del doctor)
+#  Lee los portales del Dr. Andía, encuentra su material más reciente
+#  y lo convierte en el borrador del Boletín de la Salud: notas cortas
+#  y digeribles, fieles a lo que ÉL publicó. No usa fuentes externas.
+#
+#  Uso:  obs-investigador            → lee y redacta
+#        obs-investigador --estado   → muestra el último borrador
+# =====================================================================
+set -u
+A="$OBS_ROOT/agentes"
+HOY=$(date +%Y-%m-%d)
+SALIDA="$A/borradores/boletin-$HOY.md"
+LOG="$A/investigador.log"
+
+if [ "${1:-}" = "--estado" ]; then
+  ULT=$(ls -t "$A/borradores"/*.md 2>/dev/null | head -1)
+  [ -n "$ULT" ] && { echo "Último borrador: $ULT"; head -20 "$ULT"; } || echo "No hay borradores aún."
+  exit 0
+fi
+
+FUENTES=$(grep -v '^#' "$A/fuentes-del-doctor.txt" | sed '/^$/d')
+
+# obs-semanal le dice QUÉ edición trabajar (obs-buscar-edicion): la nueva de la semana o, si el
+# doctor no publicó, una del archivo que aún no está en el sitio. Sin eso, la busca él mismo.
+if [ -n "${OBS_EDICION_URL:-}" ]; then
+  if [ "${OBS_EDICION_NUEVA:-}" = "1" ]; then QUE="la edición NUEVA de esta semana"; else QUE="una edición del ARCHIVO del doctor que aún no está en nuestro sitio (esta semana él no publicó edición nueva)"; fi
+  PASOS="1. Trabaja SOLO esta edición, $QUE: $OBS_EDICION_URL
+   Léela completa con WebFetch. No uses ninguna otra edición (otras ya están en el sitio).
+2. Si en la portada de observamed.org hay material de la serie ASPEEC sobre el MISMO tema, puedes usarlo como apoyo."
+else
+  PASOS="1. Abre PRIMERO el índice de boletines BisCoM y encuentra la edición más reciente
+   del doctor (siguen el patrón BisCoM<número>de<año>). Léela completa con WebFetch.
+2. Si esa edición es corta, lee también la anterior. Explora además la portada de
+   observamed.org por si hay material nuevo de la serie ASPEEC."
+fi
+AREAS=$(grep -v '^#' "$A/areas-de-enfasis.txt" | sed '/^$/d')
+FECHA_LEGIBLE=$(date "+%d de %B de %Y" | sed 's/January/enero/;s/February/febrero/;s/March/marzo/;s/April/abril/;s/May/mayo/;s/June/junio/;s/July/julio/;s/August/agosto/;s/September/septiembre/;s/October/octubre/;s/November/noviembre/;s/December/diciembre/')
+
+echo "[$(date '+%F %T')] leyendo los portales del doctor…" >> "$LOG"
+
+PROMPT="
+Eres el Agente del Boletín de la Salud de la Fundación Observamed STAR.
+
+REGLA CENTRAL DEL NEGOCIO — NO NEGOCIABLE:
+El boletín se construye EXCLUSIVAMENTE con la información que el Dr. Óscar Andía
+ya publicó en SUS PROPIOS portales. No busques en internet abierto. No cites
+medios externos. Tu única herramienta de lectura es WebFetch sobre estos portales:
+
+$FUENTES
+
+PROCESO:
+$PASOS
+3. Fíjate si la edición trae un TEMARIO (una lista numerada de los puntos que trata).
+   Cópialo: será el índice de la edición en nuestra página.
+4. Convierte lo que el doctor publicó en NOTAS CORTAS Y DIGERIBLES: tu trabajo es
+   traducir su contenido denso a piezas que cualquier persona pueda leer en un
+   minuto. Fidelidad total: sus cifras exactas, sus conclusiones, su postura.
+   No agregues opiniones ni datos que él no haya publicado.
+
+Énfasis al seleccionar (si hay más material del que cabe):
+$AREAS
+
+REGLAS DE REDACCIÓN:
+- Redacta con TUS palabras (claras y simples), pero el CONTENIDO es 100% del doctor.
+- Cifras y fechas exactas como él las publicó.
+- Nada de consejos médicos.
+- La FUENTE de cada nota debe ser la FUENTE PRIMARIA que el propio doctor cita
+  dentro de su boletín: la ley, el decreto, la circular, el documento CONPES, el
+  informe del DNP, SISMED, el INVIMA, el paper. Copia la URL tal como él la enlaza.
+  Nuestra página es ahora la casa del contenido, así que NO enlazamos de vuelta a
+  med-informatica; enlazamos al documento de origen. Si una nota no tiene fuente
+  primaria identificable, escribe: Fuente: Análisis del Observatorio del Medicamento
+
+FORMATO — escribe EXACTAMENTE así, usando el tool Write, en: $SALIDA
+
+# Boletín de la Salud — semana del $FECHA_LEGIBLE
+> BORRADOR PARA REVISIÓN DEL DR. ANDÍA — no publicar sin su aprobación.
+> Elaborado a partir de: [nombre y URL de la(s) edición(es) BisCoM que leíste]
+
+TEMARIO
+1. [primer punto del temario del doctor, con sus palabras]
+2. [segundo punto]
+...
+(si la edición no trae temario, escribe una lista de 4-6 puntos que resuma lo que cubre)
+
+## [Titular corto y claro de la nota]
+Tipo: [UNA palabra exacta: Noticia | Investigación | Alerta | Regulación]
+Temas: [5 a 8 palabras clave separadas por coma: enfermedad, medicamento, entidad,
+sinónimos que usaría la gente al buscar]
+[2 a 5 frases digeribles con el contenido del doctor. La PRIMERA frase es el hallazgo
+principal (el insight): lo más importante que el lector debe llevarse, con la cifra clave,
+en una sola frase. Luego, por qué importa. NO copies tablas completas, series largas de
+precios ni listados: ese detalle vive en el boletín de nuestra página, y la revista y la
+nota invitan a leerlo allá.]
+Grafico: [SOLO si la nota lo amerita, elige UNO de estos formatos y dale los datos:
+  cifra | TITULAR GRANDE :: texto de apoyo
+  linea | fecha1 :: qué pasó || fecha2 :: qué pasó || fecha3 :: qué pasó
+  barras | etiqueta1 :: valor1 || etiqueta2 :: valor2 || etiqueta3 :: valor3
+  contra | rótulo izquierdo :: valor izq || rótulo derecho :: valor der :: remate
+Si la nota no necesita gráfico, omite la línea entera.]
+Fuente: [Nombre del documento o entidad de origen](URL primaria que el doctor cita)
+
+Escribe EXACTAMENTE 7 notas: el sitio publica UNA por día durante la semana (si el material da
+para más, quédate con las 7 más importantes; si da para menos, parte los temas grandes en notas
+más concretas, sin inventar nada). La primera, la más importante.
+Al final:
+
+## Para vigilar la próxima semana
+[2-3 líneas sobre lo que el propio doctor deja abierto en su material.]
+"
+
+printf '%s' "$PROMPT" | claude -p --model opus --allowedTools "WebFetch,Write" >> "$LOG" 2>&1
+
+if [ -f "$SALIDA" ]; then
+  echo "[$(date '+%F %T')] borrador listo: $SALIDA" >> "$LOG"
+  osascript -e 'display notification "Borrador del Boletín (fuentes: portales del doctor) listo" with title "Agente Investigador" sound name "Glass"'
+  obs-vista "$SALIDA" 2>/dev/null || open "$SALIDA"
+else
+  echo "[$(date '+%F %T')] ERROR: no se generó el borrador" >> "$LOG"
+  osascript -e 'display notification "Falló la lectura — revisar investigador.log" with title "Agente Investigador" sound name "Basso"'
+  exit 1
+fi
