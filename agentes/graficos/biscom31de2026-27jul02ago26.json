@@ -1,0 +1,50 @@
+{
+ "edicion": "BisCoM31de2026_27jul02ago26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom31de2026-27jul02ago26-g1.png",
+   "titular": "Precio máximo por mg de seis medicamentos nuevos: de $2.829,08 a $1.665.738,83",
+   "antetitulo": "BisCoM 31 de 2026 · Circular 22: medicamentos nuevos",
+   "que_significa": "Los medicamentos oncológicos y para enfermedades raras que entran al control tienen techos muy distintos por miligramo.",
+   "fuente": "Fuente: Lente Clínico: Oncología y Enfermedades Huérfanas · BisCoM 31 de 2026",
+   "spec": "barras | Caplacizumab :: $1.665.738,83 || Burosumab :: $1.175.862,96 || Risdiplam :: $527.949,07 || Casimersen :: $75.100,74 || Nivolumab :: $55.301,16 || Acalabrutinib :: $2.829,08",
+   "evidencia": [
+    "$1.665.738,83 / mg",
+    "$1.175.862,96 / mg",
+    "$527.949,07 / mg",
+    "$75.100,74 / mg",
+    "$55.301,16 / mg",
+    "$2.829,08"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom31de2026-27jul02ago26-g2.png",
+   "titular": "Dapagliflozina tiene techo de $289,60 por mg; Empagliflozina, $222,01",
+   "antetitulo": "BisCoM 31 de 2026 · Circular 22: medicamentos nuevos",
+   "que_significa": "Dos medicamentos del mismo grupo para enfermedades crónicas tienen precios máximos diferentes por miligramo.",
+   "fuente": "Fuente: Lente Clínico: VIH, Hematología y Crónicos · BisCoM 31 de 2026",
+   "spec": "contra | Empagliflozina :: $222,01 :: Dapagliflozina :: $289,60 :: Precio máximo por mg; ambos iSGLT2",
+   "evidencia": [
+    "$222,01 / mg",
+    "$289,60 / mg",
+    "Crónicos / Metabólicos (iSGLT2)"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom31de2026-27jul02ago26-g3.png",
+   "titular": "El precio máximo suma un margen de +9,6% y un ajuste cambiario de -7,43%",
+   "antetitulo": "BisCoM 31 de 2026 · Circular 22: medicamentos nuevos",
+   "que_significa": "Un ajuste sube el techo de precio y el otro lo baja al comparar los periodos 2022-2023 y 2024-2025.",
+   "fuente": "Fuente: El Tablero de Impacto Regulatorio · BisCoM 31 de 2026",
+   "spec": "contra | Margen de ajuste :: +9,6% :: Variación cambiaria :: -7,43% :: Promedio internacional frente a 2022-2023 vs 2024-2025",
+   "evidencia": [
+    "+9,6%",
+    "-7,43%",
+    "Contraste del periodo 2022-2023 vs 2024-2025."
+   ],
+   "operacion": ""
+  }
+ ]
+}

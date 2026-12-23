@@ -1,0 +1,32 @@
+{
+ "id": "medinfocomic-cancer-cuello-uterino-2026",
+ "fecha": "2026-12-13",
+ "fecha_texto": "13 de diciembre de 2026",
+ "etiqueta": "MedInfoComic de la Fundación · Informe especial",
+ "titulo": "MedInfoComic: la Ley Fin del Cáncer de Cuello Uterino, contada en 12 páginas",
+ "resumen": "El primer MedInfoComic de la Fundación Observamed STAR: tres personajes explican el Proyecto de Ley 577 de 2026 Cámara / 33 de 2025 Senado, Ley Fin del Cáncer de Cuello Uterino, al que solo le falta el último debate. BisCoM 51 de 2026, del 14 al 20 de diciembre.",
+ "parrafos": [
+  "La Fundación Observamed STAR presenta su primer MedInfoComic, sobre la Ley de Erradicación del Cáncer de Cuello Uterino en Colombia: el Proyecto de Ley 577 de 2026 Cámara / 33 de 2025 Senado, al que solo le falta el último debate.",
+  "En doce páginas, la Dra. Lucía Caicedo, médica general y gerente de una ESE rural; la Dra. Valeria Mendoza, médica epidemióloga y economista de la salud, y el Dr. Mateo Restrepo, abogado en derecho sanitario y control fiscal, recorren el problema: una paciente valorada hoy espera 22 días en promedio para iniciar tratamiento, solo el 33 % de los casos se detecta a tiempo y el Acuerdo 117 de 1998 orientaba la atención solo al sector salud, sin presupuesto ni castigos.",
+  "El comic explica lo que cambia con la ley: la prueba molecular de ADN del VPH reemplaza la citología tradicional, la toma de muestra se hace en la ESE local sin obligar a la mujer a viajar a otra ciudad (artículo 11), las aseguradoras que demoren los resultados enfrentan sanciones escalonadas y la regla fiscal «sin registro, no hay factura» ata el pago a la vigilancia en tiempo real.",
+  "También señala las tres grietas que pueden frenarla en el territorio: la brecha digital de las ESE rurales, la capacidad instalada para la tecnología molecular y el riesgo de que las aseguradoras abandonen las zonas rurales. La meta de la OMS para 2030: 90 % de cobertura de vacunación, 70 % de mujeres tamizadas y menos de 4 casos por 100.000 mujeres.",
+  "Precisión de la revisión médica: hoy la vacunación contra el VPH es para niñas y niños de 9 a 17 años, en dosis única gratuita; la estrategia Puesta al Día (catch up), para quienes tienen de 18 a 25 años y no se vacunaron cuando les correspondía, es un valor agregado de la ley. La prueba de ADN-VPH a los 35 y a los 45 años es la recomendación mundial de la OMS; en Colombia el tamizaje va de los 30 a los 65 años, cada 5 años si el resultado es negativo, y desde los 25 años en mujeres con VIH.",
+  "Las láminas se ven abajo una por una, ajustadas al tamaño de cada pantalla; toque cualquiera para verla en grande. El PDF se redujo de 59 MB a 4 MB para descargarlo con facilidad."
+ ],
+ "imagenes": [],
+ "portada": 1,
+ "portada_pie": "MedInfoComic · Fundación Observamed STAR. Ley Fin del Cáncer de Cuello Uterino en Colombia (PL 577 de 2026 Cámara / 33 de 2025 Senado).",
+ "pdf": "CaCervicoUterinoColombia2026_MedInfoComic_12dic26.pdf",
+ "pdf_titulo": "Descargar el MedInfoComic completo (PDF, 12 páginas, 4 MB)",
+ "laminas_pdf": true,
+ "enlaces": [
+  [
+   "Ver el análisis de la ley (BisCoM, 17 de noviembre de 2026)",
+   "analisis-ley-cancer-cuello-uterino-2026.html"
+  ]
+ ],
+ "datos": [
+  "BisCoM 51 de 2026",
+  "MedInfoComic"
+ ]
+}

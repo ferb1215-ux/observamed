@@ -1,0 +1,325 @@
+{
+ "_nota": "Temas de un solo asunto que manda el equipo del Dr. Andia, ya revisados por ellos. El primero sale como 'Tema de la semana' en la portada. Los textos se copian tal cual de su material; no se redactan con IA. Regenerar: python3 portada/hacer-portada.py",
+ "temas": [
+  {
+   "id": "medinfocomic-cancer-cuello-uterino",
+   "visible": true,
+   "fecha": "13 de diciembre de 2026",
+   "antetitulo": "BisCoM 51 de 2026 · 14 al 20 de diciembre · Nuestro primer MedInfoComic",
+   "titulo": "La Ley Fin del Cáncer de Cuello Uterino, contada en un comic: solo le falta el último debate",
+   "resumen": "En doce páginas, una médica rural, una epidemióloga y un abogado explican el Proyecto de Ley 577 de 2026 Cámara / 33 de 2025 Senado: por qué una paciente espera 22 días para iniciar tratamiento, qué cambia con la prueba de ADN del VPH y las sanciones a las aseguradoras, y las tres grietas que pueden frenar la ley en el territorio.",
+   "cifras": [
+    [
+     "22 días",
+     "Espera promedio de una paciente para iniciar tratamiento"
+    ],
+    [
+     "33 %",
+     "De los casos se detecta a tiempo"
+    ],
+    [
+     "4.738",
+     "Casos nuevos al año (Globocan 2024); 2.331 muertes"
+    ],
+    [
+     "< 4",
+     "Casos por 100.000 mujeres: la meta de la OMS para 2030"
+    ]
+   ],
+   "enlace": "",
+   "pagina": "boletines/medinfocomic-cancer-cuello-uterino-2026.html",
+   "enlace_texto": "Leer el MedInfoComic",
+   "boton2": [
+    "Descargar el PDF (4 MB)",
+    "docs/CaCervicoUterinoColombia2026_MedInfoComic_12dic26.pdf"
+   ],
+   "medinfografia": {
+    "imagen": "img/medinfografias/medinfocomic-cancer-cuello-uterino.jpg",
+    "titulo": "MedInfoComic: Ley Fin del Cáncer de Cuello Uterino en Colombia",
+    "credito": "MedInfoComic de la Fundación Observamed STAR sobre el PL 577 de 2026 Cámara / 33 de 2025 Senado (12 de diciembre de 2026)"
+   },
+   "referencias": [
+    [
+     "Congreso de la República. Proyecto de Ley 577 de 2026 Cámara / 33 de 2025 Senado, Ley Fin del Cáncer de Cuello Uterino.",
+     ""
+    ],
+    [
+     "Fundación Observamed STAR. (12 de diciembre de 2026). Ley de Erradicación del Cáncer Cérvico-Uterino en Colombia [MedInfoComic].",
+     "docs/CaCervicoUterinoColombia2026_MedInfoComic_12dic26.pdf"
+    ],
+    [
+     "Fundación Observamed STAR. (17 de noviembre de 2026). Ley Fin del Cáncer de Cuello Uterino en Colombia [análisis].",
+     "boletines/analisis-ley-cancer-cuello-uterino-2026.html"
+    ]
+   ]
+  },
+  {
+   "id": "financiacion-upc-2027",
+   "visible": true,
+   "fecha": "9 de diciembre de 2026",
+   "antetitulo": "BisCoM 50 de 2026 · 7 al 13 de diciembre · En consulta pública hasta el 16 de diciembre",
+   "titulo": "Financiación del sistema de salud 2027: lo que vale la UPC y cómo se reparte",
+   "resumen": "El Ministerio de Salud tiene en consulta pública el proyecto que fija la UPC de 2027: $1.859.641,20 por afiliado al año en el régimen contributivo y $1.728.252,00 en el subsidiado, con la prima pura del subsidiado al 95 % de la del contributivo, como lo ordenó la Corte Constitucional. La Fundación Observamed STAR lo analiza: el modelo pasa a 25 grupos de edad, la prima por cáncer llega a 11 EPS del contributivo y a una sola del subsidiado, y la viabilidad financiera queda tensionada.",
+   "cifras": [
+    [
+     "$1.859.641,20",
+     "UPC anual por afiliado en el régimen contributivo"
+    ],
+    [
+     "$1.728.252,00",
+     "UPC anual por afiliado en el régimen subsidiado"
+    ],
+    [
+     "25",
+     "Grupos de edad del nuevo modelo actuarial (antes 14)"
+    ],
+    [
+     "+37,9 %",
+     "Prima de San Andrés, la más alta del sistema"
+    ]
+   ],
+   "enlace": "",
+   "pagina": "boletines/analisis-financiacion-upc-2027.html",
+   "enlace_texto": "Leer el tema completo",
+   "boton2": [
+    "Presentación (PDF)",
+    "docs/ProyResUPCfinanciarRegContribySubsid2027_MedInfoPres09dic26.pdf"
+   ],
+   "medinfografia": {
+    "imagen": "img/medinfografias/financiacion-upc-2027.jpg",
+    "titulo": "Propuesta de financiación del sistema de salud colombiano (UPC 2027): análisis normativo y viabilidad técnica",
+    "credito": "MedInfoGrafía de la Fundación Observamed STAR sobre el proyecto de resolución del Ministerio de Salud y Protección Social (9 de diciembre de 2026). Propuesta analítica desarrollada con apoyo de IA"
+   },
+   "referencias": [
+    [
+     "Ministerio de Salud y Protección Social. (2026). Proyecto de resolución «Por la cual se fija el valor de la Unidad de Pago por Capitación (UPC) para financiar los servicios y tecnologías de salud de los regímenes subsidiado y contributivo del SGSSS para la vigencia 2027» [en consulta pública, 7 al 16 de diciembre de 2026].",
+     ""
+    ],
+    [
+     "Fundación Observamed STAR. (9 de diciembre de 2026). Financiación del Sistema de Salud 2027: análisis técnico del proyecto de resolución de la UPC [MedInfoWeb].",
+     "https://observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/ProyResUPCfinanciarRegContribySubsid2027_MedInfoWeb09dic26.html"
+    ],
+    [
+     "Fundación Observamed STAR. (9 de diciembre de 2026). Financiación del Sistema de Salud 2027: arquitectura de la Unidad de Pago por Capitación [presentación].",
+     "docs/ProyResUPCfinanciarRegContribySubsid2027_MedInfoPres09dic26.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "proyecto-resolucion-upc-2027",
+   "visible": true,
+   "fecha": "8 de diciembre de 2026",
+   "antetitulo": "BisCoM 50 de 2026 · 7 al 13 de diciembre · En consulta pública hasta el 16 de diciembre",
+   "titulo": "Proyecto de resolución de la UPC 2027: qué financia, sus puntos fuertes y sus debilidades",
+   "resumen": "El Ministerio de Salud tiene en consulta pública, del 7 al 16 de diciembre, el proyecto que actualiza los servicios y tecnologías financiados con la UPC desde el 1 de enero de 2027 y deroga la Resolución 2765 de 2025. La Fundación Observamed STAR lo analiza para el debate: privilegia la atención primaria y la cobertura infantil, pero carga a las IPS con comparaciones de costos, choca con la falta de especialistas en los municipios y condiciona la financiación a reportes estrictos. Viabilidad operativa para 2027: media.",
+   "cifras": [
+    [
+     "113",
+     "Artículos en VII títulos; deroga la Resolución 2765 de 2025"
+    ],
+    [
+     "1.225",
+     "Ítems del Anexo 1 (medicamentos y nutrición), con 79 subgrupos ATC"
+    ],
+    [
+     "57",
+     "Tecnologías del Anexo 4 que suministra directamente el Ministerio"
+    ],
+    [
+     "15 días",
+     "Entre el cierre de la consulta (16 dic) y la vigencia (1 ene 2027)"
+    ]
+   ],
+   "enlace": "",
+   "pagina": "boletines/analisis-proyecto-resolucion-upc-2027.html",
+   "enlace_texto": "Leer el tema completo",
+   "boton2": [
+    "Presentación para el debate (PDF)",
+    "docs/ProyResActualizServTecnologSaludFinanciadConUPC_Pres_08dic26.pdf"
+   ],
+   "medinfografia": {
+    "imagen": "img/medinfografias/proyecto-resolucion-upc-2027.jpg",
+    "titulo": "Actualización de servicios y tecnologías financiados con la UPC: análisis normativo y viabilidad",
+    "credito": "MedInfoGrafía de la Fundación Observamed STAR sobre el proyecto de resolución del Ministerio de Salud y Protección Social (8 de diciembre de 2026). Propuesta analítica desarrollada con apoyo de IA"
+   },
+   "referencias": [
+    [
+     "Ministerio de Salud y Protección Social. (2026). Proyecto de resolución «Por la cual se actualizan los servicios y tecnologías de salud financiados con recursos de la Unidad de Pago por Capitación (UPC)» [en consulta pública, 7 al 16 de diciembre de 2026].",
+     ""
+    ],
+    [
+     "Fundación Observamed STAR. (8 de diciembre de 2026). Análisis académico: Proyecto de Resolución UPC 2027 [MedInfoWeb].",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/ProyResActualizServTecnologSaludFinanciadConUPC_MedInfoWeb08dic26.html"
+    ],
+    [
+     "Fundación Observamed STAR. (8 de diciembre de 2026). Actualización de servicios y tecnologías financiados con la UPC (vigencia 2027): análisis estratégico del proyecto de resolución [presentación].",
+     "docs/ProyResActualizServTecnologSaludFinanciadConUPC_Pres_08dic26.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "venas-abiertas-5-medicamentos",
+   "visible": true,
+   "fecha": "2 de diciembre de 2026",
+   "antetitulo": "BisCoM 49 de 2026 · 30 de noviembre al 6 de diciembre · Serie Venas Abiertas del Sistema de Salud",
+   "titulo": "Cinco medicamentos, $27,8 billones y un trimestre que no cuadra",
+   "resumen": "Entre 2021 y 2026, Kisqali, Zavicefta, Jardiance, Keytruda y Dupixent sumaron $27,8 billones en ventas reportadas a SISMED por sus farmacéuticas. En el segundo trimestre de 2022 los cinco aparecen con valores absurdos: 99,5 millones de unidades, casi siete veces el promedio. El Colegio Médico de Cundinamarca y Bogotá le pidió a la ministra de Salud que ADRES informe cuánto pagó realmente y que la Supersalud y la SIC digan qué saben.",
+   "cifras": [
+    [
+     "$27,8 billones",
+     "Ventas reportadas a SISMED por 5 medicamentos, 1T21 a 2T26"
+    ],
+    [
+     "$7,19 billones",
+     "Kisqali (ribociclib, Novartis), el de mayores ventas"
+    ],
+    [
+     "99,5 millones",
+     "Unidades reportadas en el 2T22: casi 7 veces el promedio"
+    ],
+    [
+     "7",
+     "Solicitudes del derecho de petición del CMCB a la ministra de Salud"
+    ]
+   ],
+   "enlace": "",
+   "pagina": "boletines/analisis-venas-abiertas-5-medicamentos-2026.html",
+   "enlace_texto": "Leer el tema completo",
+   "boton2": [
+    "Derecho de petición del CMCB (PDF)",
+    "docs/CMCB_DerechoPeticion_5Medicamentos_01dic26.pdf"
+   ],
+   "medinfografia": {
+    "imagen": "img/medinfografias/venas-abiertas-5-medicamentos.jpg",
+    "titulo": "Serie Venas Abiertas del Sistema de Salud · Informe 1: 5 medicamentos, $27,8 billones",
+    "credito": "MedInfoGrafía de la Fundación Observamed STAR con datos de SISMED (1T21 a 2T26) y el derecho de petición del CMCB (1 de diciembre de 2026)"
+   },
+   "referencias": [
+    [
+     "Ministerio de Salud y Protección Social. SISMED: transacciones primarias institucionales y comerciales, 1T21 a 2T26 (Consulta Pública de Precios y Ventas de Medicamentos, Circular 06 de 2018).",
+     ""
+    ],
+    [
+     "Med-Informática Editores para la Fundación Observamed STAR y el CMCB. (2026). Serie Venas Abiertas Sistema Salud Colombiano, según SISMED_TPIyC_1T21a2T26 [tabla y gráficos].",
+     ""
+    ],
+    [
+     "Colegio Médico de Cundinamarca y Bogotá. (1 de diciembre de 2026). Derecho de petición a la ministra de Salud: ventas y precios exorbitantes de 5 medicamentos en Colombia.",
+     "docs/CMCB_DerechoPeticion_5Medicamentos_01dic26.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "vih-colombia-2025",
+   "visible": true,
+   "fecha": "27 de noviembre de 2026",
+   "antetitulo": "BisCoM 48 de 2026 · 23 al 29 de noviembre",
+   "titulo": "Situación del VIH en Colombia 2025: el sistema prolonga la vida, pero el diagnóstico llega tarde",
+   "resumen": "En 2025, 203.247 personas vivían con VIH en Colombia, un 8,18 % más que en 2024. La mortalidad se mantiene estable y la transmisión materno-infantil está prácticamente eliminada (0,78 %), pero el 87,52 % de los casos nuevos se diagnostica con infección avanzada, casi uno de cada cinco pacientes abandona el tratamiento y solo el 22,65 % de quienes presentan falla terapéutica accede a la genotipificación. Las barreras ya no son solo clínicas: son de acceso, costo y logística de dispensación.",
+   "cifras": [
+    [
+     "14.169",
+     "Casos nuevos de VIH en 2025 (−2,65 % frente a 2024)"
+    ],
+    [
+     "87,52%",
+     "De los casos nuevos se diagnostica con infección avanzada"
+    ],
+    [
+     "18,60%",
+     "Abandona el tratamiento; más del 50 % en Guaviare y Guainía"
+    ],
+    [
+     "$434.127 M",
+     "Ventas de antirretrovirales en Colombia en 2025"
+    ]
+   ],
+   "enlace": "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/VIH_SIDA/",
+   "pagina": "boletines/analisis-vih-colombia-2025.html",
+   "enlace_texto": "Leer el tema completo",
+   "boton2": [
+    "Invitación: Día Mundial del VIH/SIDA · 1 de diciembre",
+    "boletines/invitacion-dia-mundial-vih-2026.html"
+   ],
+   "medinfografia": {
+    "imagen": "img/medinfografias/vih-colombia-2025.jpg",
+    "titulo": "Evaluación integral del VIH en Colombia: evidencia epidemiológica y percepción del sistema de salud",
+    "credito": "MedInfoGrafía de la Fundación Observamed STAR para el evento de IFARMA y la Universidad Nacional de Colombia (27 de noviembre de 2026)"
+   },
+   "referencias": [
+    [
+     "Fundación Observamed STAR. (27 de noviembre de 2026). Situación del VIH en Colombia 2025 [MedInfoPresent].",
+     "docs/IFARMA_SituacionVIHenColombia2025_MedInfoPresent27nov26.pptx"
+    ],
+    [
+     "Cuenta de Alto Costo (CAC). (2026). Situación del VIH en Colombia 2025.",
+     ""
+    ],
+    [
+     "Defensoría del Pueblo. (2026). Pacto por la soberanía sanitaria: Estrategia 4x4, resumen ejecutivo.",
+     "docs/Defensoria_PactoSoberaniaSanitaria_Estrategia4x4_ResumenEjecutivo.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "plan-de-choque-100-dias",
+   "visible": true,
+   "fecha": "19 de noviembre de 2026",
+   "antetitulo": "Evaluación farmacoeconómica y regulatoria",
+   "titulo": "Auditoría a los primeros 100 días del Ministerio de Salud: Plan de Choque, precios y crisis financiera",
+   "resumen": "El denominado \"Plan de Choque\" logró destrabar entregas puntuales mediante compras centralizadas (ej. antirretrovirales bajo Circular 033 de 2026) y mesas de seguimiento a 1,6 millones de usuarios; sin embargo, no resolvió las causas estructurales del desabastecimiento: la iliquidez de los gestores farmacéuticos por mora de las EPS y la ausencia de desembolsos en las líneas extraordinarias de crédito durante los primeros 90 días.",
+   "cifras": [
+    [
+     "16,1 Mill.",
+     "Unidades dispensadas en contingencia"
+    ],
+    [
+     "$14,0 Bill.",
+     "Déficit actuarial estimado de la UPC (2026)"
+    ],
+    [
+     "$28,4 Bill.",
+     "Cartera EPS con IPS y gestores; 61,2% en mora > 60 días"
+    ],
+    [
+     "+34,8%",
+     "Sobrecosto por mg hospitalario vs. ambulatorio (VMR / Mi-Pres)"
+    ]
+   ],
+   "enlace": "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/100diasPlanChoqueMinsalud2016.html",
+   "enlace_texto": "Leer el tema completo",
+   "medinfografia": {
+    "imagen": "img/medinfografias/plan-de-choque-100-dias.jpg",
+    "titulo": "Plan de Choque: balance de los primeros 100 días del Ministerio de Salud",
+    "credito": "MedInfoGrafía elaborada con las cifras del informe del 19 de noviembre de 2026 (corte del día 100)"
+   },
+   "referencias": [
+    [
+     "Fundación Observamed STAR. (19 de noviembre de 2026). Auditoría a los primeros 100 días del Ministerio de Salud: Plan de Choque, precios y crisis financiera.",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/100diasPlanChoqueMinsalud2016.html"
+    ],
+    [
+     "Jaramillo Pérez, I. (3 de octubre de 2026). Cambio de paradigma: Plan de Choque y desfinanciación [MedInfoGrafía].",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/Res2445de2026_PlanChoque/IJP_CambioParadigma_PlanChoqueDesfinan_MedInfoGrafiaB_03oct26.jpg"
+    ],
+    [
+     "Jaramillo Pérez, I. (3 de octubre de 2026). Cambio de paradigma: Plan de Choque y desfinanciación [Presentación].",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/Res2445de2026_PlanChoque/IJP_CambioParadigma_PlanChoqueDesfinan_MedInfoPres_03oct26.pdf"
+    ],
+    [
+     "Ministerio de Salud y Protección Social. (9 de noviembre de 2026). Evolución del Plan de Choque [PDF].",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/Res2445de2026_PlanChoque/MSyPS_EvolucionPlanChoque_09nov26.pdf"
+    ],
+    [
+     "Ministerio de Salud y Protección Social. (22 de octubre de 2026). Resolución 2445 de 2026, Diario Oficial [PDF].",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/Res2445de2026_PlanChoque/MSyPS_Res2445de2026enDiarioOf_22oct26.pdf"
+    ],
+    [
+     "Resolución 2445 de 2026 en el Diario Oficial [MedInfoAudio]. (22 de octubre de 2026).",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/Res2445de2026_PlanChoque/MSyPS_Res2445de2026enDiarioOf_MedInfoAudio_22oct26.mp4"
+    ]
+   ],
+   "pagina": "boletines/tema-plan-de-choque-100-dias.html"
+  }
+ ]
+}

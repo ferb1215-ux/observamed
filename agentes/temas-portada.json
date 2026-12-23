@@ -1,0 +1,64 @@
+{
+ "_nota": "Los 8 títulos temáticos de la portada (pedido del Dr. Andía, 25 nov 2026): 2 filas de 4, en este orden. Cada uno con imagen y una descripción corta (2 líneas). Las descripciones salen de cómo se presenta cada organización (su sitio y su logo); el doctor puede corregirlas aquí. Med-Informática y ASOPASIME no van en la franja de logos: desde estos 2 espacios se desarrollarán los temas de los 4 dominios. Regenerar: python3 portada/hacer-portada.py",
+ "titulo": "Temas",
+ "temas": [
+  {
+   "nombre": "CVCS",
+   "titulo": "Veeduría y cooperación en salud",
+   "imagen": "img/cvcs-banner.jpg",
+   "enlace": "https://www.somosveedoresensalud.org/",
+   "descripcion": "Somos Veedores en Salud: el Comité de Veeduría y Cooperación en Salud."
+  },
+  {
+   "nombre": "CMCB",
+   "titulo": "Colegio Médico de Cundinamarca y Bogotá",
+   "imagen": "img/cmcb.png",
+   "enlace": "https://www.colmedcundibogota.com/boletin-salud-al-dia-no-36/",
+   "descripcion": "Agremiación de los médicos de Bogotá y Cundinamarca, con su Boletín Salud al Día."
+  },
+  {
+   "nombre": "Monitor de la Salud",
+   "titulo": "Periodismo en salud",
+   "imagen": "img/monitor.png",
+   "enlace": "https://fundacionelmonitordelasalud.org/",
+   "descripcion": "Fundación El Monitor de la Salud: periodismo en salud y divulgación del conocimiento."
+  },
+  {
+   "nombre": "ASMEDAS",
+   "titulo": "Los médicos del país",
+   "imagen": "img/asmedas-limpio.jpg",
+   "enlace": "https://www.med-informatica.net/ASMEDASnacional/1PedroAContrerasRivera_SistemaDeSaludCo.html",
+   "descripcion": "Asociación Médica Sindical Colombiana: agrupa y representa a los médicos del país."
+  },
+  {
+   "nombre": "VCACELAPSS",
+   "titulo": "Veeduría ciudadana en salud",
+   "imagen": "img/vcacelapss.jpg",
+   "enlace": "https://www.med-informatica.net/VCACELAPSS/Inicio.htm",
+   "descripcion": "Veeduría Ciudadana de Aspectos Científicos, Económicos y Legales del Acceso y Prestación de Servicios de Salud."
+  },
+  {
+   "nombre": "Colhemofílicos",
+   "titulo": "Hemofilia",
+   "imagen": "img/colhemofilicos-logo.svg",
+   "enlace": "https://colhemofilicos.org.co/",
+   "descripcion": "Liga Colombiana de Hemofílicos, miembro de la Federación Mundial de Hemofilia."
+  },
+  {
+   "nombre": "Med-Informática",
+   "titulo": "Todo lo publicado: medicamentos y precios",
+   "imagen": "img/medinformatica.jpg",
+   "enlace": "boletines/tema-med-informatica.html",
+   "descripcion": "Ver todo el trabajo: informes especiales, análisis, las ediciones del BisCoM con sus tablas, la sentencia y las herramientas."
+  },
+  {
+   "nombre": "ASOPASIME",
+   "titulo": "Síndrome metabólico: todo lo publicado",
+   "imagen": "img/asopasime.jpg",
+   "enlace": "boletines/tema-asopasime.html",
+   "descripcion": "Ver todo sobre antidiabéticos, adelgazantes y agonistas GLP-1: alertas, informe especial y boletines."
+  }
+ ],
+ "visible": false,
+ "_nota_visible": "Ocultos el 25 nov 2026 por pedido del Dr. Andía: se reemplazarán con \"motivaciones temáticas\" que él enviará. Para volver a mostrarlos: \"visible\": true."
+}

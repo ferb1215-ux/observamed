@@ -1,0 +1,323 @@
+{
+  "titulo": "La sentencia del Consejo de Estado sobre precios de medicamentos",
+  "subtitulo": "El Consejo de Estado confirmó que el Estado vulneró derechos colectivos por fallas en la política de precios, la vigilancia y el abastecimiento de medicamentos, y ordenó construir una nueva política farmacéutica nacional. Aquí explicamos qué dice, qué ordena y cómo avanza su cumplimiento.",
+  "documento": {
+    "archivo": "docs/sentencia-consejo-de-estado-2026-09-17.pdf",
+    "titulo": "Sentencia de segunda instancia (PDF, 73 páginas)"
+  },
+  "ficha": [
+    [
+      "Corporación",
+      "Consejo de Estado · Sala de lo Contencioso Administrativo · Sección Primera (p. 1)"
+    ],
+    [
+      "Consejero ponente",
+      "Pablo Andrés Córdoba Acosta; firman también Carlos Fernando Mantilla Navarro y Nubia Margoth Peña Garzón (pp. 1, 73)"
+    ],
+    [
+      "Fecha",
+      "17 de septiembre de 2026 (p. 1)"
+    ],
+    [
+      "Radicación",
+      "25000-23-41-000-2019-00763-02 (p. 1)"
+    ],
+    [
+      "Tipo de proceso",
+      "Acción popular: protección de los derechos e intereses colectivos (p. 1)"
+    ],
+    [
+      "Demandante",
+      "Procuraduría General de la Nación, Procurador Delegado para la Salud, Protección Social y el Trabajo Decente (pp. 1-2)"
+    ],
+    [
+      "Demandados",
+      "Ministerio de Salud y Protección Social; Ministerio de Comercio, Industria y Turismo; Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos (CNPMD); Superintendencia Nacional de Salud; Superintendencia de Industria y Comercio (p. 1)"
+    ],
+    [
+      "Vinculados",
+      "INVIMA; además el Tribunal vinculó a la ADRES y a la Contraloría General de la República (pp. 1, 10-11)"
+    ],
+    [
+      "Coadyuvantes",
+      "Asociación Líderes en Acción, Colegio Médico de Cundinamarca y Bogotá y AFIDRO (pp. 10-11)"
+    ],
+    [
+      "Qué decide",
+      "Las apelaciones de MinSalud, INVIMA y la Superintendencia de Salud, y la apelación adhesiva de la SIC, contra la sentencia del Tribunal Administrativo de Cundinamarca del 12 de diciembre de 2024 (p. 1)"
+    ]
+  ],
+  "palabras_simples": [
+    "La Procuraduría demandó al Estado porque, según dijo, el control de precios de los medicamentos en Colombia cubre solo una parte pequeña de los productos y el resto casi no se vigila. Afirmó que eso encarece las compras públicas y lo que pagan las personas de su bolsillo (pp. 4-5, 7).",
+    "El Tribunal Administrativo de Cundinamarca le dio la razón en parte el 12 de diciembre de 2024: encontró tres problemas probados, fallas en la política de precios, en la vigilancia y control, y en el abastecimiento de medicamentos (p. 15). Ordenó crear una mesa de trabajo para construir una nueva política farmacéutica nacional, porque la anterior (CONPES 155 de 2012) perdió vigencia en 2021 (pp. 12, 45, 47).",
+    "Varias entidades apelaron. El Consejo de Estado confirmó casi todo, corrigió un punto (la nueva política no tiene que ser obligatoriamente un documento CONPES: puede adoptarse en otro instrumento jurídico idóneo) y añadió lo que faltaba: un comité que vigile que la sentencia se cumpla (pp. 57, 70-73)."
+  ],
+  "decisiones": [
+    {
+      "sello": "Modifica",
+      "titulo": "Mesa de trabajo para una nueva política farmacéutica",
+      "texto": "Sigue la mesa de trabajo dirigida por MinSalud, la CNPMD y el INVIMA, con los mismos participantes y nueve puntos de estudio. La política puede quedar en un CONPES o en otro instrumento jurídico idóneo. Debe conformarse dentro del mes siguiente a la notificación; MinSalud preside y rinde informes de avance al magistrado (pp. 71-72)."
+    },
+    {
+      "sello": "Adiciona",
+      "titulo": "Comité de verificación del cumplimiento",
+      "texto": "Nuevo. Lo preside el magistrado sustanciador del Tribunal y lo integran la Procuraduría, un representante con poder de decisión de cada entidad demandada y vinculada, y el Ministerio Público. El magistrado puede sumar otras entidades (p. 73)."
+    },
+    {
+      "sello": "Confirma",
+      "titulo": "Todo lo demás del fallo de 2024",
+      "texto": "Queda en firme la declaración de vulneración de derechos colectivos y las órdenes a MinSalud e INVIMA (Plan de Respuesta Urgente contra el desabastecimiento), a la SIC (gestiones sancionatorias), a la Superintendencia de Salud (procesos por desviación de recursos y auditorías a IPS) y a la ADRES (trámites de reintegro con informe en tres meses) (pp. 13-14, 70, 73)."
+    },
+    {
+      "sello": "Además",
+      "titulo": "Costas, Defensoría y expediente",
+      "texto": "No hay condena en costas; se envía copia a la Defensoría del Pueblo; cuando quede en firme, el expediente vuelve al Tribunal de origen (p. 73)."
+    }
+  ],
+  "mesa_puntos": [
+    "Reformular la política de control de precios de medicamentos y dispositivos médicos, garantizando el acceso de la población; la libre competencia no es un derecho absoluto.",
+    "Analizar estrategias de regulación del mercado: genéricos de menor precio, compras descentralizadas, subastas inversas o compras públicas, acuerdos marco de precios.",
+    "Crear o fortalecer un sistema de datos con el inventario y el precio de los medicamentos; bajo el modelo del SISMED, podría replantearse para que sea público, revisable y dinámico.",
+    "Implementar el Sistema de Control Electrónico de Facturación.",
+    "Soluciones concretas contra el desabastecimiento, incluido fortalecer al INVIMA para expedir registros sanitarios en menos tiempo.",
+    "Diseñar y ejecutar la política nacional de investigación, desarrollo, innovación y producción farmacéutica para la autonomía sanitaria.",
+    "Patentes y propiedad industrial: actualización de manuales.",
+    "Evaluar los instrumentos de financiación y saneamiento del déficit del sistema de salud (recobros, presupuestos máximos, acuerdo de punto final).",
+    "Cronograma de reuniones y actividades."
+  ],
+  "por_que_importa": [
+    {
+      "titulo": "SISMED público, revisable y dinámico",
+      "texto": "Uno de los puntos que la mesa debe estudiar es un sistema de datos de inventario y precios de medicamentos que, bajo el modelo del SISMED, podría replantearse para que sea público, revisable y dinámico (pp. 13, 72). Es el tipo de información que el Observatorio del Medicamento analiza y publica."
+    },
+    {
+      "titulo": "Información de precios confiable y pública",
+      "texto": "La sentencia recuerda que la primera estrategia de la política farmacéutica de 2012 buscaba información confiable, oportuna y pública sobre precios, para resolver problemas de transparencia y asimetría de información (p. 48)."
+    },
+    {
+      "titulo": "El reporte al SISMED también es un derecho de los consumidores",
+      "texto": "La Sala cita su propia sentencia del 26 de marzo de 2026, que amparó los derechos de los consumidores en un caso de incumplimiento del reporte de datos al SISMED (p. 36)."
+    },
+    {
+      "titulo": "Un aliado del Observatorio participó en el proceso",
+      "texto": "El Colegio Médico de Cundinamarca y Bogotá fue aceptado como coadyuvante el 13 de marzo de 2024 (p. 11)."
+    }
+  ],
+  "cifras_demanda": {
+    "aviso": "Son afirmaciones de la Procuraduría en su demanda; la sentencia no las da por probadas una por una.",
+    "items": [
+      [
+        "2,5 %",
+        "de los medicamentos tendría precio máximo aplicable a compras con recursos de la UPC y recobros (pp. 4-5)"
+      ],
+      [
+        "$42.628 millones",
+        "en sobrecostos de recobros pagados por la ADRES entre enero de 2018 y agosto de 2019 (p. 6)"
+      ],
+      [
+        "2.645",
+        "vigilados (74 % de los registrados en SISMED) habrían vendido por encima del precio máximo en el primer trimestre de 2019 (p. 6)"
+      ],
+      [
+        "21 %",
+        "del gasto total en salud corresponde a medicamentos (p. 8)"
+      ]
+    ]
+  },
+  "linea_tiempo": [
+    [
+      "2012-08-30",
+      "CONPES 155: Política Farmacéutica Nacional, con vigencia de 10 años (pp. 8, 45)"
+    ],
+    [
+      "2015-02-16",
+      "Ley 1751 (Estatutaria de Salud): el artículo 23 ordena una Política Farmacéutica Nacional (p. 44)"
+    ],
+    [
+      "2019-09-04",
+      "Se admite la demanda de la Procuraduría (p. 10)"
+    ],
+    [
+      "2021",
+      "El CONPES 155 pierde vigencia (pp. 45, 47)"
+    ],
+    [
+      "2023-10-30",
+      "Medida cautelar de urgencia y vinculación del INVIMA (pp. 11, 38)"
+    ],
+    [
+      "2024-03-13",
+      "Se acepta como coadyuvante al Colegio Médico de Cundinamarca y Bogotá (p. 11)"
+    ],
+    [
+      "2024-12-12",
+      "Sentencia de primera instancia del Tribunal Administrativo de Cundinamarca (p. 12)"
+    ],
+    [
+      "2025-01",
+      "Apelan la Superintendencia de Salud, MinSalud e INVIMA; en marzo, la SIC se adhiere (pp. 15, 18, 26, 28)"
+    ],
+    [
+      "2026-09-17",
+      "Sentencia de segunda instancia del Consejo de Estado: confirma, modifica y adiciona (pp. 1, 73)"
+    ]
+  ],
+  "apelaciones": [
+    [
+      "Ministerio de Salud",
+      "Ya hay instrumentos de política farmacéutica; la política no debe atarse a un CONPES; la orden sobre desabastecimiento excede la demanda (pp. 18-25). Prosperó solo lo del instrumento (p. 53)."
+    ],
+    [
+      "INVIMA",
+      "No regula precios ni es responsable exclusivo del desabastecimiento; no fue demandado desde el inicio (pp. 26-28). No prosperó."
+    ],
+    [
+      "Superintendencia de Salud",
+      "La sentencia no analizó su conducta; no es competente para regular precios (pp. 15-18). No prosperó."
+    ],
+    [
+      "Superintendencia de Industria y Comercio",
+      "La orden repite sus funciones legales y las pretensiones no se dirigían contra ella (pp. 28-29). No prosperó."
+    ]
+  ],
+  "glosario": [
+    [
+      "Acción popular",
+      "Mecanismo judicial para proteger derechos de toda la comunidad; puede ejercerlo cualquier persona o entidad (pp. 32-33)."
+    ],
+    [
+      "Primera y segunda instancia",
+      "El Tribunal decidió primero; el Consejo de Estado revisa los puntos apelados (pp. 1, 30)."
+    ],
+    [
+      "Confirmar, modificar, adicionar",
+      "Mantener, cambiar o agregar partes de la sentencia apelada (pp. 71-73)."
+    ],
+    [
+      "CNPMD",
+      "Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos: formula la política de regulación de precios (pp. 37, 67)."
+    ],
+    [
+      "SISMED",
+      "Sistema de información de precios de medicamentos (pp. 6, 13, 36, 72)."
+    ],
+    [
+      "CONPES",
+      "Documento del Consejo Nacional de Política Económica y Social que plasma una política pública; lo coordina el DNP (pp. 53-55)."
+    ],
+    [
+      "Recobro",
+      "Cobro a la ADRES por medicamentos no incluidos en el Plan de Beneficios (pp. 5, 7)."
+    ],
+    [
+      "Comité de verificación",
+      "Figura de la Ley 472 de 1998 que vigila el cumplimiento del fallo (pp. 70, 73)."
+    ]
+  ],
+  "pendientes": [
+    "Conformar la mesa de trabajo dentro del mes siguiente a la notificación e informar sus integrantes al magistrado (p. 72).",
+    "Instalar el comité de verificación del cumplimiento (p. 73).",
+    "Informes de gestión y avance de MinSalud al magistrado sustanciador (p. 72).",
+    "La sentencia no indica la fecha de notificación; por eso aún no se pueden fijar las fechas de estos plazos."
+  ],
+  "actualizaciones": [
+    {
+      "fecha": "2026-09-17",
+      "titulo": "El Consejo de Estado dicta la sentencia de segunda instancia",
+      "texto": "Confirma el fallo de 2024, ajusta la orden de la mesa de trabajo (la política puede adoptarse en un CONPES u otro instrumento idóneo) y crea un comité de verificación del cumplimiento.",
+      "enlace": "docs/sentencia-consejo-de-estado-2026-09-17.pdf"
+    },
+    {
+      "fecha": "2026-10-21",
+      "titulo": "Análisis de la Fundación Observamed STAR",
+      "texto": "Publicamos nuestra lectura de la sentencia: una infografía, las órdenes que siguen en firme para cada entidad, lo que el fallo hace bien, los riesgos para que se cumpla y un pronóstico de viabilidad. El análisis completo se puede descargar en PDF.",
+      "enlace": "docs/analisis-observamed-nueva-pfn-2026.pdf"
+    }
+  ],
+  "hilo": [
+    "La Procuraduría demandó al Estado en 2019 con una acción popular: según la demanda, el control de precios de los medicamentos cubre una parte muy pequeña del mercado y el resto casi no se vigila (pp. 2-5).",
+    "Demandó al Ministerio de Salud, al Ministerio de Comercio, a la Comisión Nacional de Precios de Medicamentos, a la Superintendencia de Salud y a la Superintendencia de Industria y Comercio; luego se vinculó al INVIMA, la ADRES y la Contraloría (pp. 1, 10-11).",
+    "El Colegio Médico de Cundinamarca y Bogotá se sumó al proceso como coadyuvante en marzo de 2024 (p. 11).",
+    "El 12 de diciembre de 2024 el Tribunal Administrativo de Cundinamarca encontró tres problemas probados: fallas en la política de precios, en la vigilancia y control, y desabastecimiento (pp. 12, 15).",
+    "La política farmacéutica nacional (CONPES 155 de 2012) perdió vigencia en 2021 y no se demostró una nueva. Por eso el Tribunal ordenó una mesa de trabajo para construirla (pp. 12, 45-47).",
+    "El Ministerio de Salud, el INVIMA y las superintendencias apelaron. El 17 de septiembre de 2026 el Consejo de Estado confirmó el fallo casi completo (pp. 1, 70-73).",
+    "Solo cambió una cosa: la nueva política puede quedar en un CONPES o en otro instrumento jurídico idóneo (pp. 53, 71).",
+    "Y añadió algo que faltaba: un comité que vigile que la sentencia se cumpla, presidido por el magistrado del Tribunal (p. 73).",
+    "Uno de los nueve temas que debe estudiar la mesa es un sistema de datos de precios que, bajo el modelo del SISMED, sea público, revisable y dinámico (p. 72).",
+    "Lo que sigue: conformar la mesa dentro del mes siguiente a la notificación, instalar el comité de verificación y recibir los informes de avance del Ministerio. Aquí iremos contando cada paso (pp. 72-73)."
+  ],
+  "infografia": {
+    "archivo": "img/sentencia/infografia-analisis-observamed.jpg",
+    "alt": "Infografía de la Fundación Observamed STAR: análisis técnico-jurídico de la sentencia del Consejo de Estado y la nueva política farmacéutica nacional",
+    "pie": "Análisis de la Fundación Observamed STAR. Las cifras de sobrecostos y desregulación provienen de la demanda de la Procuraduría y de los informes citados en el proceso; la sentencia no las da todas por probadas."
+  },
+  "analisis_pdf": {
+    "archivo": "docs/analisis-observamed-nueva-pfn-2026.pdf",
+    "titulo": "Análisis estructural de la nueva política farmacéutica nacional (Observamed STAR, 15 láminas)"
+  },
+  "ordenes_vigentes": [
+    [
+      "MinSalud e INVIMA",
+      "Seguir ejecutando el Plan de Respuesta Urgente a la crisis de desabastecimiento de medicamentos e insumos (orden 2.2, p. 13)."
+    ],
+    [
+      "Superintendencia de Industria y Comercio",
+      "Continuar las gestiones sancionatorias por el régimen de control de precios, incluidos recobros y reintegros, y estudiar si su equipo es suficiente para la tarea que le asignó la ley (orden 2.3, pp. 13-14)."
+    ],
+    [
+      "Superintendencia Nacional de Salud",
+      "Adelantar procesos administrativos cuando compruebe desviación de recursos por sobrecostos y auditar a las IPS en las que una EPS tenga más del 50 % de participación, para saber si se pagaron medicamentos por encima del precio máximo (orden 2.4, p. 14)."
+    ],
+    [
+      "ADRES",
+      "Iniciar los trámites para el reintegro en dinero de los ingresos obtenidos por eventuales sobrecostos en el precio de medicamentos, frente a 16 empresas y personas (laboratorios, droguerías, cooperativas e IPS) señaladas en la orden (orden 2.5, p. 14)."
+    ]
+  ],
+  "lectura_observatorio": {
+    "fortalezas": [
+      [
+        "Une precio y abastecimiento",
+        "Trata la falta de medicamentos y la especulación de precios como un mismo problema, y pone a trabajar juntos al INVIMA y a la Comisión de Precios."
+      ],
+      [
+        "No se queda en el futuro",
+        "Además de la política nueva, mantiene órdenes concretas para la SIC, la Superintendencia de Salud y la ADRES sobre los sobrecostos ya pagados."
+      ],
+      [
+        "Abre la mesa a la sociedad",
+        "Pacientes, academia y sociedad civil quedan sentados en la construcción de la política, no solo el Ministerio."
+      ]
+    ],
+    "riesgos": [
+      [
+        "Parálisis por análisis",
+        "Una mesa con decenas de actores con intereses opuestos puede alargar las discusiones sin decisiones a tiempo."
+      ],
+      [
+        "Capacidad y presupuesto",
+        "Las órdenes exigen más capacidad técnica al INVIMA, la SIC y la Superintendencia, pero el fallo no asigna recursos."
+      ],
+      [
+        "Un problema con muchas causas",
+        "El desabastecimiento también depende de materia prima y logística global, que las órdenes por sí solas no resuelven."
+      ]
+    ],
+    "viabilidad": [
+      [
+        "Jurídica",
+        "Alta",
+        "Las órdenes se apoyan en la Ley Estatutaria 1751 de 2015 y ahora tienen un comité que vigila su cumplimiento."
+      ],
+      [
+        "Técnica",
+        "Media",
+        "El control electrónico de facturación y un SISMED dinámico requieren infraestructura de datos que hoy no existe."
+      ],
+      [
+        "Política",
+        "Compleja",
+        "Se espera resistencia por la renegociación de márgenes, las patentes y la recuperación de dineros por parte de la ADRES."
+      ]
+    ]
+  }
+}

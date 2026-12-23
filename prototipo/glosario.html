@@ -1,0 +1,1294 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Glosario — Entender las palabras del Observatorio del Medicamento</title>
+<meta name="description" content="Qué significan CUM, PreMaxRef, PRA, SISMED, CNPMyDM y los demás términos que aparecen en los boletines del Observatorio del Medicamento."/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"/>
+<style>
+:root{--azul-oscuro:#2A52C4;--azul-rey:#3B7AE0;--turquesa:#00A3C4;--gris-medio:#E4E7EC;
+--gris-borde:#DDE2EA;--text-dark:#111827;--text-med:#374151;--text-light:#6B7280}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#F7FAFF;
+color:var(--text-dark);line-height:1.7}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:#fff;
+border-bottom:1px solid var(--gris-medio);position:sticky;top:0;z-index:20}
+nav img{height:44px} nav a{color:var(--text-med);text-decoration:none;font-weight:700;font-size:.9rem}
+header{padding:44px 22px 10px;text-align:center;
+background:radial-gradient(800px 380px at 50% -20%,rgba(0,163,196,.10),transparent 62%),#F7FAFF}
+.k{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:900;letter-spacing:.14em;
+text-transform:uppercase;color:var(--azul-oscuro);margin-bottom:12px}
+.k::before{content:'';width:22px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--azul-rey),var(--turquesa))}
+h1{font-size:clamp(1.8rem,4.2vw,2.7rem);font-weight:900;letter-spacing:-1.2px;margin-bottom:10px}
+header p{color:var(--text-med);max-width:620px;margin:0 auto;font-size:1.03rem}
+main{max-width:1080px;margin:0 auto;padding:26px 22px 70px}
+.buscar{position:sticky;top:73px;z-index:15;background:#F7FAFF;padding:14px 0 10px}
+#q{width:100%;border:2px solid var(--gris-borde);border-radius:14px;padding:13px 16px;font-size:1rem;
+font-family:inherit;outline:0;background:#fff;transition:border-color .2s,box-shadow .2s}
+#q:focus{border-color:var(--azul-rey);box-shadow:0 0 0 4px rgba(59,122,224,.13)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.ch{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--gris-borde);background:#fff;
+color:var(--text-med);font-family:inherit;font-size:.82rem;font-weight:800;padding:7px 14px;
+border-radius:99px;cursor:pointer;transition:all .18s}
+.ch i{width:8px;height:8px;border-radius:99px}
+.ch:hover{border-color:var(--azul-rey)}
+.ch.on{background:var(--text-dark);border-color:var(--text-dark);color:#fff}
+.ch.on i{background:#fff!important}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:15px;margin-top:8px}
+.term{background:#fff;border:1px solid var(--gris-medio);border-radius:18px;padding:20px 22px;
+box-shadow:0 2px 12px rgba(42,82,196,.06);transition:transform .2s,box-shadow .2s}
+.term:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(42,82,196,.12)}
+.cab{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sig{color:#fff;font-weight:900;font-size:.82rem;letter-spacing:.02em;padding:5px 13px;border-radius:99px}
+.grp{font-size:.64rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+.term h3{font-size:1.02rem;font-weight:800;letter-spacing:-.3px;line-height:1.3;margin-bottom:8px}
+.que{color:var(--text-med);font-size:.93rem;text-align:justify;hyphens:auto;margin-bottom:12px}
+.por{background:#F7FAFF;border-left:3px solid var(--azul-rey);border-radius:0 10px 10px 0;
+padding:10px 14px;font-size:.88rem;color:var(--text-med);text-align:justify;hyphens:auto}
+.por b{color:var(--azul-oscuro)}
+.alias{margin-top:10px;font-size:.8rem;color:var(--text-light)}
+.alias b{color:var(--text-med)}
+#vacio{display:none;text-align:center;color:var(--text-light);padding:40px 0}
+footer{text-align:center;color:var(--text-light);font-size:.8rem;padding:26px;border-top:1px solid var(--gris-medio)}
+
+/* ============ MÓVIL: quitar saturación de la entrada ============ */
+@media(max-width:760px){
+  /* fuera las barras que duplican lo que ya está más abajo */
+  .vers,.tira{display:none !important}
+  .indice{display:none !important}
+  /* barra superior compacta */
+  nav{padding:10px 14px}
+  .logo-nav{height:36px}
+  .btn{padding:9px 15px;font-size:.8rem}
+  .btn-flip-mini span{display:none}
+  /* hero más respirado */
+  header.port,header.hero{padding:26px 16px 22px}
+  .masthead{gap:6px;margin-bottom:14px}
+  .tag{font-size:.66rem;padding:4px 9px}
+  .masthead .tag:nth-child(n+3){display:none}
+  h1{font-size:clamp(1.55rem,7.2vw,2rem);letter-spacing:-.8px;margin-bottom:12px}
+  .entradilla,.bajada{font-size:.98rem}
+  .chip-oferta{font-size:.76rem;padding:6px 13px}
+  .eyebrow{font-size:.64rem;letter-spacing:.1em}
+  /* sellos y demo, más abajo y más chicos */
+  .sellos{gap:16px;margin-top:20px;padding-top:16px}
+  .sellos .sv{font-size:.84rem} .sellos .sb{font-size:.62rem}
+  .demo-flot{display:none}
+  .demo{transform:none}
+  /* secciones y tarjetas */
+  section{padding:32px 0}
+  .wrap,.ancho{padding:0 16px}
+  h2{font-size:clamp(1.25rem,5.6vw,1.6rem)}
+  .sub{font-size:.93rem}
+  .card,.cifra,.norma,.tarj{padding:16px 18px}
+  .cifras{gap:9px}
+  /* pies y muros */
+  .muro{grid-template-columns:1fr 1fr;gap:9px}
+  .lg{min-height:74px;padding:10px}
+  .lg img{max-height:44px}
+  .pie{gap:20px}
+}
+@media(max-width:420px){
+  .muro{grid-template-columns:1fr}
+  .cifras{grid-template-columns:1fr}
+  h1{font-size:1.5rem}
+}
+
+/* ---------- encabezamiento institucional: los tres logos ---------- */
+.marca-nav{display:flex;align-items:center;gap:15px;flex-shrink:0;min-width:0}
+.sep-nav{width:1px;height:34px;background:#e3e8ef;flex-shrink:0}
+.coed{display:flex;align-items:center;gap:13px;min-width:0}
+.coed-t{font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;color:#7b8794;
+  font-weight:700;line-height:1.35;max-width:52px;flex-shrink:0}
+.coed-l{display:flex;align-items:center;gap:14px;min-width:0}
+.coed-l a{display:block;flex-shrink:0;perspective:600px}
+.coed-l .giro{display:block;position:relative;height:34px;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.coed-l .cara{display:flex;align-items:center;height:34px;backface-visibility:hidden}
+.coed-l .cara.b{position:absolute;inset:0;transform:rotateY(180deg)}
+.coed-l .cara img{max-height:34px;width:auto;display:block}
+.coed-l.rebrand .giro{transform:rotateY(180deg)}
+.coed-l a:hover{opacity:.78}
+@media(max-width:1180px){.coed-t{display:none}}
+@media(max-width:860px){
+  .marca-nav{gap:10px}.coed{gap:9px}.coed-l{gap:10px}
+  .sep-nav{height:26px}
+  .coed-l .giro,.coed-l .cara{height:26px}.coed-l .cara img{max-height:26px}
+}
+@media(max-width:400px){.coed-l{gap:8px}.coed-l .giro,.coed-l .cara{height:23px}.coed-l .cara img{max-height:23px}}
+
+.coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:44px}
+.coed-l a.sello-c .cara img{max-height:44px}
+@media(max-width:860px){.coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:34px}
+  .coed-l a.sello-c .cara img{max-height:34px}}
+@media(max-width:400px){.coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:30px}
+  .coed-l a.sello-c .cara img{max-height:30px}}
+.trio a.sello-c img{max-height:44px}
+@media(max-width:520px){.trio a.sello-c img{max-height:33px}}
+
+/* --- cortes recalculados tras sumar los logos del Colegio y el Monitor --- */
+@media(max-width:1460px){
+  .sello{display:none !important}
+  .coed-t{display:none}
+  .nav-links{gap:14px}
+}
+@media(max-width:1430px){
+  .nav-links{gap:12px;font-size:0.82rem}
+}
+@media(max-width:1320px){
+  .nav-links a.sec{display:none}
+  .nav-links{gap:14px;font-size:0.85rem}
+}
+@media(max-width:1060px){
+  .nav-links a:not(.btn){display:none}
+  .nav-links{gap:14px;font-size:0.88rem}
+}
+@media(max-width:620px){
+  nav{gap:8px;padding:9px 11px}
+  .logo-nav{height:30px}
+  .marca-nav{gap:8px}
+  .coed-l{gap:8px}
+  .sep-nav{height:22px}
+  .coed-l .giro,.coed-l .cara{height:22px}
+  .coed-l .cara img{max-height:22px}
+  .coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:28px}
+  .coed-l a.sello-c .cara img{max-height:28px}
+  .nav-links{gap:8px}
+  .nav-links .btn{font-size:0.74rem;padding:8px 13px}
+}
+
+@media(max-width:380px){.nav-links{gap:5px}.coed-l{gap:6px}
+  .nav-links .btn{font-size:0.7rem;padding:7px 11px}
+  .logo-nav{height:27px}}
+
+@media(max-width:392px){.nav-links{gap:4px}.coed-l{gap:5px}
+  .nav-links .btn{font-size:0.62rem;padding:6px 8px}
+  .logo-nav{height:24px}nav{padding:8px 7px;gap:5px}
+  .sep-nav{height:19px}
+  .coed-l .giro,.coed-l .cara{height:18px}
+  .coed-l .cara img{max-height:18px}
+  .coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:24px}
+  .coed-l a.sello-c .cara img{max-height:24px}}
+
+.sello .s{white-space:nowrap}
+
+/* ---------- menú de hamburguesa (celular) ---------- */
+.ham{display:none;flex-direction:column;justify-content:center;gap:4px;width:40px;height:38px;
+  padding:0 9px;border:1.5px solid var(--gris-medio);background:#fff;border-radius:11px;
+  cursor:pointer;flex-shrink:0;transition:border-color .18s}
+.ham span{display:block;height:2px;width:100%;background:var(--text-dark);border-radius:2px;
+  transition:transform .25s,opacity .2s}
+.ham[aria-expanded="true"]{border-color:var(--azul-rey)}
+.ham[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.ham[aria-expanded="true"] span:nth-child(2){opacity:0}
+.ham[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mmenu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+  border-bottom:1px solid var(--gris-medio);box-shadow:0 14px 34px rgba(20,45,90,.13);
+  padding:8px 14px 14px;z-index:70}
+.mmenu.abierto{display:block}
+.mmenu a{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;
+  font-weight:800;font-size:1rem;color:var(--text-dark);border-bottom:1px solid #eef2f8}
+.mmenu a:last-of-type{border-bottom:none}
+.mmenu a:hover,.mmenu a:active{color:var(--azul-rey);text-decoration:none}
+.mmenu a small{font-size:.72rem;font-weight:700;color:var(--text-light)}
+.mmenu .cta{margin-top:11px;background:var(--azul-rey);color:#fff !important;justify-content:center;
+  border-radius:980px;padding:14px;border:none}
+.mmenu .flip{margin-top:9px;justify-content:center;border:1.5px solid var(--gris-medio);
+  border-radius:980px;padding:12px;font-size:.88rem;color:var(--text-med)}
+@media(max-width:1060px){
+  .ham{display:flex}
+  nav{position:sticky}
+  .nav-links .btn-flip-mini{display:none}
+  .nav-links .btn{display:none}
+  .nav-bol{display:none}
+}
+/* con el menú recogido sobra espacio: logos aliados más grandes */
+@media(max-width:1060px){
+  .coed-l{gap:13px}
+  .coed-l .giro,.coed-l .cara{height:32px}
+  .coed-l .cara img{max-height:32px}
+  .coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:42px}
+  .coed-l a.sello-c .cara img{max-height:42px}
+  .sep-nav{height:32px}
+  .logo-nav,.marca-nav>a:first-child img{height:38px;width:auto;max-width:none}
+}
+@media(max-width:520px){
+  .coed-l{gap:11px}
+  .coed-l .giro,.coed-l .cara{height:28px}
+  .coed-l .cara img{max-height:28px}
+  .coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:37px}
+  .coed-l a.sello-c .cara img{max-height:37px}
+  .sep-nav{height:28px}
+  .logo-nav,.marca-nav>a:first-child img{height:32px;width:auto;max-width:none}
+  nav{padding:9px 12px;gap:9px}
+}
+@media(max-width:390px){
+  .coed-l{gap:9px}
+  .coed-l .giro,.coed-l .cara{height:25px}
+  .coed-l .cara img{max-height:25px}
+  .coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:33px}
+  .coed-l a.sello-c .cara img{max-height:33px}
+  .logo-nav,.marca-nav>a:first-child img{height:28px;width:auto;max-width:none}
+  .ham{width:37px;height:35px}
+}
+
+@media(max-width:374px){
+  nav{padding:8px 8px;gap:6px}
+  .marca-nav{gap:6px}
+  .coed-l{gap:7px}
+  .logo-nav,.marca-nav>a:first-child img{height:25px;width:auto;max-width:none}
+  .coed-l .giro,.coed-l .cara{height:22px}
+  .coed-l .cara img{max-height:22px}
+  .coed-l a.sello-c .giro,.coed-l a.sello-c .cara{height:29px}
+  .coed-l a.sello-c .cara img{max-height:29px}
+  .ham{width:34px;height:33px}
+}
+
+/* ---------- banda de alianzas (debajo de la barra) ---------- */
+.alianzas{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;
+  background:#F6F9FD;border-bottom:1px solid var(--gris-medio);padding:12px 18px;row-gap:12px}
+.alianzas .et{font-size:.6rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--text-light);flex-shrink:0}
+.alianzas a,.alianzas>.partner-static{display:block;flex-shrink:0;perspective:700px}
+.alianzas .giro{display:block;position:relative;height:44px;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.alianzas .cara{display:flex;align-items:center;height:44px;backface-visibility:hidden}
+.alianzas .cara.b{position:absolute;inset:0;transform:rotateY(180deg)}
+.alianzas .cara img{max-height:44px;width:auto;display:block}
+.alianzas a.cuad .giro,.alianzas a.cuad .cara{height:52px}
+.alianzas a.cuad .cara img{max-height:52px}
+.alianzas.rebrand .giro{transform:rotateY(180deg)}
+.alianzas a:hover{opacity:.8}
+@media(max-width:900px){
+  .alianzas{gap:18px;padding:10px 14px}
+  .alianzas .giro,.alianzas .cara{height:34px}
+  .alianzas .cara img{max-height:34px}
+  .alianzas a.cuad .giro,.alianzas a.cuad .cara{height:40px}
+  .alianzas a.cuad .cara img{max-height:40px}
+}
+@media(max-width:620px){
+  /* en celular se parten en dos filas, pero se leen */
+  .alianzas{gap:20px 22px;padding:11px 12px}
+  .alianzas .et{width:100%;text-align:center;margin-bottom:-4px}
+  .alianzas .giro,.alianzas .cara{height:36px}
+  .alianzas .cara img{max-height:36px}
+  .alianzas a.cuad .giro,.alianzas a.cuad .cara{height:44px}
+  .alianzas a.cuad .cara img{max-height:44px}
+}
+@media(max-width:380px){
+  .alianzas{gap:16px 18px}
+  .alianzas .giro,.alianzas .cara{height:30px}
+  .alianzas .cara img{max-height:30px}
+  .alianzas a.cuad .giro,.alianzas a.cuad .cara{height:37px}
+  .alianzas a.cuad .cara img{max-height:37px}
+}
+/* franja superior nueva (6 oct 2026) */
+.alianzas.aliad{--linea:#E4E7EC;--azul:#2A52C4;--azul-rey:#3B7AE0}
+.alianzas.aliad{--w:min(196px,calc((100vw - 120px)/7));--h:min(86px,calc(var(--w)*.44));display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:14px 16px;background:#F4F6FA;border-bottom:4px solid var(--azul)}
+.alianzas.aliad a,.alianzas.aliad>.partner-static{width:var(--w);height:var(--h);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--linea);border-radius:8px;padding:6px;perspective:700px;overflow:hidden;transition:.2s}
+.alianzas.aliad a:hover{border-color:var(--azul-rey);box-shadow:0 4px 14px rgba(42,82,196,.15)}
+.alianzas.aliad a.pro{padding:0;border:0}
+.alianzas.aliad a.pro{background:transparent}
+.alianzas.aliad a.pro img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 2px 10px rgba(11,18,32,.15)}
+.alianzas.aliad img{max-width:100%;max-height:calc(var(--h) - 12px);width:auto;height:auto;display:block;object-fit:contain}
+.alianzas.aliad .giro{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.alianzas.aliad .cara{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.alianzas.aliad .cara.b{transform:rotateY(180deg)}
+.alianzas.aliad .sep,.alianzas.aliad .et{display:none}
+@media (max-width:1300px){.alianzas.aliad{--w:168px;--h:74px}}
+@media (max-width:1060px){.alianzas.aliad{--w:150px;--h:66px}}
+@media (max-width:760px){.alianzas.aliad{--w:47%;--h:62px;gap:8px;padding:10px 8px}}
+.alianzas.aliad.rebrand .giro{transform:rotateY(180deg)}
+.partner-static{cursor:default}
+.term:target{outline:3px solid #F4BC3F;outline-offset:3px;box-shadow:0 10px 30px rgba(42,82,196,.22)}
+.term{scroll-margin-top:190px}
+</style><!--IDIOMA-HEAD--><link rel="alternate" hreflang="es" href="https://jazzy-malasada-956fbc.netlify.app/glosario.html"/><link rel="alternate" hreflang="en" href="https://jazzy-malasada-956fbc.netlify.app/en/glosario.html"/><link rel="alternate" hreflang="x-default" href="https://jazzy-malasada-956fbc.netlify.app/glosario.html"/><!--/IDIOMA-HEAD-->
+<!--SITIO--><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/><link rel="stylesheet" href="css/sitio.css"/><!--/SITIO-->
+</head><body>
+<div class="alianzas aliad"><a class="pro" href="https://www.observamed.com/" target="_blank" rel="noopener" title="Observamed · observamed.com"><img src="img/banner-observamed.svg" alt="Observamed · Observatorio Médico · STAR"/></a><a href="https://www.somosveedoresensalud.org/" target="_blank" rel="noopener" title="Comité de Veeduría y Cooperación en Salud (CVCS)"><img src="img/cvcs-banner.jpg" alt="CVCS · Comité de Veeduría y Cooperación en Salud"/></a><a href="https://www.colmedcundibogota.com/boletin-salud-al-dia-no-36/" target="_blank" rel="noopener" title="Boletín Salud al Día · Colegio Médico de Cundinamarca y Bogotá"><img src="img/salud-al-dia-banner.jpg" alt="Boletín Salud al Día No. 36 · Colegio Médico de Cundinamarca y Bogotá · Federación Médica Colombiana"/></a><a href="https://fundacionelmonitordelasalud.org/" target="_blank" rel="noopener" title="Fundación El Monitor de la Salud"><img src="img/monitor.png" alt="Fundación El Monitor de la Salud"/></a><a href="https://colhemofilicos.org.co/" target="_blank" rel="noopener" title="Colhemofílicos"><img src="img/colhemofilicos-banner.svg" alt="Colhemofílicos"/></a><a href="https://www.med-informatica.net/VCACELAPSS/Inicio.htm" target="_blank" rel="noopener" title="Veeduría Ciudadana VCACELAPSS"><img src="img/vcacelapss.jpg" alt="Veeduría Ciudadana VCACELAPSS"/></a><a href="https://www.med-informatica.net/ASMEDASnacional/1PedroAContrerasRivera_SistemaDeSaludCo.html" target="_blank" rel="noopener" title="ASMEDAS · Asociación Médica Sindical Colombiana"><img src="img/asmedas-limpio.jpg" alt="ASMEDAS · Asociación Médica Sindical Colombiana"/></a></div><!--CABECERA--><div class="sc-cab"><div class="sc-in"><a class="sc-logo" href="index.html"><img src="img/marca.svg" alt="Observamed STAR · Observatorio del Medicamento"/></a><div class="sc-nav" role="navigation" aria-label="Principal"><a href="boletines/index.html">Boletines</a><a href="boletin-22.html">Informes especiales</a><a href="sentencia.html" class="sc-vino">La sentencia</a><a href="buscador.html">Buscador de precios</a><a href="sistema.html">Sistema VMI-CFN</a><a href="glosario.html" class="sc-on">Glosario</a></div><a class="sc-plat" href="https://med-informatica.com/" target="_blank" rel="noopener">Plataforma</a></div></div><!--/CABECERA-->
+<header>
+  <div class="k">Glosario</div>
+  <h1>Las palabras del observatorio,<br/>explicadas</h1>
+  <p>Los boletines usan términos técnicos que no todo el mundo tiene por qué conocer.
+  Aquí están los 134, con lo que significan y por qué importan.</p>
+</header>
+<main>
+  <div class="buscar">
+    <input id="q" type="search" placeholder="Buscar un término: CUM, precio, SISMED, genérico…"/>
+    <div class="chips"><button class="ch on" data-g="">Todos</button><button class="ch" data-g="Los precios"><i style="background:#2A52C4"></i>Los precios</button><button class="ch" data-g="Los códigos"><i style="background:#0E7490"></i>Los códigos</button><button class="ch" data-g="Las entidades"><i style="background:#B45309"></i>Las entidades</button><button class="ch" data-g="Del observatorio"><i style="background:#6D28D9"></i>Del observatorio</button><button class="ch" data-g="Los medicamentos"><i style="background:#047857"></i>Los medicamentos</button><button class="ch" data-g="Leyes y trámites"><i style="background:#8B1E3F"></i>Leyes y trámites</button><button class="ch" data-g="Empresas y marcas"><i style="background:#6D28D9"></i>Empresas y marcas</button><button class="ch" data-g="Salud y tratamientos"><i style="background:#0F766E"></i>Salud y tratamientos</button></div>
+  </div>
+  <div class="rejilla" id="lista"><article class="term" id="t-premaxref" data-g="Los precios" data-b="premaxref precio maximo de referencia el techo que fija el estado: lo maximo que se puede cobrar por esa presentacion exacta de un medicamento. es la columna central de las tablas del doctor. cuando ese techo esta mal calculado, queda legalizado un sobreprecio. pmv  precio maximo de venta">
+  <div class="cab"><span class="sig" style="background:#2A52C4">PreMaxRef</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Precio Máximo de Referencia</h3>
+  <p class="que">El techo que fija el Estado: lo máximo que se puede cobrar por esa presentación exacta de un medicamento.</p>
+  <div class="por"><b>Por qué importa.</b> Es la columna central de las tablas del doctor. Cuando ese techo está mal calculado, queda legalizado un sobreprecio.</div>
+  <div class="alias">También aparece como: <b>PMV · Precio Máximo de Venta</b></div>
+</article><article class="term" id="t-margen-ips" data-g="Los precios" data-b="margen ips margen para la institucion prestadora el porcentaje adicional que puede cobrar la clinica o el hospital que entrega el medicamento. en las tablas es exactamente 3,50% en los medicamentos caros y 7,00% en los baratos. sirve para comprobar que una cifra esta bien leida. ">
+  <div class="cab"><span class="sig" style="background:#2A52C4">Margen IPS</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Margen para la institución prestadora</h3>
+  <p class="que">El porcentaje adicional que puede cobrar la clínica o el hospital que entrega el medicamento.</p>
+  <div class="por"><b>Por qué importa.</b> En las tablas es exactamente 3,50% en los medicamentos caros y 7,00% en los baratos. Sirve para comprobar que una cifra está bien leída.</div>
+  
+</article><article class="term" id="t-pra" data-g="Los precios" data-b="pra precio regulado aplicable el precio final autorizado: el maximo de referencia mas el margen de la institucion. es lo que realmente se termina pagando. siempre debe ser premaxref + margen ips. ">
+  <div class="cab"><span class="sig" style="background:#2A52C4">PRA</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Precio Regulado Aplicable</h3>
+  <p class="que">El precio final autorizado: el máximo de referencia más el margen de la institución.</p>
+  <div class="por"><b>Por qué importa.</b> Es lo que realmente se termina pagando. Siempre debe ser PreMaxRef + Margen IPS.</div>
+  
+</article><article class="term" id="t-ppps" data-g="Los precios" data-b="ppps precio promedio de la presentacion en sismed lo que el laboratorio realmente vendio, en promedio: el total facturado dividido por las unidades vendidas. si su entidad compra, debe pedir descuentos sobre este valor. es el precio real, no el de lista. ">
+  <div class="cab"><span class="sig" style="background:#2A52C4">PPPS</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Precio Promedio de la Presentación en SISMED</h3>
+  <p class="que">Lo que el laboratorio realmente vendió, en promedio: el total facturado dividido por las unidades vendidas.</p>
+  <div class="por"><b>Por qué importa.</b> Si su entidad compra, debe pedir descuentos sobre este valor. Es el precio real, no el de lista.</div>
+  
+</article><article class="term" id="t-pppefi" data-g="Los precios" data-b="pppefi precio publico promedio encuestado en farmacias de internet lo que cuesta el medicamento en la drogueria, segun encuesta directa. es exclusivo del sistema vmi-cfn. ponerlo al lado del ppps muestra el recorrido completo del precio. ">
+  <div class="cab"><span class="sig" style="background:#2A52C4">PPPEFI</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Precio Público Promedio Encuestado en Farmacias de Internet</h3>
+  <p class="que">Lo que cuesta el medicamento en la droguería, según encuesta directa.</p>
+  <div class="por"><b>Por qué importa.</b> Es exclusivo del Sistema VMI-CFN. Ponerlo al lado del PPPS muestra el recorrido completo del precio.</div>
+  
+</article><article class="term" id="t-malla-de-validacion" data-g="Los precios" data-b="malla de validacion malla de validacion filtro automatico de un sistema de informacion que debe detectar y rechazar datos imposibles o erroneos. si falla, sismed acepta reportes de precios con errores. ">
+  <div class="cab"><span class="sig" style="background:#2A52C4">Malla de validación</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Malla de validación</h3>
+  <p class="que">Filtro automático de un sistema de información que debe detectar y rechazar datos imposibles o erróneos.</p>
+  <div class="por"><b>Por qué importa.</b> Si falla, SISMED acepta reportes de precios con errores.</div>
+  
+</article><article class="term" id="t-precios-a-la-entrada" data-g="Los precios" data-b="precios a la entrada regulacion de precios a la entrada fijar o revisar el precio de un medicamento nuevo en el momento en que llega al mercado, y no despues. el boletin senala que esta estrategia quedo por fuera de las seis que desarrollo el ministerio. precios a la entrada y por valor terapeutico">
+  <div class="cab"><span class="sig" style="background:#2A52C4">Precios a la entrada</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Regulación de precios a la entrada</h3>
+  <p class="que">Fijar o revisar el precio de un medicamento nuevo en el momento en que llega al mercado, y no después.</p>
+  <div class="por"><b>Por qué importa.</b> El boletín señala que esta estrategia quedó por fuera de las seis que desarrolló el Ministerio.</div>
+  <div class="alias">También aparece como: <b>precios a la entrada y por valor terapéutico</b></div>
+</article><article class="term" id="t-per-capita" data-g="Los precios" data-b="per capita valor per capita pago de un valor fijo por cada persona atendida, sin importar cuantos servicios use. los techos entregarian a las eps un per capita para los procedimientos. ">
+  <div class="cab"><span class="sig" style="background:#2A52C4">Per cápita</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Valor per cápita</h3>
+  <p class="que">Pago de un valor fijo por cada persona atendida, sin importar cuántos servicios use.</p>
+  <div class="por"><b>Por qué importa.</b> Los Techos entregarían a las EPS un per cápita para los procedimientos.</div>
+  
+</article><article class="term" id="t-cop" data-g="Los precios" data-b="cop peso colombiano es el codigo internacional de la moneda de colombia, el peso. aparece antes de las cifras de dinero. todas las cifras de ventas y precios de estas notas estan en pesos colombianos. ">
+  <div class="cab"><span class="sig" style="background:#2A52C4">COP</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Peso colombiano</h3>
+  <p class="que">Es el código internacional de la moneda de Colombia, el peso. Aparece antes de las cifras de dinero.</p>
+  <div class="por"><b>Por qué importa.</b> Todas las cifras de ventas y precios de estas notas están en pesos colombianos.</div>
+  
+</article><article class="term" id="t-billon" data-g="Los precios" data-b="billon billon (un millon de millones) en colombia un billon es 1.000.000.000.000, es decir, un millon de millones. no es lo mismo que el &quot;billion&quot; del ingles, que equivale a mil millones. las ventas de medicamentos se miden en billones de pesos, y la diferencia de escala cambia la lectura de las cifras. billones">
+  <div class="cab"><span class="sig" style="background:#2A52C4">Billón</span>
+    <span class="grp" style="color:#2A52C4">Los precios</span></div>
+  <h3>Billón (un millón de millones)</h3>
+  <p class="que">En Colombia un billón es 1.000.000.000.000, es decir, un millón de millones. No es lo mismo que el &quot;billion&quot; del inglés, que equivale a mil millones.</p>
+  <div class="por"><b>Por qué importa.</b> Las ventas de medicamentos se miden en billones de pesos, y la diferencia de escala cambia la lectura de las cifras.</div>
+  <div class="alias">También aparece como: <b>billones</b></div>
+</article><article class="term" id="t-cum" data-g="Los códigos" data-b="cum codigo unico de medicamento el numero de cedula que el invima le asigna a cada medicamento: marca, concentracion, presentacion y laboratorio exactos. dos cajas con el mismo nombre pero distinto tamano tienen cum distinto. por eso el precio se verifica por cum y no por nombre. cum of  cumo">
+  <div class="cab"><span class="sig" style="background:#0E7490">CUM</span>
+    <span class="grp" style="color:#0E7490">Los códigos</span></div>
+  <h3>Código Único de Medicamento</h3>
+  <p class="que">El número de cédula que el INVIMA le asigna a cada medicamento: marca, concentración, presentación y laboratorio exactos.</p>
+  <div class="por"><b>Por qué importa.</b> Dos cajas con el mismo nombre pero distinto tamaño tienen CUM distinto. Por eso el precio se verifica por CUM y no por nombre.</div>
+  <div class="alias">También aparece como: <b>CUM Of · CUMO</b></div>
+</article><article class="term" id="t-atc" data-g="Los códigos" data-b="atc clasificacion anatomica, terapeutica y quimica el sistema de la organizacion mundial de la salud que agrupa medicamentos por para que sirven y como actuan. permite mirar una familia entera de una vez. atc4-a10b, por ejemplo, son todos los antidiabeticos no insulinicos. atc4  atc-5">
+  <div class="cab"><span class="sig" style="background:#0E7490">ATC</span>
+    <span class="grp" style="color:#0E7490">Los códigos</span></div>
+  <h3>Clasificación Anatómica, Terapéutica y Química</h3>
+  <p class="que">El sistema de la Organización Mundial de la Salud que agrupa medicamentos por para qué sirven y cómo actúan.</p>
+  <div class="por"><b>Por qué importa.</b> Permite mirar una familia entera de una vez. ATC4-A10B, por ejemplo, son todos los antidiabéticos no insulínicos.</div>
+  <div class="alias">También aparece como: <b>ATC4 · ATC-5</b></div>
+</article><article class="term" id="t-armi" data-g="Los códigos" data-b="armi archivo de reserva med-informatica la copia que el observatorio guarda de cada documento oficial en el momento de publicarse. si una entidad cambia o retira un archivo de su pagina, el observatorio conserva la version original. armi">
+  <div class="cab"><span class="sig" style="background:#0E7490">ARMI</span>
+    <span class="grp" style="color:#0E7490">Los códigos</span></div>
+  <h3>Archivo de Reserva Med-Informática</h3>
+  <p class="que">La copia que el observatorio guarda de cada documento oficial en el momento de publicarse.</p>
+  <div class="por"><b>Por qué importa.</b> Si una entidad cambia o retira un archivo de su página, el observatorio conserva la versión original.</div>
+  <div class="alias">También aparece como: <b>ARmi</b></div>
+</article><article class="term" id="t-cnpmydm" data-g="Las entidades" data-b="cnpmydm comision nacional de precios de medicamentos y dispositivos medicos el organismo del estado que decide cuanto es lo maximo que puede costar un medicamento en colombia. sus circulares son las que el observatorio audita: cuando la comision se equivoca, el error se vuelve ley. ">
+  <div class="cab"><span class="sig" style="background:#B45309">CNPMyDM</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos</h3>
+  <p class="que">El organismo del Estado que decide cuánto es lo máximo que puede costar un medicamento en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> Sus circulares son las que el observatorio audita: cuando la Comisión se equivoca, el error se vuelve ley.</div>
+  
+</article><article class="term" id="t-invima" data-g="Las entidades" data-b="invima instituto nacional de vigilancia de medicamentos y alimentos la autoridad que autoriza que medicamentos pueden venderse en el pais y vigila su calidad. asigna los cum y los registros sanitarios. sin su aval, un producto no puede circular legalmente. ">
+  <div class="cab"><span class="sig" style="background:#B45309">INVIMA</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Instituto Nacional de Vigilancia de Medicamentos y Alimentos</h3>
+  <p class="que">La autoridad que autoriza qué medicamentos pueden venderse en el país y vigila su calidad.</p>
+  <div class="por"><b>Por qué importa.</b> Asigna los CUM y los registros sanitarios. Sin su aval, un producto no puede circular legalmente.</div>
+  
+</article><article class="term" id="t-sismed" data-g="Las entidades" data-b="sismed sistema de informacion de precios de medicamentos la base de datos publica donde los laboratorios estan obligados por ley a reportar cuanto y a que precio venden. es la fuente de casi todas las cifras del observatorio. su calidad depende de que alguien la revise. ">
+  <div class="cab"><span class="sig" style="background:#B45309">SISMED</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Sistema de Información de Precios de Medicamentos</h3>
+  <p class="que">La base de datos pública donde los laboratorios están obligados por ley a reportar cuánto y a qué precio venden.</p>
+  <div class="por"><b>Por qué importa.</b> Es la fuente de casi todas las cifras del observatorio. Su calidad depende de que alguien la revise.</div>
+  
+</article><article class="term" id="t-ips" data-g="Las entidades" data-b="ips institucion prestadora de servicios de salud clinicas, hospitales y centros medicos: quienes atienden al paciente y le entregan el medicamento. es a quien se le reconoce el margen adicional sobre el precio maximo de referencia. ">
+  <div class="cab"><span class="sig" style="background:#B45309">IPS</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Institución Prestadora de Servicios de Salud</h3>
+  <p class="que">Clínicas, hospitales y centros médicos: quienes atienden al paciente y le entregan el medicamento.</p>
+  <div class="por"><b>Por qué importa.</b> Es a quien se le reconoce el margen adicional sobre el precio máximo de referencia.</div>
+  
+</article><article class="term" id="t-eps" data-g="Las entidades" data-b="eps entidad promotora de salud la aseguradora que administra los recursos de salud de sus afiliados y contrata a las ips. es el comprador grande de medicamentos. su capacidad de negociar precios define buena parte del gasto. ">
+  <div class="cab"><span class="sig" style="background:#B45309">EPS</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Entidad Promotora de Salud</h3>
+  <p class="que">La aseguradora que administra los recursos de salud de sus afiliados y contrata a las IPS.</p>
+  <div class="por"><b>Por qué importa.</b> Es el comprador grande de medicamentos. Su capacidad de negociar precios define buena parte del gasto.</div>
+  
+</article><article class="term" id="t-mipres" data-g="Las entidades" data-b="mipres plataforma de prescripcion el sistema donde el medico debe registrar las formulas de medicamentos que no estan en el plan de beneficios. cruzar mipres con sismed revela si se esta vendiendo mas de lo que se esta formulando. ">
+  <div class="cab"><span class="sig" style="background:#B45309">MiPres</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Plataforma de prescripción</h3>
+  <p class="que">El sistema donde el médico debe registrar las fórmulas de medicamentos que no están en el plan de beneficios.</p>
+  <div class="por"><b>Por qué importa.</b> Cruzar MiPres con SISMED revela si se está vendiendo más de lo que se está formulando.</div>
+  
+</article><article class="term" id="t-adres" data-g="Las entidades" data-b="adres administradora de los recursos del sistema general de seguridad social en salud la entidad del estado que maneja la plata de la salud: recibe los recursos y les paga a las eps, a las clinicas y a los proveedores. por sus manos pasan los recobros, los presupuestos maximos y el giro directo. el doctor le reclama que publique los datos de lo que paga. ">
+  <div class="cab"><span class="sig" style="background:#B45309">ADRES</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Administradora de los Recursos del Sistema General de Seguridad Social en Salud</h3>
+  <p class="que">La entidad del Estado que maneja la plata de la salud: recibe los recursos y les paga a las EPS, a las clínicas y a los proveedores.</p>
+  <div class="por"><b>Por qué importa.</b> Por sus manos pasan los recobros, los presupuestos máximos y el giro directo. El doctor le reclama que publique los datos de lo que paga.</div>
+  
+</article><article class="term" id="t-minsalud" data-g="Las entidades" data-b="minsalud ministerio de salud y proteccion social el ministerio que dirige la politica de salud del pais y expide las resoluciones sobre medicamentos y precios. es quien abre tramites como la declaratoria de interes publico y responde por los sistemas de informacion sismed y mipres. ministerio de salud">
+  <div class="cab"><span class="sig" style="background:#B45309">MinSalud</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Ministerio de Salud y Protección Social</h3>
+  <p class="que">El ministerio que dirige la política de salud del país y expide las resoluciones sobre medicamentos y precios.</p>
+  <div class="por"><b>Por qué importa.</b> Es quien abre trámites como la declaratoria de interés público y responde por los sistemas de información SISMED y MiPres.</div>
+  <div class="alias">También aparece como: <b>Ministerio de Salud</b></div>
+</article><article class="term" id="t-upc" data-g="Las entidades" data-b="upc unidad de pago por capitacion la suma fija que el sistema le paga cada ano a la eps por cada afiliado, para cubrir lo que esta en el plan de beneficios. lo que no alcanza a cubrir la upc se paga aparte (recobros o presupuestos maximos), y ahi se han ido grandes sumas. ">
+  <div class="cab"><span class="sig" style="background:#B45309">UPC</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Unidad de Pago por Capitación</h3>
+  <p class="que">La suma fija que el sistema le paga cada año a la EPS por cada afiliado, para cubrir lo que está en el plan de beneficios.</p>
+  <div class="por"><b>Por qué importa.</b> Lo que no alcanza a cubrir la UPC se paga aparte (recobros o presupuestos máximos), y ahí se han ido grandes sumas.</div>
+  
+</article><article class="term" id="t-iets" data-g="Las entidades" data-b="iets instituto de evaluacion tecnologica en salud instituto que evalua si un medicamento o tratamiento nuevo funciona mejor que lo que ya existe y cuanto vale la pena pagar por el. la ley 1753 de 2015 queria que su evaluacion sirviera para fijar el precio de los medicamentos nuevos desde que entran al pais. ">
+  <div class="cab"><span class="sig" style="background:#B45309">IETS</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Instituto de Evaluación Tecnológica en Salud</h3>
+  <p class="que">Instituto que evalúa si un medicamento o tratamiento nuevo funciona mejor que lo que ya existe y cuánto vale la pena pagar por él.</p>
+  <div class="por"><b>Por qué importa.</b> La Ley 1753 de 2015 quería que su evaluación sirviera para fijar el precio de los medicamentos nuevos desde que entran al país.</div>
+  
+</article><article class="term" id="t-otic" data-g="Las entidades" data-b="otic oficina de tecnologia de la informacion y la comunicacion la oficina del ministerio de salud encargada de los sistemas de informacion, entre ellos sismed. el doctor senala que no valida ni analiza los reportes, y por eso sismed muestra cifras imposibles. ">
+  <div class="cab"><span class="sig" style="background:#B45309">OTIC</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Oficina de Tecnología de la Información y la Comunicación</h3>
+  <p class="que">La oficina del Ministerio de Salud encargada de los sistemas de información, entre ellos SISMED.</p>
+  <div class="por"><b>Por qué importa.</b> El doctor señala que no valida ni analiza los reportes, y por eso SISMED muestra cifras imposibles.</div>
+  
+</article><article class="term" id="t-afidro" data-g="Las entidades" data-b="afidro asociacion de laboratorios farmaceuticos de investigacion y desarrollo el gremio que agrupa a las farmaceuticas multinacionales en colombia. en 2018 le pidio al nuevo gobierno frenar varias regulaciones de precios, y el doctor documenta que esas peticiones se cumplieron. ">
+  <div class="cab"><span class="sig" style="background:#B45309">AFIDRO</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Asociación de Laboratorios Farmacéuticos de Investigación y Desarrollo</h3>
+  <p class="que">El gremio que agrupa a las farmacéuticas multinacionales en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> En 2018 le pidió al nuevo Gobierno frenar varias regulaciones de precios, y el doctor documenta que esas peticiones se cumplieron.</div>
+  
+</article><article class="term" id="t-cvcs" data-g="Las entidades" data-b="cvcs comite de veeduria y cooperacion en salud organizacion de la sociedad civil que vigila el sistema de salud y le exige cuentas al gobierno. en 2023 le pidio al ministro de salud corregir las fallas de los sistemas de informacion documentadas por el observatorio. ">
+  <div class="cab"><span class="sig" style="background:#B45309">CVCS</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Comité de Veeduría y Cooperación en Salud</h3>
+  <p class="que">Organización de la sociedad civil que vigila el sistema de salud y le exige cuentas al Gobierno.</p>
+  <div class="por"><b>Por qué importa.</b> En 2023 le pidió al ministro de Salud corregir las fallas de los sistemas de información documentadas por el Observatorio.</div>
+  
+</article><article class="term" id="t-oms" data-g="Las entidades" data-b="oms organizacion mundial de la salud la agencia de las naciones unidas para la salud. publica guias de tratamiento y la lista de medicamentos esenciales. sus recomendaciones sirven de referencia: por ejemplo, el dolutegravir es su tratamiento preferido para el vih. ops/oms">
+  <div class="cab"><span class="sig" style="background:#B45309">OMS</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Organización Mundial de la Salud</h3>
+  <p class="que">La agencia de las Naciones Unidas para la salud. Publica guías de tratamiento y la Lista de Medicamentos Esenciales.</p>
+  <div class="por"><b>Por qué importa.</b> Sus recomendaciones sirven de referencia: por ejemplo, el dolutegravir es su tratamiento preferido para el VIH.</div>
+  <div class="alias">También aparece como: <b>OPS/OMS</b></div>
+</article><article class="term" id="t-sic" data-g="Las entidades" data-b="sic superintendencia de industria y comercio la entidad que vigila la competencia entre empresas y protege al consumidor; tambien maneja las patentes. freno en 2018 la circular que iba a fijar precios de entrada a los medicamentos nuevos. ">
+  <div class="cab"><span class="sig" style="background:#B45309">SIC</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Superintendencia de Industria y Comercio</h3>
+  <p class="que">La entidad que vigila la competencia entre empresas y protege al consumidor; también maneja las patentes.</p>
+  <div class="por"><b>Por qué importa.</b> Frenó en 2018 la circular que iba a fijar precios de entrada a los medicamentos nuevos.</div>
+  
+</article><article class="term" id="t-consejo-de-estado" data-g="Las entidades" data-b="consejo de estado consejo de estado el tribunal mas alto para los casos contra el estado: revisa si los decretos y resoluciones del gobierno se ajustan a la ley. suspendio el decreto 710 de 2018 y en 2026 dicto la sentencia sobre la politica de precios de medicamentos que sigue el observatorio. ">
+  <div class="cab"><span class="sig" style="background:#B45309">Consejo de Estado</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Consejo de Estado</h3>
+  <p class="que">El tribunal más alto para los casos contra el Estado: revisa si los decretos y resoluciones del Gobierno se ajustan a la ley.</p>
+  <div class="por"><b>Por qué importa.</b> Suspendió el Decreto 710 de 2018 y en 2026 dictó la sentencia sobre la política de precios de medicamentos que sigue el Observatorio.</div>
+  
+</article><article class="term" id="t-cuenta-de-alto-costo" data-g="Las entidades" data-b="cuenta de alto costo cuenta de alto costo organismo tecnico del sistema de salud que hace seguimiento a las enfermedades mas costosas, como el vih, el cancer y la enfermedad renal. deberia tener datos de los pacientes con vih, pero el doctor senala que no publica la informacion sobre el dolutegravir. cac">
+  <div class="cab"><span class="sig" style="background:#B45309">Cuenta de Alto Costo</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Cuenta de Alto Costo</h3>
+  <p class="que">Organismo técnico del sistema de salud que hace seguimiento a las enfermedades más costosas, como el VIH, el cáncer y la enfermedad renal.</p>
+  <div class="por"><b>Por qué importa.</b> Debería tener datos de los pacientes con VIH, pero el doctor señala que no publica la información sobre el dolutegravir.</div>
+  <div class="alias">También aparece como: <b>CAC</b></div>
+</article><article class="term" id="t-contraloria" data-g="Las entidades" data-b="contraloria contraloria general de la republica entidad del estado que vigila como se gastan y se manejan los recursos publicos. es la que detecto los sobrecobros y las concentraciones de dinero que cuentan estas notas. contralor (su maxima autoridad)">
+  <div class="cab"><span class="sig" style="background:#B45309">Contraloría</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Contraloría General de la República</h3>
+  <p class="que">Entidad del Estado que vigila cómo se gastan y se manejan los recursos públicos.</p>
+  <div class="por"><b>Por qué importa.</b> Es la que detectó los sobrecobros y las concentraciones de dinero que cuentan estas notas.</div>
+  <div class="alias">También aparece como: <b>Contralor (su máxima autoridad)</b></div>
+</article><article class="term" id="t-diari" data-g="Las entidades" data-b="diari direccion de informacion, analisis y reaccion inmediata dependencia de la contraloria que analiza datos para detectar alertas sobre el uso de recursos publicos. fue la dependencia que encontro los presuntos sobrecobros en medicamentos. ">
+  <div class="cab"><span class="sig" style="background:#B45309">DIARI</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Dirección de Información, Análisis y Reacción Inmediata</h3>
+  <p class="que">Dependencia de la Contraloría que analiza datos para detectar alertas sobre el uso de recursos públicos.</p>
+  <div class="por"><b>Por qué importa.</b> Fue la dependencia que encontró los presuntos sobrecobros en medicamentos.</div>
+  
+</article><article class="term" id="t-integracion-vertical" data-g="Las entidades" data-b="integracion vertical integracion vertical cuando una eps tiene vinculos empresariales con las ips o proveedores que contrata, y les gira de forma preferente. la ley la limita para evitar concentracion y abusos. la contraloria detecto posibles contravenciones en cuatro eps. ">
+  <div class="cab"><span class="sig" style="background:#B45309">Integración vertical</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Integración vertical</h3>
+  <p class="que">Cuando una EPS tiene vínculos empresariales con las IPS o proveedores que contrata, y les gira de forma preferente. La ley la limita para evitar concentración y abusos.</p>
+  <div class="por"><b>Por qué importa.</b> La Contraloría detectó posibles contravenciones en cuatro EPS.</div>
+  
+</article><article class="term" id="t-eapb" data-g="Las entidades" data-b="eapb entidades administradoras de planes de beneficios entidades, como las eps, que administran el aseguramiento en salud y reciben dinero del sistema para garantizar la atencion de sus afiliados. solo 11 reportaron en que usaron los presupuestos maximos; las otras 28 aun debian informar. ">
+  <div class="cab"><span class="sig" style="background:#B45309">EAPB</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Entidades Administradoras de Planes de Beneficios</h3>
+  <p class="que">Entidades, como las EPS, que administran el aseguramiento en salud y reciben dinero del sistema para garantizar la atención de sus afiliados.</p>
+  <div class="por"><b>Por qué importa.</b> Solo 11 reportaron en qué usaron los presupuestos máximos; las otras 28 aún debían informar.</div>
+  
+</article><article class="term" id="t-superintendencia-nacional-de-salud" data-g="Las entidades" data-b="superintendencia nacional de salud superintendencia nacional de salud entidad del estado que vigila y controla a las eps, las clinicas y demas actores del sistema de salud. trabajo con el ministerio en el seguimiento detallado de las facturas de la glosa transversal. ">
+  <div class="cab"><span class="sig" style="background:#B45309">Superintendencia Nacional de Salud</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Superintendencia Nacional de Salud</h3>
+  <p class="que">Entidad del Estado que vigila y controla a las EPS, las clínicas y demás actores del sistema de salud.</p>
+  <div class="por"><b>Por qué importa.</b> Trabajó con el Ministerio en el seguimiento detallado de las facturas de la Glosa Transversal.</div>
+  
+</article><article class="term" id="t-fosyga" data-g="Las entidades" data-b="fosyga fondo de solidaridad y garantia fondo que manejaba los recursos del sistema de salud y pagaba los recobros antes de que sus funciones pasaran a la adres. las notas lo mencionan como el antecesor de la adres en el flujo de dinero hacia los medicamentos nopos. ">
+  <div class="cab"><span class="sig" style="background:#B45309">FOSYGA</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Fondo de Solidaridad y Garantía</h3>
+  <p class="que">Fondo que manejaba los recursos del sistema de salud y pagaba los recobros antes de que sus funciones pasaran a la ADRES.</p>
+  <div class="por"><b>Por qué importa.</b> Las notas lo mencionan como el antecesor de la ADRES en el flujo de dinero hacia los medicamentos NoPOS.</div>
+  
+</article><article class="term" id="t-asinfar" data-g="Las entidades" data-b="asinfar asociacion de industrias farmaceuticas colombianas gremio que agrupa a laboratorios farmaceuticos que producen en colombia. el observatorio critica que termine alineado con los intereses de las multinacionales. asinfar">
+  <div class="cab"><span class="sig" style="background:#B45309">Asinfar</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Asociación de Industrias Farmacéuticas Colombianas</h3>
+  <p class="que">Gremio que agrupa a laboratorios farmacéuticos que producen en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio critica que termine alineado con los intereses de las multinacionales.</div>
+  <div class="alias">También aparece como: <b>ASINFAR</b></div>
+</article><article class="term" id="t-andi" data-g="Las entidades" data-b="andi asociacion nacional de empresarios de colombia gremio que reune a grandes empresas del pais. su camara farmaceutica agrupa a las del sector de medicamentos. las notas la citan entre los gremios que el observatorio critica por su cercania con las multinacionales. camara farmaceutica de la andi">
+  <div class="cab"><span class="sig" style="background:#B45309">ANDI</span>
+    <span class="grp" style="color:#B45309">Las entidades</span></div>
+  <h3>Asociación Nacional de Empresarios de Colombia</h3>
+  <p class="que">Gremio que reúne a grandes empresas del país. Su Cámara Farmacéutica agrupa a las del sector de medicamentos.</p>
+  <div class="por"><b>Por qué importa.</b> Las notas la citan entre los gremios que el Observatorio critica por su cercanía con las multinacionales.</div>
+  <div class="alias">También aparece como: <b>Cámara Farmacéutica de la ANDI</b></div>
+</article><article class="term" id="t-vmi-cfn" data-g="Del observatorio" data-b="vmi-cfn vademecum med-informatica y catalogo farmaceutico nacional la base de datos del observatorio: informacion farmacologica, regulatoria y economica de los medicamentos disponibles en colombia. es el unico sistema que junta en una pantalla lo que reporta el laboratorio, lo que regula el estado y lo que cobra la farmacia. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">VMI-CFN</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Vademécum Med-Informática y Catálogo Farmacéutico Nacional</h3>
+  <p class="que">La base de datos del observatorio: información farmacológica, regulatoria y económica de los medicamentos disponibles en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> Es el único sistema que junta en una pantalla lo que reporta el laboratorio, lo que regula el Estado y lo que cobra la farmacia.</div>
+  
+</article><article class="term" id="t-biscom" data-g="Del observatorio" data-b="biscom boletin informatica y salud y del consumidor de medicamentos la publicacion semanal del observatorio, con issn desde 1991. cada edicion lleva un numero y la semana que cubre. es el archivo donde vive toda esta investigacion. bis">
+  <div class="cab"><span class="sig" style="background:#6D28D9">BisCoM</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Boletín Informática y Salud y del Consumidor de Medicamentos</h3>
+  <p class="que">La publicación semanal del observatorio, con ISSN desde 1991.</p>
+  <div class="por"><b>Por qué importa.</b> Cada edición lleva un número y la semana que cubre. Es el archivo donde vive toda esta investigación.</div>
+  <div class="alias">También aparece como: <b>BIS</b></div>
+</article><article class="term" id="t-sitdis" data-g="Del observatorio" data-b="sitdis sistema integrado transaccional y distribuido de informacion en salud el sistema de informacion que el observatorio propone para cruzar todos los datos del sector. es su tesis central: sin datos que se puedan cruzar entre si, no hay control posible del gasto. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">SITDIS</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Sistema Integrado Transaccional y Distribuido de Información en Salud</h3>
+  <p class="que">El sistema de información que el observatorio propone para cruzar todos los datos del sector.</p>
+  <div class="por"><b>Por qué importa.</b> Es su tesis central: sin datos que se puedan cruzar entre sí, no hay control posible del gasto.</div>
+  
+</article><article class="term" id="t-aspeec" data-g="Del observatorio" data-b="aspeec analisis, sintesis, proyeccion, ejecucion, evaluacion y correctivos la metodologia de las investigaciones especiales del observatorio. no se queda en el diagnostico: propone correctivos y luego evalua si se aplicaron. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">ASPEEC</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Análisis, Síntesis, Proyección, Ejecución, Evaluación y Correctivos</h3>
+  <p class="que">La metodología de las investigaciones especiales del observatorio.</p>
+  <div class="por"><b>Por qué importa.</b> No se queda en el diagnóstico: propone correctivos y luego evalúa si se aplicaron.</div>
+  
+</article><article class="term" id="t-app-i" data-g="Del observatorio" data-b="app-i analisis de precios primarios por internet la version del sistema vmi-cfn que compara el precio del laboratorio con el de la farmacia. gratis el primer mes. es la herramienta de la operacion transparencia farmaceutica, abierta a profesionales de la salud. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">APP-I</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Análisis de Precios Primarios por Internet</h3>
+  <p class="que">La versión del sistema VMI-CFN que compara el precio del laboratorio con el de la farmacia. Gratis el primer mes.</p>
+  <div class="por"><b>Por qué importa.</b> Es la herramienta de la Operación Transparencia Farmacéutica, abierta a profesionales de la salud.</div>
+  
+</article><article class="term" id="t-observatorio-del-medicamento" data-g="Del observatorio" data-b="observatorio del medicamento observatorio del medicamento de la federacion medica colombiana es un grupo de la federacion medica colombiana, el gremio que reune a organizaciones de medicos del pais. estudia y publica informacion sobre medicamentos, sus precios y su uso en colombia. sus analisis documentaron las inconsistencias en los datos de ventas, precios y recetas de dolutegravir que recoge la carta enviada al ministro. federacion medica colombiana">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Observatorio del Medicamento</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Observatorio del Medicamento de la Federación Médica Colombiana</h3>
+  <p class="que">Es un grupo de la Federación Médica Colombiana, el gremio que reúne a organizaciones de médicos del país. Estudia y publica información sobre medicamentos, sus precios y su uso en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> Sus análisis documentaron las inconsistencias en los datos de ventas, precios y recetas de dolutegravir que recoge la carta enviada al ministro.</div>
+  <div class="alias">También aparece como: <b>Federación Médica Colombiana</b></div>
+</article><article class="term" id="t-competidores-b" data-g="Del observatorio" data-b="competidores b competidores b (precio elevado) productos que compiten con la marca pionera pero cobran un precio alto, cercano al de esa marca. el observatorio propone separarlos de los competidores de precio razonable al disenar la politica de precios. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Competidores B</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Competidores B (precio elevado)</h3>
+  <p class="que">Productos que compiten con la marca pionera pero cobran un precio alto, cercano al de esa marca.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio propone separarlos de los competidores de precio razonable al diseñar la política de precios.</div>
+  
+</article><article class="term" id="t-competidores-a" data-g="Del observatorio" data-b="competidores a competidores a (precio razonable) productos que compiten con la marca pionera y cobran un precio razonable, menor que el de la marca. segun el observatorio crecen en unidades vendidas, pero reciben la menor parte del dinero. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Competidores A</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Competidores A (precio razonable)</h3>
+  <p class="que">Productos que compiten con la marca pionera y cobran un precio razonable, menor que el de la marca.</p>
+  <div class="por"><b>Por qué importa.</b> Según el Observatorio crecen en unidades vendidas, pero reciben la menor parte del dinero.</div>
+  
+</article><article class="term" id="t-politica-industrial-farmaceutica" data-g="Del observatorio" data-b="politica industrial farmaceutica politica industrial farmaceutica conjunto de decisiones del estado para impulsar la produccion nacional de medicamentos y regular su mercado. es la propuesta central del observatorio, y la pregunta es si entrara al plan nacional de desarrollo. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Política industrial farmacéutica</span>
+    <span class="grp" style="color:#6D28D9">Del observatorio</span></div>
+  <h3>Política industrial farmacéutica</h3>
+  <p class="que">Conjunto de decisiones del Estado para impulsar la producción nacional de medicamentos y regular su mercado.</p>
+  <div class="por"><b>Por qué importa.</b> Es la propuesta central del Observatorio, y la pregunta es si entrará al Plan Nacional de Desarrollo.</div>
+  
+</article><article class="term" id="t-marca-pionera" data-g="Los medicamentos" data-b="marca pionera el original el laboratorio que desarrollo la molecula y la lanzo primero al mercado. suele ser la mas cara aun cuando la patente ya vencio y existen alternativas identicas. ">
+  <div class="cab"><span class="sig" style="background:#047857">Marca pionera</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>El original</h3>
+  <p class="que">El laboratorio que desarrolló la molécula y la lanzó primero al mercado.</p>
+  <div class="por"><b>Por qué importa.</b> Suele ser la más cara aun cuando la patente ya venció y existen alternativas idénticas.</div>
+  
+</article><article class="term" id="t-generico-genuino" data-g="Los medicamentos" data-b="generico genuino el mismo medicamento sin marca se vende con el nombre del principio activo y cumple los mismos requisitos de calidad del invima. misma molecula, misma dosis, hasta cuatro veces menos precio. esa diferencia es el hallazgo central del observatorio. marca competidora">
+  <div class="cab"><span class="sig" style="background:#047857">Genérico genuino</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>El mismo medicamento sin marca</h3>
+  <p class="que">Se vende con el nombre del principio activo y cumple los mismos requisitos de calidad del INVIMA.</p>
+  <div class="por"><b>Por qué importa.</b> Misma molécula, misma dosis, hasta cuatro veces menos precio. Esa diferencia es el hallazgo central del observatorio.</div>
+  <div class="alias">También aparece como: <b>Marca competidora</b></div>
+</article><article class="term" id="t-muestra-medica" data-g="Los medicamentos" data-b="muestra medica producto sin valor comercial el medicamento que el laboratorio entrega gratis al medico para que lo conozca. por definicion no se vende. el observatorio encontro 33 de ellas con precio regulado asignado, algunas millonarias. si no tienen valor comercial, no deberian tener techo de precio. ">
+  <div class="cab"><span class="sig" style="background:#047857">Muestra médica</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Producto sin valor comercial</h3>
+  <p class="que">El medicamento que el laboratorio entrega gratis al médico para que lo conozca. Por definición no se vende.</p>
+  <div class="por"><b>Por qué importa.</b> El observatorio encontró 33 de ellas con precio regulado asignado, algunas millonarias. Si no tienen valor comercial, no deberían tener techo de precio.</div>
+  
+</article><article class="term" id="t-glp-1" data-g="Los medicamentos" data-b="glp-1 agonistas del peptido similar al glucagon tipo 1 familia de medicamentos para diabetes tipo 2 que tambien reducen el peso. incluye semaglutida y liraglutida. movieron 2,9 billones de pesos en colombia entre 2016 y 2025. glutidas">
+  <div class="cab"><span class="sig" style="background:#047857">GLP-1</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Agonistas del péptido similar al glucagón tipo 1</h3>
+  <p class="que">Familia de medicamentos para diabetes tipo 2 que también reducen el peso. Incluye semaglutida y liraglutida.</p>
+  <div class="por"><b>Por qué importa.</b> Movieron 2,9 billones de pesos en Colombia entre 2016 y 2025.</div>
+  <div class="alias">También aparece como: <b>Glutidas</b></div>
+</article><article class="term" id="t-sglt2" data-g="Los medicamentos" data-b="sglt2 inhibidores del cotransportador de sodio-glucosa tipo 2 antidiabeticos que hacen eliminar azucar por la orina. dapagliflozina, empagliflozina. es el grupo que mas dinero movio: 3,6 billones de pesos en diez anos. gliflozinas">
+  <div class="cab"><span class="sig" style="background:#047857">SGLT2</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Inhibidores del cotransportador de sodio-glucosa tipo 2</h3>
+  <p class="que">Antidiabéticos que hacen eliminar azúcar por la orina. Dapagliflozina, empagliflozina.</p>
+  <div class="por"><b>Por qué importa.</b> Es el grupo que más dinero movió: 3,6 billones de pesos en diez años.</div>
+  <div class="alias">También aparece como: <b>Gliflozinas</b></div>
+</article><article class="term" id="t-dpp-4" data-g="Los medicamentos" data-b="dpp-4 inhibidores de la dipeptidil peptidasa 4 otra familia de antidiabeticos orales. sitagliptina, linagliptina. 1,3 billones de pesos en el periodo analizado. gliptinas">
+  <div class="cab"><span class="sig" style="background:#047857">DPP-4</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Inhibidores de la dipeptidil peptidasa 4</h3>
+  <p class="que">Otra familia de antidiabéticos orales. Sitagliptina, linagliptina.</p>
+  <div class="por"><b>Por qué importa.</b> 1,3 billones de pesos en el período analizado.</div>
+  <div class="alias">También aparece como: <b>Gliptinas</b></div>
+</article><article class="term" id="t-irbesartan" data-g="Los medicamentos" data-b="irbesartan irbesartan medicamento que se usa para controlar la presion arterial alta. su precio y el de su pareja, el amlodipino, sirven de ejemplo para mostrar que la combinacion de los dos tenia un tope mucho mas alto que la suma de cada uno. ">
+  <div class="cab"><span class="sig" style="background:#047857">Irbesartán</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Irbesartán</h3>
+  <p class="que">Medicamento que se usa para controlar la presión arterial alta.</p>
+  <div class="por"><b>Por qué importa.</b> Su precio y el de su pareja, el amlodipino, sirven de ejemplo para mostrar que la combinación de los dos tenía un tope mucho más alto que la suma de cada uno.</div>
+  
+</article><article class="term" id="t-amlodipino" data-g="Los medicamentos" data-b="amlodipino amlodipino medicamento que se usa para tratar la presion arterial alta y algunos dolores de pecho de origen cardiaco. su precio por separado se suma al del irbesartan para calcular cuanto deberia costar la combinacion. ">
+  <div class="cab"><span class="sig" style="background:#047857">Amlodipino</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Amlodipino</h3>
+  <p class="que">Medicamento que se usa para tratar la presión arterial alta y algunos dolores de pecho de origen cardíaco.</p>
+  <div class="por"><b>Por qué importa.</b> Su precio por separado se suma al del irbesartán para calcular cuánto debería costar la combinación.</div>
+  
+</article><article class="term" id="t-asociacion-fija" data-g="Los medicamentos" data-b="asociacion fija asociacion fija de medicamentos producto que trae dos o mas principios activos en una misma tableta o presentacion, siempre en las mismas dosis. el boletin dice que los topes de recobro de estas combinaciones son de los mas inconsistentes. combinacion de dos medicamentos">
+  <div class="cab"><span class="sig" style="background:#047857">Asociación fija</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Asociación fija de medicamentos</h3>
+  <p class="que">Producto que trae dos o más principios activos en una misma tableta o presentación, siempre en las mismas dosis.</p>
+  <div class="por"><b>Por qué importa.</b> El boletín dice que los topes de recobro de estas combinaciones son de los más inconsistentes.</div>
+  <div class="alias">También aparece como: <b>combinación de dos medicamentos</b></div>
+</article><article class="term" id="t-nusinersen" data-g="Los medicamentos" data-b="nusinersen nusinersen (spinraza) medicamento de alto costo que se usa para tratar la atrofia muscular espinal, una enfermedad neuromuscular de origen genetico. se recobraron mas de $1.123 millones por solo 3 viales para una paciente. spinraza">
+  <div class="cab"><span class="sig" style="background:#047857">Nusinersen</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Nusinersen (Spinraza)</h3>
+  <p class="que">Medicamento de alto costo que se usa para tratar la atrofia muscular espinal, una enfermedad neuromuscular de origen genético.</p>
+  <div class="por"><b>Por qué importa.</b> Se recobraron más de $1.123 millones por solo 3 viales para una paciente.</div>
+  <div class="alias">También aparece como: <b>Spinraza</b></div>
+</article><article class="term" id="t-emicizumab" data-g="Los medicamentos" data-b="emicizumab emicizumab (hemlibra) medicamento que se usa para prevenir sangrados en personas con hemofilia a. el boletin lo cita porque ingreso al mercado a $29 millones por vial sin regulacion de precios. hemlibra">
+  <div class="cab"><span class="sig" style="background:#047857">Emicizumab</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Emicizumab (Hemlibra)</h3>
+  <p class="que">Medicamento que se usa para prevenir sangrados en personas con hemofilia A.</p>
+  <div class="por"><b>Por qué importa.</b> El boletín lo cita porque ingresó al mercado a $29 millones por vial sin regulación de precios.</div>
+  <div class="alias">También aparece como: <b>Hemlibra</b></div>
+</article><article class="term" id="t-ocrelizumab" data-g="Los medicamentos" data-b="ocrelizumab ocrelizumab (ocrevus) medicamento que se usa para tratar la esclerosis multiple, una enfermedad que ataca el sistema nervioso. el boletin lo cita porque ingreso al mercado a $17 millones por vial sin regulacion de precios. ocrevus">
+  <div class="cab"><span class="sig" style="background:#047857">Ocrelizumab</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Ocrelizumab (Ocrevus)</h3>
+  <p class="que">Medicamento que se usa para tratar la esclerosis múltiple, una enfermedad que ataca el sistema nervioso.</p>
+  <div class="por"><b>Por qué importa.</b> El boletín lo cita porque ingresó al mercado a $17 millones por vial sin regulación de precios.</div>
+  <div class="alias">También aparece como: <b>Ocrevus</b></div>
+</article><article class="term" id="t-antivirales" data-g="Los medicamentos" data-b="antivirales antivirales medicamentos que combaten infecciones causadas por virus. la declaratoria de interes publico de los antivirales contra la hepatitis c llevaba 4 anos de tramite. ">
+  <div class="cab"><span class="sig" style="background:#047857">Antivirales</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Antivirales</h3>
+  <p class="que">Medicamentos que combaten infecciones causadas por virus.</p>
+  <div class="por"><b>Por qué importa.</b> La declaratoria de interés público de los antivirales contra la hepatitis C llevaba 4 años de trámite.</div>
+  
+</article><article class="term" id="t-pregabalina" data-g="Los medicamentos" data-b="pregabalina pregabalina medicamento que se usa, entre otros, para tratar el dolor causado por dano en los nervios, la epilepsia y la ansiedad. es el ejemplo que usa el observatorio para mostrar que el mismo medicamento se vende a precios muy distintos. ">
+  <div class="cab"><span class="sig" style="background:#047857">Pregabalina</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Pregabalina</h3>
+  <p class="que">Medicamento que se usa, entre otros, para tratar el dolor causado por daño en los nervios, la epilepsia y la ansiedad.</p>
+  <div class="por"><b>Por qué importa.</b> Es el ejemplo que usa el Observatorio para mostrar que el mismo medicamento se vende a precios muy distintos.</div>
+  
+</article><article class="term" id="t-biocompetidores" data-g="Los medicamentos" data-b="biocompetidores medicamentos biocompetidores medicamentos biotecnologicos que compiten con el biologico original de marca, normalmente a un precio menor. el observatorio alerto sobre un borrador de articulo del plan nacional de desarrollo que limitaria su uso. ">
+  <div class="cab"><span class="sig" style="background:#047857">Biocompetidores</span>
+    <span class="grp" style="color:#047857">Los medicamentos</span></div>
+  <h3>Medicamentos biocompetidores</h3>
+  <p class="que">Medicamentos biotecnológicos que compiten con el biológico original de marca, normalmente a un precio menor.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio alertó sobre un borrador de artículo del Plan Nacional de Desarrollo que limitaría su uso.</div>
+  
+</article><article class="term" id="t-dip" data-g="Leyes y trámites" data-b="dip declaratoria de interes publico decision del ministerio de salud que declara que el acceso a un medicamento es de interes publico, normalmente porque es muy caro o escaso. es el primer paso para una licencia obligatoria o para bajar su precio. el dolutegravir esta en ese tramite desde 2023. declaratoria de interes publico">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">DIP</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Declaratoria de Interés Público</h3>
+  <p class="que">Decisión del Ministerio de Salud que declara que el acceso a un medicamento es de interés público, normalmente porque es muy caro o escaso.</p>
+  <div class="por"><b>Por qué importa.</b> Es el primer paso para una licencia obligatoria o para bajar su precio. El dolutegravir está en ese trámite desde 2023.</div>
+  <div class="alias">También aparece como: <b>declaratoria de interés público</b></div>
+</article><article class="term" id="t-licencia-obligatoria" data-g="Leyes y trámites" data-b="licencia obligatoria licencia obligatoria permiso que da el estado para que otros fabriquen o importen un medicamento patentado sin autorizacion del dueno de la patente, a cambio de una regalia. abre la puerta a versiones mucho mas baratas. en colombia se ha intentado varias veces sin lograrlo. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Licencia obligatoria</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Licencia obligatoria</h3>
+  <p class="que">Permiso que da el Estado para que otros fabriquen o importen un medicamento patentado sin autorización del dueño de la patente, a cambio de una regalía.</p>
+  <div class="por"><b>Por qué importa.</b> Abre la puerta a versiones mucho más baratas. En Colombia se ha intentado varias veces sin lograrlo.</div>
+  
+</article><article class="term" id="t-licencia-voluntaria" data-g="Leyes y trámites" data-b="licencia voluntaria licencia voluntaria acuerdo en el que la farmaceutica duena de la patente deja que otros fabriquen versiones genericas, casi siempre solo para ciertos paises. viiv healthcare la firmo para el dolutegravir en otros paises, pero colombia no esta incluida. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Licencia voluntaria</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Licencia voluntaria</h3>
+  <p class="que">Acuerdo en el que la farmacéutica dueña de la patente deja que otros fabriquen versiones genéricas, casi siempre solo para ciertos países.</p>
+  <div class="por"><b>Por qué importa.</b> ViiV Healthcare la firmó para el dolutegravir en otros países, pero Colombia no está incluida.</div>
+  
+</article><article class="term" id="t-patente" data-g="Leyes y trámites" data-b="patente patente derecho exclusivo que tiene una empresa sobre un invento, por lo general durante 20 anos: mientras dure, nadie mas puede vender el mismo medicamento. cuando la patente vence pueden entrar genericos y el precio deberia bajar. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Patente</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Patente</h3>
+  <p class="que">Derecho exclusivo que tiene una empresa sobre un invento, por lo general durante 20 años: mientras dure, nadie más puede vender el mismo medicamento.</p>
+  <div class="por"><b>Por qué importa.</b> Cuando la patente vence pueden entrar genéricos y el precio debería bajar.</div>
+  
+</article><article class="term" id="t-recobro" data-g="Leyes y trámites" data-b="recobro recobro lo que la eps le cobra al estado (hoy a la adres) por medicamentos o servicios que no estaban cubiertos por la upc. por los recobros se pagaron precios exorbitantes; el doctor dice que no deben usarse para calcular topes. recobros">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Recobro</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Recobro</h3>
+  <p class="que">Lo que la EPS le cobra al Estado (hoy a la ADRES) por medicamentos o servicios que no estaban cubiertos por la UPC.</p>
+  <div class="por"><b>Por qué importa.</b> Por los recobros se pagaron precios exorbitantes; el doctor dice que no deben usarse para calcular topes.</div>
+  <div class="alias">También aparece como: <b>recobros</b></div>
+</article><article class="term" id="t-vmr" data-g="Leyes y trámites" data-b="vmr valores maximos de recobro los topes que fijaba el ministerio de salud para lo que las eps podian recobrarle al estado por cada medicamento. algunos quedaron muy por encima del precio real, como el combinado de irbesartan y amlodipino. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">VMR</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Valores Máximos de Recobro</h3>
+  <p class="que">Los topes que fijaba el Ministerio de Salud para lo que las EPS podían recobrarle al Estado por cada medicamento.</p>
+  <div class="por"><b>Por qué importa.</b> Algunos quedaron muy por encima del precio real, como el combinado de irbesartán y amlodipino.</div>
+  
+</article><article class="term" id="t-presupuestos-maximos" data-g="Leyes y trámites" data-b="presupuestos maximos presupuestos maximos (techos) una suma que la adres le gira por adelantado cada ano a cada eps para cubrir lo que no paga la upc; la eps asume el riesgo si no le alcanza. los creo la ley 1955 de 2019. el doctor advirtio que serian inviables y que con ellos se perdio el rastro de muchas recetas. techos">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Presupuestos Máximos</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Presupuestos Máximos (techos)</h3>
+  <p class="que">Una suma que la ADRES le gira por adelantado cada año a cada EPS para cubrir lo que no paga la UPC; la EPS asume el riesgo si no le alcanza.</p>
+  <div class="por"><b>Por qué importa.</b> Los creó la Ley 1955 de 2019. El doctor advirtió que serían inviables y que con ellos se perdió el rastro de muchas recetas.</div>
+  <div class="alias">También aparece como: <b>techos</b></div>
+</article><article class="term" id="t-plan-de-beneficios" data-g="Leyes y trámites" data-b="plan de beneficios plan de beneficios en salud (pbs) la lista de servicios y medicamentos que la eps tiene que darle a sus afiliados con la plata de la upc. si un medicamento esta en el plan, la farmaceutica suele usarlo como argumento para decir que no hace falta bajar su precio. pbs">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Plan de Beneficios</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Plan de Beneficios en Salud (PBS)</h3>
+  <p class="que">La lista de servicios y medicamentos que la EPS tiene que darle a sus afiliados con la plata de la UPC.</p>
+  <div class="por"><b>Por qué importa.</b> Si un medicamento está en el plan, la farmacéutica suele usarlo como argumento para decir que no hace falta bajar su precio.</div>
+  <div class="alias">También aparece como: <b>PBS</b></div>
+</article><article class="term" id="t-nopbs" data-g="Leyes y trámites" data-b="nopbs servicios no incluidos en el plan de beneficios los medicamentos y servicios que no estan en el plan de beneficios y se pagan aparte, por recobro o con presupuestos maximos. son los que mas han crecido en gasto. el doctor advierte que los techos podian crear un nuevo grupo &quot;nonopbs&quot; sin quien lo pague. nonopbs">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">NoPBS</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Servicios no incluidos en el Plan de Beneficios</h3>
+  <p class="que">Los medicamentos y servicios que no están en el plan de beneficios y se pagan aparte, por recobro o con presupuestos máximos.</p>
+  <div class="por"><b>Por qué importa.</b> Son los que más han crecido en gasto. El doctor advierte que los techos podían crear un nuevo grupo &quot;NoNoPBS&quot; sin quién lo pague.</div>
+  <div class="alias">También aparece como: <b>NoNoPBS</b></div>
+</article><article class="term" id="t-glosa" data-g="Leyes y trámites" data-b="glosa glosa (y glosa transversal) una objecion a una factura o cuenta de cobro en salud: lo glosado no se paga hasta aclararlo. la &quot;glosa transversal&quot; de 2019 fue un mecanismo para pagar como deuda publica recobros pendientes. con ella se reconocieron cientos de miles de millones como deuda publica. glosa transversal">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Glosa</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Glosa (y Glosa Transversal)</h3>
+  <p class="que">Una objeción a una factura o cuenta de cobro en salud: lo glosado no se paga hasta aclararlo. La &quot;Glosa Transversal&quot; de 2019 fue un mecanismo para pagar como deuda pública recobros pendientes.</p>
+  <div class="por"><b>Por qué importa.</b> Con ella se reconocieron cientos de miles de millones como deuda pública.</div>
+  <div class="alias">También aparece como: <b>Glosa Transversal</b></div>
+</article><article class="term" id="t-giro-directo" data-g="Leyes y trámites" data-b="giro directo giro directo (y giro previo) cuando la adres le paga directamente a la clinica o al proveedor, sin que la plata pase por la eps. busca que el dinero llegue a quien presta el servicio; su nuevo mecanismo de reporte arranca en 2027. giro previo">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Giro directo</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Giro directo (y giro previo)</h3>
+  <p class="que">Cuando la ADRES le paga directamente a la clínica o al proveedor, sin que la plata pase por la EPS.</p>
+  <div class="por"><b>Por qué importa.</b> Busca que el dinero llegue a quien presta el servicio; su nuevo mecanismo de reporte arranca en 2027.</div>
+  <div class="alias">También aparece como: <b>giro previo</b></div>
+</article><article class="term" id="t-pnd" data-g="Leyes y trámites" data-b="pnd plan nacional de desarrollo la ley con el programa de cada gobierno para sus cuatro anos; suele traer articulos sobre salud y medicamentos. la ley 1753 de 2015 y la ley 1955 de 2019 son planes de desarrollo que cambiaron la regulacion de medicamentos. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">PND</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Plan Nacional de Desarrollo</h3>
+  <p class="que">La ley con el programa de cada gobierno para sus cuatro años; suele traer artículos sobre salud y medicamentos.</p>
+  <div class="por"><b>Por qué importa.</b> La Ley 1753 de 2015 y la Ley 1955 de 2019 son planes de desarrollo que cambiaron la regulación de medicamentos.</div>
+  
+</article><article class="term" id="t-registro-sanitario" data-g="Leyes y trámites" data-b="registro sanitario registro sanitario el permiso del invima para fabricar, importar y vender un medicamento en colombia. la ley 1753 de 2015 queria evaluar el valor terapeutico durante ese registro, pero un decreto lo separo. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Registro sanitario</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Registro sanitario</h3>
+  <p class="que">El permiso del INVIMA para fabricar, importar y vender un medicamento en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> La Ley 1753 de 2015 quería evaluar el valor terapéutico durante ese registro, pero un decreto lo separó.</div>
+  
+</article><article class="term" id="t-valor-terapeutico" data-g="Leyes y trámites" data-b="valor terapeutico valor terapeutico cuanto mejora de verdad un medicamento nuevo la salud de los pacientes frente a los tratamientos que ya existen. fijar el precio segun el valor terapeutico evita pagar fortunas por medicamentos que no son mejores. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Valor terapéutico</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Valor terapéutico</h3>
+  <p class="que">Cuánto mejora de verdad un medicamento nuevo la salud de los pacientes frente a los tratamientos que ya existen.</p>
+  <div class="por"><b>Por qué importa.</b> Fijar el precio según el valor terapéutico evita pagar fortunas por medicamentos que no son mejores.</div>
+  
+</article><article class="term" id="t-exequible" data-g="Leyes y trámites" data-b="exequible exequible cuando la corte constitucional decide que una ley si esta de acuerdo con la constitucion y sigue vigente. la corte declaro exequible el articulo 72 sobre precios por valor terapeutico, pero aun asi no se aplico. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Exequible</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Exequible</h3>
+  <p class="que">Cuando la Corte Constitucional decide que una ley sí está de acuerdo con la Constitución y sigue vigente.</p>
+  <div class="por"><b>Por qué importa.</b> La Corte declaró exequible el Artículo 72 sobre precios por valor terapéutico, pero aun así no se aplicó.</div>
+  
+</article><article class="term" id="t-plan-de-vigilancia-y-control-fiscal" data-g="Leyes y trámites" data-b="plan de vigilancia y control fiscal plan de vigilancia y control fiscal programa de la contraloria que define que entidades y recursos auditara durante el periodo. alli se incluiran auditorias a 28 eps en el segundo semestre. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Plan de Vigilancia y Control Fiscal</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Plan de Vigilancia y Control Fiscal</h3>
+  <p class="que">Programa de la Contraloría que define qué entidades y recursos auditará durante el periodo.</p>
+  <div class="por"><b>Por qué importa.</b> Allí se incluirán auditorías a 28 EPS en el segundo semestre.</div>
+  
+</article><article class="term" id="t-regimen-subsidiado" data-g="Leyes y trámites" data-b="regimen subsidiado regimen subsidiado de salud forma de afiliacion a la salud para personas sin capacidad de pago, financiada principalmente con recursos del estado. cinco eps recibieron cerca del 44% del dinero (upc) de este regimen. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Régimen subsidiado</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Régimen subsidiado de salud</h3>
+  <p class="que">Forma de afiliación a la salud para personas sin capacidad de pago, financiada principalmente con recursos del Estado.</p>
+  <div class="por"><b>Por qué importa.</b> Cinco EPS recibieron cerca del 44% del dinero (UPC) de este régimen.</div>
+  
+</article><article class="term" id="t-regimen-contributivo" data-g="Leyes y trámites" data-b="regimen contributivo regimen contributivo de salud forma de afiliacion a la salud para quienes tienen empleo o ingresos y cotizan una parte de ellos. sirve de comparacion: recibio $14,73 billones de upc en el mismo periodo. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Régimen contributivo</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Régimen contributivo de salud</h3>
+  <p class="que">Forma de afiliación a la salud para quienes tienen empleo o ingresos y cotizan una parte de ellos.</p>
+  <div class="por"><b>Por qué importa.</b> Sirve de comparación: recibió $14,73 billones de UPC en el mismo periodo.</div>
+  
+</article><article class="term" id="t-liquidacion-mensual-de-afiliados" data-g="Leyes y trámites" data-b="liquidacion mensual de afiliados liquidacion mensual de afiliados calculo mensual con el que se determina cuanto dinero (upc) recibe cada eps del regimen subsidiado segun sus afiliados. es la fuente de las cifras sobre cuanto recibieron las cinco eps. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Liquidación Mensual de Afiliados</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Liquidación Mensual de Afiliados</h3>
+  <p class="que">Cálculo mensual con el que se determina cuánto dinero (UPC) recibe cada EPS del régimen subsidiado según sus afiliados.</p>
+  <div class="por"><b>Por qué importa.</b> Es la fuente de las cifras sobre cuánto recibieron las cinco EPS.</div>
+  
+</article><article class="term" id="t-acuerdo-de-punto-final" data-g="Leyes y trámites" data-b="acuerdo de punto final acuerdo de punto final mecanismo para que el estado pague deudas atrasadas del sistema de salud con eps y prestadores. solo se habia pagado $1,51 billones de los $6,7 billones proyectados. punto final">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Acuerdo de Punto Final</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Acuerdo de Punto Final</h3>
+  <p class="que">Mecanismo para que el Estado pague deudas atrasadas del sistema de salud con EPS y prestadores.</p>
+  <div class="por"><b>Por qué importa.</b> Solo se había pagado $1,51 billones de los $6,7 billones proyectados.</div>
+  <div class="alias">También aparece como: <b>Punto Final</b></div>
+</article><article class="term" id="t-politica-farmaceutica-nacional" data-g="Leyes y trámites" data-b="politica farmaceutica nacional politica farmaceutica nacional politica del estado colombiano que reune estrategias para que la gente tenga acceso a medicamentos a precios razonables. de sus diez estrategias, el ministerio desarrollo solo seis. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Política Farmacéutica Nacional</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Política Farmacéutica Nacional</h3>
+  <p class="que">Política del Estado colombiano que reúne estrategias para que la gente tenga acceso a medicamentos a precios razonables.</p>
+  <div class="por"><b>Por qué importa.</b> De sus diez estrategias, el Ministerio desarrolló solo seis.</div>
+  
+</article><article class="term" id="t-deuda-publica" data-g="Leyes y trámites" data-b="deuda publica deuda publica dinero que el estado reconoce que debe y se compromete a pagar. el decreto 1350 de 2019 reconocio como deuda publica hasta $222.654 millones por la glosa transversal. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Deuda pública</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Deuda pública</h3>
+  <p class="que">Dinero que el Estado reconoce que debe y se compromete a pagar.</p>
+  <div class="por"><b>Por qué importa.</b> El Decreto 1350 de 2019 reconoció como deuda pública hasta $222.654 millones por la Glosa Transversal.</div>
+  
+</article><article class="term" id="t-guia-de-comparabilidad" data-g="Leyes y trámites" data-b="guia de comparabilidad guia de comparabilidad documento tecnico que define como demostrar que un medicamento biotecnologico nuevo es comparable a uno ya aprobado. era una de las tareas que aun le faltaban al decreto de biotecnologicos de 2014. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Guía de Comparabilidad</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Guía de Comparabilidad</h3>
+  <p class="que">Documento técnico que define cómo demostrar que un medicamento biotecnológico nuevo es comparable a uno ya aprobado.</p>
+  <div class="por"><b>Por qué importa.</b> Era una de las tareas que aún le faltaban al Decreto de Biotecnológicos de 2014.</div>
+  
+</article><article class="term" id="t-planes-de-gestion-de-riesgo" data-g="Leyes y trámites" data-b="planes de gestion de riesgo planes de gestion de riesgo planes que describen como se vigilaran y se reduciran los riesgos de un medicamento una vez esta en el mercado. eran otra tarea pendiente del decreto de biotecnologicos de 2014. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Planes de Gestión de Riesgo</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Planes de Gestión de Riesgo</h3>
+  <p class="que">Planes que describen cómo se vigilarán y se reducirán los riesgos de un medicamento una vez está en el mercado.</p>
+  <div class="por"><b>Por qué importa.</b> Eran otra tarea pendiente del Decreto de Biotecnológicos de 2014.</div>
+  
+</article><article class="term" id="t-pos" data-g="Leyes y trámites" data-b="pos plan obligatorio de salud nombre anterior del conjunto de servicios y medicamentos que el sistema de salud debe cubrir a todos los afiliados, hoy llamado plan de beneficios en salud (pbs). las notas dividen las ventas entre lo que esta dentro del plan (pos-pbs) y lo que queda por fuera. pos-pbs">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">POS</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Plan Obligatorio de Salud</h3>
+  <p class="que">Nombre anterior del conjunto de servicios y medicamentos que el sistema de salud debe cubrir a todos los afiliados, hoy llamado Plan de Beneficios en Salud (PBS).</p>
+  <div class="por"><b>Por qué importa.</b> Las notas dividen las ventas entre lo que está dentro del plan (POS-PBS) y lo que queda por fuera.</div>
+  <div class="alias">También aparece como: <b>POS-PBS</b></div>
+</article><article class="term" id="t-nopos" data-g="Leyes y trámites" data-b="nopos medicamentos por fuera del plan obligatorio de salud medicamentos que no estan incluidos en el plan de beneficios y que el sistema paga por tramites especiales. son solo el 37 % de las unidades vendidas, pero se llevan el 68 % del dinero. nopos-nopbs">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">NoPOS</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Medicamentos por fuera del Plan Obligatorio de Salud</h3>
+  <p class="que">Medicamentos que no están incluidos en el plan de beneficios y que el sistema paga por trámites especiales.</p>
+  <div class="por"><b>Por qué importa.</b> Son solo el 37 % de las unidades vendidas, pero se llevan el 68 % del dinero.</div>
+  <div class="alias">También aparece como: <b>NoPOS-NoPBS</b></div>
+</article><article class="term" id="t-evergreening" data-g="Leyes y trámites" data-b="evergreening evergreening (patente perennizada) practica de alargar el monopolio de un medicamento con cambios menores en el producto para obtener nuevas patentes cuando la original esta por vencer. el observatorio propone usar licencias obligatorias para combatirla. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Evergreening</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Evergreening (patente perennizada)</h3>
+  <p class="que">Práctica de alargar el monopolio de un medicamento con cambios menores en el producto para obtener nuevas patentes cuando la original está por vencer.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio propone usar licencias obligatorias para combatirla.</div>
+  
+</article><article class="term" id="t-tutelas" data-g="Leyes y trámites" data-b="tutelas accion de tutela mecanismo con el que cualquier persona pide a un juez que proteja de inmediato un derecho fundamental, como la salud. muchas veces se usa para obtener un medicamento. el observatorio las senala como parte del flujo de recursos hacia medicamentos nopos de alto costo. tutela">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Tutelas</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Acción de tutela</h3>
+  <p class="que">Mecanismo con el que cualquier persona pide a un juez que proteja de inmediato un derecho fundamental, como la salud. Muchas veces se usa para obtener un medicamento.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio las señala como parte del flujo de recursos hacia medicamentos NoPOS de alto costo.</div>
+  <div class="alias">También aparece como: <b>tutela</b></div>
+</article><article class="term" id="t-litigio-inducido" data-g="Leyes y trámites" data-b="litigio inducido litigio inducido demandas o tutelas que se promueven con apoyo de intereses comerciales para obligar al sistema a pagar ciertos medicamentos. el observatorio lo identifica como uno de los canales que desvian dinero del sistema de salud. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Litigio inducido</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Litigio inducido</h3>
+  <p class="que">Demandas o tutelas que se promueven con apoyo de intereses comerciales para obligar al sistema a pagar ciertos medicamentos.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio lo identifica como uno de los canales que desvían dinero del sistema de salud.</div>
+  
+</article><article class="term" id="t-abuso-de-posicion-dominante" data-g="Leyes y trámites" data-b="abuso de posicion dominante abuso de posicion dominante cuando una empresa con mucho poder en el mercado lo usa para frenar a sus competidores o imponer condiciones. una de las siete propuestas del observatorio es acabarlo en los medicamentos biotecnologicos. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Abuso de posición dominante</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Abuso de posición dominante</h3>
+  <p class="que">Cuando una empresa con mucho poder en el mercado lo usa para frenar a sus competidores o imponer condiciones.</p>
+  <div class="por"><b>Por qué importa.</b> Una de las siete propuestas del Observatorio es acabarlo en los medicamentos biotecnológicos.</div>
+  
+</article><article class="term" id="t-transferencia-de-tecnologia" data-g="Leyes y trámites" data-b="transferencia de tecnologia transferencia de tecnologia acuerdo por el cual una empresa que ya sabe fabricar un producto comparte ese conocimiento con otra, para que tambien pueda producirlo. el observatorio propone exigirla a cambio de cualquier cesion de mercado. ">
+  <div class="cab"><span class="sig" style="background:#8B1E3F">Transferencia de tecnología</span>
+    <span class="grp" style="color:#8B1E3F">Leyes y trámites</span></div>
+  <h3>Transferencia de tecnología</h3>
+  <p class="que">Acuerdo por el cual una empresa que ya sabe fabricar un producto comparte ese conocimiento con otra, para que también pueda producirlo.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio propone exigirla a cambio de cualquier cesión de mercado.</div>
+  
+</article><article class="term" id="t-gsk" data-g="Empresas y marcas" data-b="gsk glaxosmithkline farmaceutica multinacional britanica. sus medicamentos para el vih los maneja a traves de viiv healthcare. vende el dolutegravir en colombia (tivicay, triumeq, dovato) y el doctor anticipa que se opondra a la licencia obligatoria. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">GSK</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>GlaxoSmithKline</h3>
+  <p class="que">Farmacéutica multinacional británica. Sus medicamentos para el VIH los maneja a través de ViiV Healthcare.</p>
+  <div class="por"><b>Por qué importa.</b> Vende el dolutegravir en Colombia (TIVICAY, TRIUMEQ, DOVATO) y el doctor anticipa que se opondrá a la licencia obligatoria.</div>
+  
+</article><article class="term" id="t-viiv-healthcare" data-g="Empresas y marcas" data-b="viiv healthcare viiv healthcare compania especializada en medicamentos para el vih, de la que gsk es la duena mayoritaria. es la titular del dolutegravir y firmo una licencia voluntaria para otros paises, no para colombia. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">ViiV Healthcare</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>ViiV Healthcare</h3>
+  <p class="que">Compañía especializada en medicamentos para el VIH, de la que GSK es la dueña mayoritaria.</p>
+  <div class="por"><b>Por qué importa.</b> Es la titular del dolutegravir y firmó una licencia voluntaria para otros países, no para Colombia.</div>
+  
+</article><article class="term" id="t-mpp" data-g="Empresas y marcas" data-b="mpp medicines patent pool organizacion respaldada por las naciones unidas que negocia con las farmaceuticas licencias voluntarias para que se fabriquen genericos baratos en paises de ingresos bajos y medios. gracias a ella hay dolutegravir generico en muchos paises, pero colombia quedo por fuera. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">MPP</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Medicines Patent Pool</h3>
+  <p class="que">Organización respaldada por las Naciones Unidas que negocia con las farmacéuticas licencias voluntarias para que se fabriquen genéricos baratos en países de ingresos bajos y medios.</p>
+  <div class="por"><b>Por qué importa.</b> Gracias a ella hay dolutegravir genérico en muchos países, pero Colombia quedó por fuera.</div>
+  
+</article><article class="term" id="t-tivicay" data-g="Empresas y marcas" data-b="tivicay tivicay (dolutegravir) nombre comercial del dolutegravir de 50 mg, un medicamento para el vih. es el producto numero uno de gsk en colombia por valor vendido, y su precio regulado casi cuadruplica el que reporta el laboratorio. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">TIVICAY</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>TIVICAY (dolutegravir)</h3>
+  <p class="que">Nombre comercial del dolutegravir de 50 mg, un medicamento para el VIH.</p>
+  <div class="por"><b>Por qué importa.</b> Es el producto número uno de GSK en Colombia por valor vendido, y su precio regulado casi cuadruplica el que reporta el laboratorio.</div>
+  
+</article><article class="term" id="t-triumeq" data-g="Empresas y marcas" data-b="triumeq triumeq (dolutegravir + abacavir + lamivudina) nombre comercial de una pastilla que combina tres medicamentos para el vih, uno de ellos el dolutegravir. su precio regulado quedo muy por encima de lo que reporta el laboratorio y de lo que cuesta en farmacias. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">TRIUMEQ</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>TRIUMEQ (dolutegravir + abacavir + lamivudina)</h3>
+  <p class="que">Nombre comercial de una pastilla que combina tres medicamentos para el VIH, uno de ellos el dolutegravir.</p>
+  <div class="por"><b>Por qué importa.</b> Su precio regulado quedó muy por encima de lo que reporta el laboratorio y de lo que cuesta en farmacias.</div>
+  
+</article><article class="term" id="t-dovato" data-g="Empresas y marcas" data-b="dovato dovato (dolutegravir + lamivudina) nombre comercial de una pastilla que combina dos medicamentos para el vih. entro sin precio regulado. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">DOVATO</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>DOVATO (dolutegravir + lamivudina)</h3>
+  <p class="que">Nombre comercial de una pastilla que combina dos medicamentos para el VIH.</p>
+  <div class="por"><b>Por qué importa.</b> Entró sin precio regulado.</div>
+  
+</article><article class="term" id="t-kaletra" data-g="Empresas y marcas" data-b="kaletra kaletra (lopinavir + ritonavir) nombre comercial de un medicamento combinado para el vih. para el se pidio una declaratoria de interes publico y fue negada: es el antecedente que pesa sobre el caso del dolutegravir. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">KALETRA</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>KALETRA (lopinavir + ritonavir)</h3>
+  <p class="que">Nombre comercial de un medicamento combinado para el VIH.</p>
+  <div class="por"><b>Por qué importa.</b> Para él se pidió una declaratoria de interés público y fue negada: es el antecedente que pesa sobre el caso del dolutegravir.</div>
+  
+</article><article class="term" id="t-glivec" data-g="Empresas y marcas" data-b="glivec glivec (imatinib) nombre comercial del imatinib, un medicamento para un tipo de leucemia (leucemia mieloide cronica). fue el primer caso de declaratoria de interes publico en colombia: no hubo licencia obligatoria, pero si se le bajo el precio. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">GLIVEC</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>GLIVEC (imatinib)</h3>
+  <p class="que">Nombre comercial del imatinib, un medicamento para un tipo de leucemia (leucemia mieloide crónica).</p>
+  <div class="por"><b>Por qué importa.</b> Fue el primer caso de declaratoria de interés público en Colombia: no hubo licencia obligatoria, pero sí se le bajó el precio.</div>
+  
+</article><article class="term" id="t-isentress" data-g="Empresas y marcas" data-b="isentress isentress (raltegravir) nombre comercial del raltegravir, otro medicamento para el vih. su precio maximo triplica lo que reporta el laboratorio: el problema no es solo de un fabricante. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">ISENTRESS</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>ISENTRESS (raltegravir)</h3>
+  <p class="que">Nombre comercial del raltegravir, otro medicamento para el VIH.</p>
+  <div class="por"><b>Por qué importa.</b> Su precio máximo triplica lo que reporta el laboratorio: el problema no es solo de un fabricante.</div>
+  
+</article><article class="term" id="t-doxopeg" data-g="Empresas y marcas" data-b="doxopeg doxopeg (doxorrubicina liposomada pegilada) medicamento de quimioterapia inyectable que se usa, entre otros, en el cancer de ovario. es el medicamento que se habria recobrado hasta 8.000% por encima del precio maximo. doxopeg (suspension liposomada pegilada inyectable 20 mg/10 ml)">
+  <div class="cab"><span class="sig" style="background:#6D28D9">DOXOPEG</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Doxopeg (doxorrubicina liposomada pegilada)</h3>
+  <p class="que">Medicamento de quimioterapia inyectable que se usa, entre otros, en el cáncer de ovario.</p>
+  <div class="por"><b>Por qué importa.</b> Es el medicamento que se habría recobrado hasta 8.000% por encima del precio máximo.</div>
+  <div class="alias">También aparece como: <b>DOXOPEG (suspensión liposomada pegilada inyectable 20 mg/10 mL)</b></div>
+</article><article class="term" id="t-haemate-p" data-g="Empresas y marcas" data-b="haemate p haemate p 500 ui medicamento que aporta factores de coagulacion (factor viii y factor von willebrand) para tratar la enfermedad de von willebrand. se habria recobrado hasta 6.000% por encima del precio maximo permitido. haemate p 500 ui">
+  <div class="cab"><span class="sig" style="background:#6D28D9">HAEMATE P</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Haemate P 500 UI</h3>
+  <p class="que">Medicamento que aporta factores de coagulación (factor VIII y factor von Willebrand) para tratar la enfermedad de von Willebrand.</p>
+  <div class="por"><b>Por qué importa.</b> Se habría recobrado hasta 6.000% por encima del precio máximo permitido.</div>
+  <div class="alias">También aparece como: <b>HAEMATE P 500 UI</b></div>
+</article><article class="term" id="t-immunate" data-g="Empresas y marcas" data-b="immunate immunate medicamento de la empresa baxter que aporta factores de coagulacion para tratar la enfermedad de von willebrand. se habria recobrado hasta 3.000% por encima del precio maximo permitido. immunate 1000">
+  <div class="cab"><span class="sig" style="background:#6D28D9">IMMUNATE</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Immunate</h3>
+  <p class="que">Medicamento de la empresa Baxter que aporta factores de coagulación para tratar la enfermedad de von Willebrand.</p>
+  <div class="por"><b>Por qué importa.</b> Se habría recobrado hasta 3.000% por encima del precio máximo permitido.</div>
+  <div class="alias">También aparece como: <b>IMMUNATE 1000</b></div>
+</article><article class="term" id="t-biotoscana" data-g="Empresas y marcas" data-b="biotoscana biotoscana empresa farmaceutica que comercializa medicamentos en colombia. es la empresa asociada al haemate p, senalado por superar el precio maximo. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Biotoscana</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Biotoscana</h3>
+  <p class="que">Empresa farmacéutica que comercializa medicamentos en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> Es la empresa asociada al HAEMATE P, señalado por superar el precio máximo.</div>
+  
+</article><article class="term" id="t-baxter" data-g="Empresas y marcas" data-b="baxter baxter empresa multinacional de productos medicos y medicamentos. es la empresa asociada al immunate, senalado por superar el precio maximo. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Baxter</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Baxter</h3>
+  <p class="que">Empresa multinacional de productos médicos y medicamentos.</p>
+  <div class="por"><b>Por qué importa.</b> Es la empresa asociada al IMMUNATE, señalado por superar el precio máximo.</div>
+  
+</article><article class="term" id="t-sanofi-aventis" data-g="Empresas y marcas" data-b="sanofi-aventis sanofi-aventis empresa farmaceutica multinacional con presencia en colombia. segun el boletin, comparte equipo tecnico con genzyme y genfar, que cometio el mismo error de reporte. sanofi">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Sanofi-Aventis</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Sanofi-Aventis</h3>
+  <p class="que">Empresa farmacéutica multinacional con presencia en Colombia.</p>
+  <div class="por"><b>Por qué importa.</b> Según el boletín, comparte equipo técnico con Genzyme y Genfar, que cometió el mismo error de reporte.</div>
+  <div class="alias">También aparece como: <b>Sanofi</b></div>
+</article><article class="term" id="t-genzyme" data-g="Empresas y marcas" data-b="genzyme genzyme laboratorio farmaceutico que hace parte del grupo sanofi. sus reportes de ventas a sismed mostraron cifras que parecen errores. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Genzyme</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Genzyme</h3>
+  <p class="que">Laboratorio farmacéutico que hace parte del grupo Sanofi.</p>
+  <div class="por"><b>Por qué importa.</b> Sus reportes de ventas a SISMED mostraron cifras que parecen errores.</div>
+  
+</article><article class="term" id="t-genfar" data-g="Empresas y marcas" data-b="genfar genfar laboratorio que vende medicamentos genericos y hace parte del grupo sanofi. segun el boletin, comparte el equipo tecnico que cometio el error de reporte. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Genfar</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Genfar</h3>
+  <p class="que">Laboratorio que vende medicamentos genéricos y hace parte del grupo Sanofi.</p>
+  <div class="por"><b>Por qué importa.</b> Según el boletín, comparte el equipo técnico que cometió el error de reporte.</div>
+  
+</article><article class="term" id="t-winthrop" data-g="Empresas y marcas" data-b="winthrop winthrop marca farmaceutica del grupo sanofi, con la que se vende el amlodipino citado en la nota. su precio de $19.680 es uno de los dos datos con los que el boletin hace la cuenta de la combinacion. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Winthrop</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Winthrop</h3>
+  <p class="que">Marca farmacéutica del grupo Sanofi, con la que se vende el amlodipino citado en la nota.</p>
+  <div class="por"><b>Por qué importa.</b> Su precio de $19.680 es uno de los dos datos con los que el boletín hace la cuenta de la combinación.</div>
+  
+</article><article class="term" id="t-biogen" data-g="Empresas y marcas" data-b="biogen biogen empresa farmaceutica que fabrica el spinraza. su medicamento aparece como ejemplo de costos exorbitantes en los recobros. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Biogen</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Biogen</h3>
+  <p class="que">Empresa farmacéutica que fabrica el Spinraza.</p>
+  <div class="por"><b>Por qué importa.</b> Su medicamento aparece como ejemplo de costos exorbitantes en los recobros.</div>
+  
+</article><article class="term" id="t-roche" data-g="Empresas y marcas" data-b="roche roche empresa farmaceutica multinacional de origen suizo que fabrica el hemlibra y el ocrevus. dos de sus medicamentos son ejemplo de altos costos de entrada sin regulacion. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Roche</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Roche</h3>
+  <p class="que">Empresa farmacéutica multinacional de origen suizo que fabrica el Hemlibra y el Ocrevus.</p>
+  <div class="por"><b>Por qué importa.</b> Dos de sus medicamentos son ejemplo de altos costos de entrada sin regulación.</div>
+  
+</article><article class="term" id="t-pfizer" data-g="Empresas y marcas" data-b="pfizer pfizer empresa farmaceutica multinacional de origen estadounidense. el boletin la menciona como una de las dos multinacionales que son en realidad la misma, junto con mylan. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Pfizer</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Pfizer</h3>
+  <p class="que">Empresa farmacéutica multinacional de origen estadounidense.</p>
+  <div class="por"><b>Por qué importa.</b> El boletín la menciona como una de las dos multinacionales que son en realidad la misma, junto con Mylan.</div>
+  
+</article><article class="term" id="t-mylan" data-g="Empresas y marcas" data-b="mylan mylan empresa farmaceutica multinacional dedicada sobre todo a medicamentos genericos. aparece junto a pfizer entre las multinacionales duenas de competidores de los biotecnologicos. ">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Mylan</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Mylan</h3>
+  <p class="que">Empresa farmacéutica multinacional dedicada sobre todo a medicamentos genéricos.</p>
+  <div class="por"><b>Por qué importa.</b> Aparece junto a Pfizer entre las multinacionales dueñas de competidores de los biotecnológicos.</div>
+  
+</article><article class="term" id="t-big-pharma" data-g="Empresas y marcas" data-b="big pharma big pharma (grandes farmaceuticas multinacionales) forma de nombrar a las grandes empresas multinacionales que dominan el mercado mundial de medicamentos. el observatorio acusa a algunos gremios locales de alinearse con sus intereses. multinacionales">
+  <div class="cab"><span class="sig" style="background:#6D28D9">Big Pharma</span>
+    <span class="grp" style="color:#6D28D9">Empresas y marcas</span></div>
+  <h3>Big Pharma (grandes farmacéuticas multinacionales)</h3>
+  <p class="que">Forma de nombrar a las grandes empresas multinacionales que dominan el mercado mundial de medicamentos.</p>
+  <div class="por"><b>Por qué importa.</b> El Observatorio acusa a algunos gremios locales de alinearse con sus intereses.</div>
+  <div class="alias">También aparece como: <b>multinacionales</b></div>
+</article><article class="term" id="t-vih" data-g="Salud y tratamientos" data-b="vih virus de la inmunodeficiencia humana el virus que ataca las defensas del cuerpo. sin tratamiento puede llevar al sida; con tratamiento diario, la persona puede vivir muchos anos. el tratamiento es de por vida, asi que el precio de los antirretrovirales pesa mucho en el gasto del pais. sida, sida">
+  <div class="cab"><span class="sig" style="background:#0F766E">VIH</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Virus de la Inmunodeficiencia Humana</h3>
+  <p class="que">El virus que ataca las defensas del cuerpo. Sin tratamiento puede llevar al sida; con tratamiento diario, la persona puede vivir muchos años.</p>
+  <div class="por"><b>Por qué importa.</b> El tratamiento es de por vida, así que el precio de los antirretrovirales pesa mucho en el gasto del país.</div>
+  <div class="alias">También aparece como: <b>SIDA, sida</b></div>
+</article><article class="term" id="t-antirretroviral" data-g="Salud y tratamientos" data-b="antirretroviral antirretroviral medicamento que frena el vih dentro del cuerpo. se toma todos los dias y casi siempre combinado con otros. es un gasto permanente del sistema; por eso su precio importa tanto. antirretrovirales">
+  <div class="cab"><span class="sig" style="background:#0F766E">Antirretroviral</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Antirretroviral</h3>
+  <p class="que">Medicamento que frena el VIH dentro del cuerpo. Se toma todos los días y casi siempre combinado con otros.</p>
+  <div class="por"><b>Por qué importa.</b> Es un gasto permanente del sistema; por eso su precio importa tanto.</div>
+  <div class="alias">También aparece como: <b>antirretrovirales</b></div>
+</article><article class="term" id="t-dolutegravir" data-g="Salud y tratamientos" data-b="dolutegravir dolutegravir un antirretroviral moderno para el vih, recomendado por la oms como tratamiento preferido desde 2019. entre 2013 y 2022 sumo mas de 287.000 millones de pesos en ventas en colombia, y esta en tramite de declaratoria de interes publico. dtg">
+  <div class="cab"><span class="sig" style="background:#0F766E">Dolutegravir</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Dolutegravir</h3>
+  <p class="que">Un antirretroviral moderno para el VIH, recomendado por la OMS como tratamiento preferido desde 2019.</p>
+  <div class="por"><b>Por qué importa.</b> Entre 2013 y 2022 sumó más de 287.000 millones de pesos en ventas en Colombia, y está en trámite de declaratoria de interés público.</div>
+  <div class="alias">También aparece como: <b>DTG</b></div>
+</article><article class="term" id="t-mabs" data-g="Salud y tratamientos" data-b="mabs anticuerpos monoclonales medicamentos biologicos fabricados en laboratorio que se pegan a un blanco especifico, por ejemplo una celula del cancer. sus nombres terminan en &quot;-mab&quot;, como pembrolizumab. son de los medicamentos mas caros: cuatro de ellos para el cancer gastaron unos 3,2 billones de pesos en diez anos. mabs, anticuerpos monoclonales">
+  <div class="cab"><span class="sig" style="background:#0F766E">MABs</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Anticuerpos monoclonales</h3>
+  <p class="que">Medicamentos biológicos fabricados en laboratorio que se pegan a un blanco específico, por ejemplo una célula del cáncer. Sus nombres terminan en &quot;-mab&quot;, como pembrolizumab.</p>
+  <div class="por"><b>Por qué importa.</b> Son de los medicamentos más caros: cuatro de ellos para el cáncer gastaron unos 3,2 billones de pesos en diez años.</div>
+  <div class="alias">También aparece como: <b>MABS, anticuerpos monoclonales</b></div>
+</article><article class="term" id="t-biotecnologicos" data-g="Salud y tratamientos" data-b="biotecnologicos medicamentos biotecnologicos (biologicos) medicamentos producidos con celulas vivas, como las vacunas o los anticuerpos monoclonales. son mas complejos y costosos que una pastilla comun. las reglas para que entren sus versiones mas baratas (biosimilares) han sido muy discutidas en colombia. biologicos">
+  <div class="cab"><span class="sig" style="background:#0F766E">Biotecnológicos</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Medicamentos biotecnológicos (biológicos)</h3>
+  <p class="que">Medicamentos producidos con células vivas, como las vacunas o los anticuerpos monoclonales. Son más complejos y costosos que una pastilla común.</p>
+  <div class="por"><b>Por qué importa.</b> Las reglas para que entren sus versiones más baratas (biosimilares) han sido muy discutidas en Colombia.</div>
+  <div class="alias">También aparece como: <b>biológicos</b></div>
+</article><article class="term" id="t-alto-costo" data-g="Salud y tratamientos" data-b="alto costo medicamentos de alto costo tratamientos que cuestan millones de pesos por paciente, como los del cancer, las enfermedades raras o la hemofilia. pocos pacientes pueden consumir una parte enorme del presupuesto si su precio no se regula al entrar. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Alto costo</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Medicamentos de alto costo</h3>
+  <p class="que">Tratamientos que cuestan millones de pesos por paciente, como los del cáncer, las enfermedades raras o la hemofilia.</p>
+  <div class="por"><b>Por qué importa.</b> Pocos pacientes pueden consumir una parte enorme del presupuesto si su precio no se regula al entrar.</div>
+  
+</article><article class="term" id="t-hepatitis-c" data-g="Salud y tratamientos" data-b="hepatitis c hepatitis c infeccion del higado por un virus. hoy se cura con antivirales nuevos, pero esos medicamentos fueron muy caros. colombia tramito una declaratoria de interes publico para bajar el precio de esos antivirales. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Hepatitis C</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Hepatitis C</h3>
+  <p class="que">Infección del hígado por un virus. Hoy se cura con antivirales nuevos, pero esos medicamentos fueron muy caros.</p>
+  <div class="por"><b>Por qué importa.</b> Colombia tramitó una declaratoria de interés público para bajar el precio de esos antivirales.</div>
+  
+</article><article class="term" id="t-principio-activo" data-g="Salud y tratamientos" data-b="principio activo principio activo la sustancia del medicamento que produce el efecto; el resto de la pastilla son ingredientes de relleno. varias marcas pueden tener el mismo principio activo. comparar por principio activo permite ver cuanto cobra cada marca por lo mismo. principios activos">
+  <div class="cab"><span class="sig" style="background:#0F766E">Principio activo</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Principio activo</h3>
+  <p class="que">La sustancia del medicamento que produce el efecto; el resto de la pastilla son ingredientes de relleno. Varias marcas pueden tener el mismo principio activo.</p>
+  <div class="por"><b>Por qué importa.</b> Comparar por principio activo permite ver cuánto cobra cada marca por lo mismo.</div>
+  <div class="alias">También aparece como: <b>principios activos</b></div>
+</article><article class="term" id="t-b24x" data-g="Salud y tratamientos" data-b="b24x codigo b24x el codigo de la clasificacion internacional de enfermedades para &quot;enfermedad por vih sin otra especificacion&quot;. casi todas las recetas de dolutegravir en mipres usan ese codigo generico, lo que dice poco del paciente. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">B24X</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Código B24X</h3>
+  <p class="que">El código de la clasificación internacional de enfermedades para &quot;enfermedad por VIH sin otra especificación&quot;.</p>
+  <div class="por"><b>Por qué importa.</b> Casi todas las recetas de dolutegravir en MiPres usan ese código genérico, lo que dice poco del paciente.</div>
+  
+</article><article class="term" id="t-transacciones-primarias-y-secundarias" data-g="Salud y tratamientos" data-b="transacciones primarias y secundarias ventas primarias, secundarias y finales (sismed) en sismed, las primarias son las ventas del laboratorio; las secundarias, las de los intermediarios (mayoristas y distribuidores) a farmacias e instituciones; y las finales, las que llegan al paciente. si las secundarias superan por mucho a las primarias, los intermediarios estarian vendiendo mas de lo que compraron: senal de datos errados. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Transacciones primarias y secundarias</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Ventas primarias, secundarias y finales (SISMED)</h3>
+  <p class="que">En SISMED, las primarias son las ventas del laboratorio; las secundarias, las de los intermediarios (mayoristas y distribuidores) a farmacias e instituciones; y las finales, las que llegan al paciente.</p>
+  <div class="por"><b>Por qué importa.</b> Si las secundarias superan por mucho a las primarias, los intermediarios estarían vendiendo más de lo que compraron: señal de datos errados.</div>
+  
+</article><article class="term" id="t-microdatos" data-g="Salud y tratamientos" data-b="microdatos microdatos los datos registro por registro (cada pago, cada receta), no solo los totales. sin ellos nadie puede verificar a quien y por que paga la adres. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Microdatos</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Microdatos</h3>
+  <p class="que">Los datos registro por registro (cada pago, cada receta), no solo los totales.</p>
+  <div class="por"><b>Por qué importa.</b> Sin ellos nadie puede verificar a quién y por qué paga la ADRES.</div>
+  
+</article><article class="term" id="t-trazabilidad" data-g="Salud y tratamientos" data-b="trazabilidad trazabilidad poder seguir el recorrido de un medicamento o de una receta paso a paso, desde quien lo receta hasta quien lo recibe. con los presupuestos maximos se perdio el rastro de muchas recetas de dolutegravir. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Trazabilidad</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Trazabilidad</h3>
+  <p class="que">Poder seguir el recorrido de un medicamento o de una receta paso a paso, desde quien lo receta hasta quien lo recibe.</p>
+  <div class="por"><b>Por qué importa.</b> Con los presupuestos máximos se perdió el rastro de muchas recetas de dolutegravir.</div>
+  
+</article><article class="term" id="t-veeduria-ciudadana" data-g="Salud y tratamientos" data-b="veeduria ciudadana veeduria ciudadana grupo de ciudadanos organizados que vigila como se usan los recursos publicos y le exige cuentas al estado. una veeduria llevo al ministro de salud las fallas de informacion que documenta el observatorio. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Veeduría ciudadana</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Veeduría ciudadana</h3>
+  <p class="que">Grupo de ciudadanos organizados que vigila cómo se usan los recursos públicos y le exige cuentas al Estado.</p>
+  <div class="por"><b>Por qué importa.</b> Una veeduría llevó al ministro de Salud las fallas de información que documenta el Observatorio.</div>
+  
+</article><article class="term" id="t-suspension-liposomada-pegilada" data-g="Salud y tratamientos" data-b="suspension liposomada pegilada suspension liposomada pegilada inyectable forma de presentar un medicamento: el principio activo va dentro de particulas diminutas de grasa (liposomas) recubiertas para que duren mas en el cuerpo, y se aplica por inyeccion. describe la presentacion del doxopeg, cuyo precio esta regulado. 20 mg/10 ml indica la cantidad de medicamento por frasco">
+  <div class="cab"><span class="sig" style="background:#0F766E">Suspensión liposomada pegilada</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Suspensión liposomada pegilada inyectable</h3>
+  <p class="que">Forma de presentar un medicamento: el principio activo va dentro de partículas diminutas de grasa (liposomas) recubiertas para que duren más en el cuerpo, y se aplica por inyección.</p>
+  <div class="por"><b>Por qué importa.</b> Describe la presentación del DOXOPEG, cuyo precio está regulado.</div>
+  <div class="alias">También aparece como: <b>20 mg/10 mL indica la cantidad de medicamento por frasco</b></div>
+</article><article class="term" id="t-enfermedad-de-von-willebrand" data-g="Salud y tratamientos" data-b="enfermedad de von willebrand enfermedad de von willebrand trastorno de la coagulacion, generalmente hereditario, en el que la sangre no coagula bien y hay sangrados prolongados. es la enfermedad para la que sirven los dos medicamentos con sobrecobros de hasta 6.000% y 3.000%. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Enfermedad de von Willebrand</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Enfermedad de von Willebrand</h3>
+  <p class="que">Trastorno de la coagulación, generalmente hereditario, en el que la sangre no coagula bien y hay sangrados prolongados.</p>
+  <div class="por"><b>Por qué importa.</b> Es la enfermedad para la que sirven los dos medicamentos con sobrecobros de hasta 6.000% y 3.000%.</div>
+  
+</article><article class="term" id="t-factor-de-coagulacion" data-g="Salud y tratamientos" data-b="factor de coagulacion factor de coagulacion proteina de la sangre necesaria para frenar un sangrado; cuando falta, se puede dar como medicamento. immunate es un medicamento de este tipo para tratar el von willebrand. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Factor de coagulación</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Factor de coagulación</h3>
+  <p class="que">Proteína de la sangre necesaria para frenar un sangrado; cuando falta, se puede dar como medicamento.</p>
+  <div class="por"><b>Por qué importa.</b> IMMUNATE es un medicamento de este tipo para tratar el von Willebrand.</div>
+  
+</article><article class="term" id="t-racionalidad-terapeutica" data-g="Salud y tratamientos" data-b="racionalidad terapeutica racionalidad terapeutica criterio segun el cual un medicamento o una combinacion debe tener sentido medico y un valor que corresponda a lo que aporta al paciente. el boletin plantea que los valores de recobro deberan ajustarse con este criterio. ">
+  <div class="cab"><span class="sig" style="background:#0F766E">Racionalidad terapéutica</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Racionalidad terapéutica</h3>
+  <p class="que">Criterio según el cual un medicamento o una combinación debe tener sentido médico y un valor que corresponda a lo que aporta al paciente.</p>
+  <div class="por"><b>Por qué importa.</b> El boletín plantea que los valores de recobro deberán ajustarse con este criterio.</div>
+  
+</article><article class="term" id="t-vial" data-g="Salud y tratamientos" data-b="vial vial frasco pequeno de vidrio o plastico que contiene una dosis de un medicamento inyectable. el costo de los recobros se mide aqui por vial, y 3 viales sumaron mas de $1.123 millones. viales">
+  <div class="cab"><span class="sig" style="background:#0F766E">Vial</span>
+    <span class="grp" style="color:#0F766E">Salud y tratamientos</span></div>
+  <h3>Vial</h3>
+  <p class="que">Frasco pequeño de vidrio o plástico que contiene una dosis de un medicamento inyectable.</p>
+  <div class="por"><b>Por qué importa.</b> El costo de los recobros se mide aquí por vial, y 3 viales sumaron más de $1.123 millones.</div>
+  <div class="alias">También aparece como: <b>viales</b></div>
+</article></div>
+  <p id="vacio">Ningún término coincide con la búsqueda.</p>
+</main>
+<!--PIE--><div class="sc-pie" role="contentinfo"><div class="sc-in"><div><img src="img/marca-blanco.svg" alt="Observamed STAR"/><p>Observatorio del Medicamento<br/>ISSN 0121-4675 · Res. Min. Gobierno 0036/91<br/>Año 36 · 1991–2026</p></div><div><h4>Contenido</h4><a href="boletines/index.html">Boletines</a><a href="boletin-22.html">Informes especiales</a><a href="sentencia.html">La sentencia</a><a href="index.html#podcast">Podcast</a><a href="glosario.html">Glosario</a></div><div><h4>Herramientas</h4><a href="buscador.html">Buscador de precios</a><a href="sistema.html">Sistema VMI-CFN</a><a href="https://med-informatica.com/" target="_blank" rel="noopener">Ingreso a Plataforma</a></div><div><h4>Contacto</h4><p style="margin-top:0">Cra. 47A No. 114A-39, Bogotá<br/>Tel. 601 213 2421<br/>Cel. 304 403 8009</p><a class="sc-wa" href="https://wa.me/573044038009" target="_blank" rel="noopener">WhatsApp →</a></div></div><div class="sc-legal"><b>Exoneración de responsabilidad.</b> La información que aquí se publica se presenta como un servicio a los profesionales de la salud y sus pacientes. En ningún caso pretende sugerir tratamientos ni suplantar la relación médico-paciente. Ningún funcionario de la Fundación Observamed STAR, Med-Informática Editores S.A.S. ni Medicentro AR S.A.S. puede asumir responsabilidad alguna por la utilización inadecuada de la información publicada en estas páginas.<div class="sc-dedic">Observatorio del Medicamento «Samay Tatiana Andia Rey»</div></div></div><!--/PIE--><script>
+(function(){
+  var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.ch')),
+      terms=[].slice.call(document.querySelectorAll('.term')), grupo='';
+  function aplica(){
+    var t=(q.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), v=0;
+    terms.forEach(function(el){
+      var ok=(!grupo||el.dataset.g===grupo)&&(!t||el.dataset.b.indexOf(t)>-1);
+      el.style.display=ok?'':'none'; if(ok)v++;
+    });
+    document.getElementById('vacio').style.display=v?'none':'block';
+  }
+  q.addEventListener('input',aplica);
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('on')}); c.classList.add('on');
+    grupo=c.dataset.g; aplica();
+  })});
+})();
+</script>
+<script>
+function menuMovil(){
+  var b=document.querySelector('.ham'), m=document.getElementById('mmenu');
+  if(!b||!m) return;
+  var ab=m.classList.toggle('abierto');
+  b.setAttribute('aria-expanded', ab?'true':'false');
+}
+document.addEventListener('click',function(e){
+  var m=document.getElementById('mmenu'), b=document.querySelector('.ham');
+  if(!m||!b||!m.classList.contains('abierto')) return;
+  if(!m.contains(e.target) && !b.contains(e.target)){
+    m.classList.remove('abierto'); b.setAttribute('aria-expanded','false');
+  }
+});
+</script><!--IDIOMA--><style>.obs-idioma{all:initial;position:fixed;right:20px;bottom:104px;z-index:75;display:flex;background:#fff;border:1px solid #CBD2DC;border-radius:999px;overflow:hidden;box-shadow:0 4px 14px rgba(11,18,32,.16);font:700 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:.04em}.obs-idioma>a,.obs-idioma>span{all:unset;display:block;padding:9px 12px;color:#374151;font:inherit;letter-spacing:inherit;cursor:pointer}.obs-idioma>a:hover{background:#EEF3FC}.obs-idioma>[aria-current]{background:#2A52C4;color:#fff;cursor:default}@media(max-width:600px){.obs-idioma{right:12px;bottom:92px}}@media print{.obs-idioma{display:none}}</style><div class="obs-idioma" role="navigation" aria-label="Idioma / Language"><span aria-current="true" lang="es">ES</span><a href="en/glosario.html" hreflang="en" lang="en" title="Read this page in English">EN</a></div><!--/IDIOMA-->
+</body></html>

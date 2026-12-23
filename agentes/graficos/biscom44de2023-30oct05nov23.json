@@ -1,0 +1,46 @@
+{
+ "edicion": "BisCoM44de2023_30oct05nov23",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom44de2023-30oct05nov23-g1.png",
+   "titular": "Tivicay 50 mg: precio máximo regulado 1.457.536; el del laboratorio, 377.584",
+   "antetitulo": "BisCoM 44 de 2023 · Regulación de precios",
+   "que_significa": "Para el mismo medicamento, el tope legal de precio es mucho mayor que el precio que reporta el laboratorio.",
+   "fuente": "Precios reportados, encuestados y regulados · BisCoM 44 de 2023",
+   "spec": "barras | Precio del laboratorio :: 377.584 || Farmacias (promedio) :: 750.612 || Precio máximo regulado :: 1.457.536 || Precio máx. prestadores :: 1.508.550",
+   "evidencia": [
+    "Fila '1T2023y2P2023 =>': PPPS TPIyC = 377.584",
+    "Fila '1T2023y2P2023 =>': PPEFoPCRS = 750.612",
+    "Fila '1T2023y2P2023 =>': PMVuc = 1.457.536",
+    "Fila '1T2023y2P2023 =>': PRAuc = 1.508.550"
+   ]
+  },
+  {
+   "archivo": "img/graf/biscom44de2023-30oct05nov23-g2.png",
+   "titular": "En el 2T22 el precio secundario reportado fue 614.314; en el 1T22, 18.681",
+   "antetitulo": "BisCoM 44 de 2023 · Calidad de datos SISMED",
+   "que_significa": "El precio que reportan los intermediarios cambia de forma brusca de un trimestre a otro.",
+   "fuente": "Precios reportados, encuestados y regulados (PPPS TSIyC) · BisCoM 44 de 2023",
+   "spec": "barras | 1T22 :: 18.681 || 2T22 :: 614.314 || 3T22 :: 15.422 || 4T22 :: 60.835 || 1T23 :: 19.052",
+   "evidencia": [
+    "'1T2022y2P2022 =>': PPPS TSIyC = 18.681",
+    "'2T2022y3P2022 =>': PPPS TSIyC = 614.314",
+    "'3T2022y4P2022 =>': PPPS TSIyC = 15.422",
+    "'4T2022y1P2023 =>': PPPS TSIyC = 60.835",
+    "'1T2023y2P2023 =>': PPPS TSIyC = 19.052"
+   ]
+  },
+  {
+   "archivo": "img/graf/biscom44de2023-30oct05nov23-g3.png",
+   "titular": "La farmacia más cara encuestada cobra 912.935; el precio máximo regulado es 1.457.536",
+   "antetitulo": "BisCoM 44 de 2023 · Regulación de precios",
+   "que_significa": "Ninguna de las farmacias encuestadas llega al precio máximo permitido para este medicamento.",
+   "fuente": "Precios encuestados en farmacias y estado del registro · BisCoM 44 de 2023",
+   "spec": "contra | Farmacia más alta :: 912.935 :: Máximo regulado :: 1.457.536 :: Supera a la farmacia más alta",
+   "evidencia": [
+    "Tabla de farmacias: FLI = 912.935 (valor más alto entre LRB 852.300, FLI 912.935, FTD 486.600)",
+    "Fila '1T2023y2P2023 =>': PMVuc = 1.457.536"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "edicion": "BisCoM45de2024_04a10nov24",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom45de2024-04a10nov24-g1.png",
+   "titular": "De 24 países interesados en precios netos, solo 7 dispuestos a compartir los suyos",
+   "antetitulo": "BisCoM 45 de 2024 · Precios de medicamentos",
+   "que_significa": "Muchos países quieren conocer los precios netos de otros, pero pocos están dispuestos a revelar los propios.",
+   "fuente": "Informe OCDE Health Working Papers No. 171 · BisCoM 45 de 2024",
+   "spec": "contra | Interesados en precios netos :: 24 :: Dispuestos a compartir los suyos :: 7 :: países miembros de la OCDE",
+   "evidencia": [
+    "pero de los 24 interesados en precios netos solo 7 se mostraron dispuestos a compartir los suyos"
+   ]
+  },
+  {
+   "archivo": "img/graf/biscom45de2024-04a10nov24-g2.png",
+   "titular": "29 de 34 países ya participan en algún intercambio de precios de medicamentos",
+   "antetitulo": "BisCoM 45 de 2024 · Precios de medicamentos",
+   "que_significa": "La mayoría de los países de la encuesta ya comparte algún dato de precios con otros.",
+   "fuente": "Informe OCDE Health Working Papers No. 171 · BisCoM 45 de 2024",
+   "spec": "cifra | 29 :: de 34 países ya participan en algún intercambio de precios de medicamentos",
+   "evidencia": [
+    "29 de 34 países ya participan en algún intercambio de precios"
+   ]
+  }
+ ]
+}

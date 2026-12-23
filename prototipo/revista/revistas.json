@@ -1,0 +1,129 @@
+[
+ {
+  "clave": "2026-12-14",
+  "fecha": "2026-12-14",
+  "titulo": "Semana del 14 de diciembre de 2026",
+  "archivo": "revista-2026-12-14.pdf",
+  "temario": [
+   "Nuestro primer MedInfoComic: la Ley Fin del Cáncer de Cuello Uterino",
+   "Hoy: 22 días de espera y solo el 33 % de los casos a tiempo",
+   "Lo que cambia con la ley",
+   "Las tres grietas que pueden frenarla en el territorio",
+   "Precisión de la revisión médica"
+  ],
+  "paginas": 8,
+  "borrador": false,
+  "origen_fecha": "2026-12-13"
+ },
+ {
+  "clave": "2026-11-16",
+  "fecha": "2026-11-16",
+  "titulo": "Semana del 16 de noviembre de 2026",
+  "archivo": "revista-2026-11-16.pdf",
+  "temario": [
+   "El mercado de medicamentos creció en plata, no en pastillas",
+   "Los NoPOS: 37 % de las unidades, 68 % del dinero",
+   "Cada vez se fabrican menos medicamentos en Colombia",
+   "Pregabalina: mismo medicamento, precios de 267 a 1.248 pesos",
+   "Del derecho a la salud al negocio del NoPOS",
+   "Siete propuestas para una política industrial farmacéutica",
+   "Biocompetidores en el PND: la alerta del Observatorio"
+  ],
+  "paginas": 11,
+  "borrador": false,
+  "origen_fecha": "2019-03-17"
+ },
+ {
+  "clave": "2026-11-09",
+  "fecha": "2026-11-09",
+  "titulo": "Semana del 9 de noviembre de 2026",
+  "archivo": "revista-2026-11-09.pdf",
+  "temario": [
+   "Una combinación de dos medicamentos con tope de $237.048, cuando debería costar $54.288",
+   "El Ministerio dejó por fuera los precios a la entrada y por valor terapéutico",
+   "Más de $1.123 millones recobrados por solo 3 viales para una paciente",
+   "Los Techos de Recobro serían inviables si fragmentan la demanda",
+   "Glosa Transversal: hasta $222.654 millones reconocidos como deuda pública",
+   "Los Valores Máximos de Recobro pasarían de 50 grupos a 1.037 nuevos",
+   "Hepatitis C y biotecnológicos: las tareas que seguían sin cerrarse"
+  ],
+  "paginas": 10,
+  "borrador": false,
+  "origen_fecha": "2019-11-24",
+  "oculta": true
+ },
+ {
+  "clave": "2026-11-02",
+  "fecha": "2026-11-02",
+  "titulo": "Semana del 2 de noviembre de 2026",
+  "archivo": "revista-2026-11-02.pdf",
+  "temario": [
+   "Un medicamento para cáncer de ovario se recobró hasta 8.000% por encima del precio máximo",
+   "Dos medicamentos para la enfermedad de von Willebrand, recobrados hasta 6.000% y 3.000% sobre el tope",
+   "¿Error o crecimiento? Los reportes de Genzyme a SISMED delatan fallas en la «malla de validación»",
+   "Tres EPS concentraron el 60,46% de los recobros por medicamentos de alto costo",
+   "Integración vertical: EPS que giran de preferencia a sus propias IPS y a un mismo proveedor",
+   "Cinco EPS recibieron el 44% de la UPC del régimen subsidiado",
+   "Punto Final y presupuestos máximos: la deuda de la salud avanza muy lento"
+  ],
+  "paginas": 12,
+  "borrador": false,
+  "origen_fecha": "2022-04-10"
+ },
+ {
+  "clave": "especial-2026-10-26",
+  "fecha": "2026-10-26",
+  "titulo": "Edición especial · La sentencia y las resoluciones 2445 y 1809",
+  "archivo": "revista-especial-2026-10-26.pdf",
+  "temario": [
+   "El Consejo de Estado confirma: el Estado falló en el control de precios de medicamentos",
+   "Una nueva política farmacéutica nacional, con mesa de trabajo y comité de verificación",
+   "Lo que pidió la Procuraduría y las órdenes que siguen en firme",
+   "Resolución 2445 de 2026: un crédito de la ADRES para pagar las atenciones pendientes",
+   "Resolución 2445: garantías, exclusiones y una ventana de tiempo corta",
+   "Resolución 1809 de 2026: un solo reporte para el giro directo, aplazado a mayo de 2027",
+   "Resolución 1809: plazos estrictos y una red prestadora poco preparada"
+  ],
+  "paginas": 10,
+  "borrador": false,
+  "origen_fecha": "2026-10-26",
+  "especial": true,
+  "oculta": true
+ },
+ {
+  "clave": "2026-10-26",
+  "fecha": "2026-10-26",
+  "titulo": "Semana del 26 de octubre de 2026",
+  "archivo": "revista-2026-10-26.pdf",
+  "temario": [
+   "MinSalud abre la puerta a una licencia obligatoria para el dolutegravir",
+   "Las DIP anteriores no lograron licencias obligatorias, y GSK peleará esta",
+   "Alerta: SISMED muestra ventas imposibles de dolutegravir",
+   "El precio máximo regulado del dolutegravir no controla nada",
+   "Cuatro medicamentos para el cáncer gastan once veces más que el dolutegravir",
+   "MiPres perdió el rastro de las recetas de dolutegravir",
+   "La veeduría ciudadana le pide al ministro arreglar el sistema de información"
+  ],
+  "paginas": 11,
+  "borrador": false,
+  "origen_fecha": "2023-06-18"
+ },
+ {
+  "clave": "2026-10-19",
+  "fecha": "2026-10-19",
+  "titulo": "Semana del 19 de octubre de 2026",
+  "archivo": "revista-2026-10-19.pdf",
+  "temario": [
+   "Un combinado de dos pastillas con precio de recobro cuatro veces mayor",
+   "Dolutegravir: el precio regulado queda muy por encima del real",
+   "Medicamentos de alto costo que entraron al país sin control de precio",
+   "Techos o Presupuestos Máximos: las advertencias que nadie escuchó",
+   "Glosa Transversal: deuda pública para pagar recobros",
+   "Cómo se desmontó la \"primavera de regulaciones\"",
+   "Artículo 72: la regulación por valor terapéutico que nunca se aplicó"
+  ],
+  "paginas": 12,
+  "borrador": false,
+  "origen_fecha": "2023-11-05"
+ }
+]

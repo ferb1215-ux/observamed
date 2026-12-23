@@ -1,0 +1,41 @@
+{
+ "edicion": "BisBcm47de2019_18a24nov19",
+ "graficos": [
+  {
+   "archivo": "img/graf/bisbcm47de2019-18a24nov19-g1.png",
+   "titular": "El VMR de Aprovasc es $237.048 frente a $34.608 del PMV de Aprovel",
+   "antetitulo": "BisBcm47de2019_18a24nov19 · VMR de asociaciones fijas",
+   "que_significa": "Al mismo irbesartán de 300 mg se le suma amlodipino de 10 mg y el valor reconocido sube $202.440.",
+   "fuente": "Tabla 1, tuit de @OBSERVAMED · BisBcm47de2019_18a24nov19",
+   "spec": "contra | Irbesartán 300 mg :: $34.608 :: Con Amlodipino 10 mg :: $237.048 :: $202.440 más",
+   "evidencia": [
+    "filas: APROVEL 300mg | Irbesartán 300 mg | 28 comprimidos | Precio Máximo de Venta (PMV) | 34.608",
+    "filas: APROVASC 300mg/10mg | Irbesartán 300 mg + Amlodipino 10 mg | 28 comprimidos | Valor Máximo de Recobro (VMR) | 237.048",
+    "demuestra: \"el valor reconocido sube a $237.048, es decir $202.440 más\""
+   ]
+  },
+  {
+   "archivo": "img/graf/bisbcm47de2019-18a24nov19-g2.png",
+   "titular": "El VMR de Aprovasc es $237.048; las partes sumarían $54.288 según el doctor",
+   "antetitulo": "BisBcm47de2019_18a24nov19 · VMR de asociaciones fijas",
+   "que_significa": "El doctor compara lo que reconoce el VMR con la suma de los precios de los dos componentes.",
+   "fuente": "Tabla 1, tuit de @OBSERVAMED · BisBcm47de2019_18a24nov19",
+   "spec": "barras | Aprovel (PMV) :: 34.608 || Amlodipino 10 mg sin regular :: 19.680 || Suma según el doctor :: 54.288 || Aprovasc (VMR) :: 237.048",
+   "evidencia": [
+    "nota: \"Amlodipino 10 mg x 28 de Winthrop (Sanofi), sin regulación, vale $19.680, y que la combinación debería costar $54.288; la suma cuadra: 34.608 + 19.680 = 54.288.\"",
+    "filas: Precio Máximo de Venta (PMV) 34.608; Valor Máximo de Recobro (VMR) 237.048"
+   ]
+  },
+  {
+   "archivo": "img/graf/bisbcm47de2019-18a24nov19-g3.png",
+   "titular": "La Resolución 1019 fijó VMR para 50 principios activos, frente a 105 del borrador",
+   "antetitulo": "BisBcm47de2019_18a24nov19 · Resolución 1019 de 2019",
+   "que_significa": "La norma de mayo de 2019 fijó valores máximos para menos medicamentos que el borrador.",
+   "fuente": "Introducción de la edición · BisBcm47de2019_18a24nov19",
+   "spec": "barras | Borrador 2019 :: 105 || Resolución 1019 de 2019 :: 50",
+   "evidencia": [
+    "intro: \"la Resolución 1019 de 2019 (2 de mayo) fijó VMR para 50 principios activos, frente a 105 en un borrador de 2019\""
+   ]
+  }
+ ]
+}

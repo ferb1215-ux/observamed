@@ -1,0 +1,58 @@
+{
+ "edicion": "BisCoM29de2026_13a19jul26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom29de2026-13a19jul26-g1.png",
+   "titular": "7 de cada 10 medicamentos que consume Colombia son importados",
+   "antetitulo": "BisCoM 29 de 2026 · Soberanía farmacéutica",
+   "que_significa": "La mayor parte de los medicamentos del país viene de fuera y solo una parte se produce en Colombia.",
+   "fuente": "Fuente: Infografía CONPES 4170, diagnóstico de autonomía",
+   "spec": "contra | Importados :: 70% :: Producción local :: 30% :: Dependencia del exterior",
+   "evidencia": [
+    "70% MEDICAMENTOS IMPORTADOS — 30% PRODUCCIÓN LOCAL",
+    "7 de cada 10 medicamentos consumidos provienen del exterior."
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom29de2026-13a19jul26-g2.png",
+   "titular": "Colombia importa 8 veces más productos farmacéuticos de lo que exporta",
+   "antetitulo": "BisCoM 29 de 2026 · Soberanía farmacéutica",
+   "que_significa": "El país compra mucho más medicamentos de los que vende al exterior.",
+   "fuente": "Fuente: Diapositiva 3 de 13, déficit estructural · BisCoM 29 de 2026",
+   "spec": "contra | Importaciones 2023 :: EUR 3.448 millones :: Exportaciones 2023 :: EUR 415 millones :: Relación 8 a 1",
+   "evidencia": [
+    "EUR 3.448 Millones",
+    "EUR 415 Millones",
+    "Relación 8:1 en comercio exterior (2023)",
+    "8 veces más de lo que exporta"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom29de2026-13a19jul26-g3.png",
+   "titular": "Solo 12 de 6.090 registros sanitarios de fabricación son del Estado",
+   "antetitulo": "BisCoM 29 de 2026 · Soberanía farmacéutica",
+   "que_significa": "Casi ningún registro de fabricación del país pertenece al Estado.",
+   "fuente": "Fuente: Diapositiva 3 de 13 e infografía CONPES 4170",
+   "spec": "cifra | 12 :: de 6.090 registros sanitarios de fabricación pertenecen al Estado (0,2%): 1 del INS y 11 de la Universidad de Antioquia",
+   "evidencia": [
+    "De 6.090 registros sanitarios de fabricación, solo 12 pertenecen al Estado (1 INS, 11 UdeA).",
+    "0,2% de participación estatal."
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom29de2026-13a19jul26-g4.png",
+   "titular": "Colombia invierte 0,31% del PIB en I+D; Latinoamérica 0,56% y la OCDE 2,7%",
+   "antetitulo": "BisCoM 29 de 2026 · Soberanía farmacéutica",
+   "que_significa": "La inversión del país en investigación y desarrollo es menor que la de la región y mucho menor que la de la OCDE.",
+   "fuente": "Fuente: Introducción de la edición (diagnóstico CONPES 4170)",
+   "spec": "barras | Colombia (2023) :: 0,31% || Promedio latinoamericano :: 0,56% || OCDE :: 2,7%",
+   "evidencia": [
+    "la inversión en I+D es del 0,31% del PIB (2023) frente al 0,56% del promedio latinoamericano y al 2,7% de la OCDE"
+   ],
+   "operacion": ""
+  }
+ ]
+}

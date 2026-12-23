@@ -1,0 +1,1351 @@
+{
+  "grupos": [
+    {
+      "nombre": "Los precios",
+      "color": "#2A52C4",
+      "terminos": [
+        {
+          "sigla": "PreMaxRef",
+          "nombre": "Precio Máximo de Referencia",
+          "que": "El techo que fija el Estado: lo máximo que se puede cobrar por esa presentación exacta de un medicamento.",
+          "porque": "Es la columna central de las tablas del doctor. Cuando ese techo está mal calculado, queda legalizado un sobreprecio.",
+          "tambien": "PMV · Precio Máximo de Venta",
+          "buscar": [
+            "PreMaxRef",
+            "precio máximo regulado",
+            "precio máximo",
+            "precios máximos",
+            "Precio Máximo de Venta"
+          ]
+        },
+        {
+          "sigla": "Margen IPS",
+          "nombre": "Margen para la institución prestadora",
+          "que": "El porcentaje adicional que puede cobrar la clínica o el hospital que entrega el medicamento.",
+          "porque": "En las tablas es exactamente 3,50% en los medicamentos caros y 7,00% en los baratos. Sirve para comprobar que una cifra está bien leída.",
+          "tambien": ""
+        },
+        {
+          "sigla": "PRA",
+          "nombre": "Precio Regulado Aplicable",
+          "que": "El precio final autorizado: el máximo de referencia más el margen de la institución.",
+          "porque": "Es lo que realmente se termina pagando. Siempre debe ser PreMaxRef + Margen IPS.",
+          "tambien": ""
+        },
+        {
+          "sigla": "PPPS",
+          "nombre": "Precio Promedio de la Presentación en SISMED",
+          "que": "Lo que el laboratorio realmente vendió, en promedio: el total facturado dividido por las unidades vendidas.",
+          "porque": "Si su entidad compra, debe pedir descuentos sobre este valor. Es el precio real, no el de lista.",
+          "tambien": ""
+        },
+        {
+          "sigla": "PPPEFI",
+          "nombre": "Precio Público Promedio Encuestado en Farmacias de Internet",
+          "que": "Lo que cuesta el medicamento en la droguería, según encuesta directa.",
+          "porque": "Es exclusivo del Sistema VMI-CFN. Ponerlo al lado del PPPS muestra el recorrido completo del precio.",
+          "tambien": ""
+        },
+        {
+          "sigla": "Malla de validación",
+          "nombre": "Malla de validación",
+          "que": "Filtro automático de un sistema de información que debe detectar y rechazar datos imposibles o erróneos.",
+          "porque": "Si falla, SISMED acepta reportes de precios con errores.",
+          "tambien": "",
+          "buscar": [
+            "malla de validación"
+          ]
+        },
+        {
+          "sigla": "Precios a la entrada",
+          "nombre": "Regulación de precios a la entrada",
+          "que": "Fijar o revisar el precio de un medicamento nuevo en el momento en que llega al mercado, y no después.",
+          "porque": "El boletín señala que esta estrategia quedó por fuera de las seis que desarrolló el Ministerio.",
+          "tambien": "precios a la entrada y por valor terapéutico",
+          "buscar": [
+            "precios a la entrada"
+          ]
+        },
+        {
+          "sigla": "Per cápita",
+          "nombre": "Valor per cápita",
+          "que": "Pago de un valor fijo por cada persona atendida, sin importar cuántos servicios use.",
+          "porque": "Los Techos entregarían a las EPS un per cápita para los procedimientos.",
+          "tambien": "",
+          "buscar": [
+            "per cápita"
+          ]
+        },
+        {
+          "sigla": "COP",
+          "nombre": "Peso colombiano",
+          "que": "Es el código internacional de la moneda de Colombia, el peso. Aparece antes de las cifras de dinero.",
+          "porque": "Todas las cifras de ventas y precios de estas notas están en pesos colombianos.",
+          "tambien": "",
+          "buscar": [
+            "COP"
+          ]
+        },
+        {
+          "sigla": "Billón",
+          "nombre": "Billón (un millón de millones)",
+          "que": "En Colombia un billón es 1.000.000.000.000, es decir, un millón de millones. No es lo mismo que el \"billion\" del inglés, que equivale a mil millones.",
+          "porque": "Las ventas de medicamentos se miden en billones de pesos, y la diferencia de escala cambia la lectura de las cifras.",
+          "tambien": "billones",
+          "buscar": [
+            "billones",
+            "billonarios"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Los códigos",
+      "color": "#0E7490",
+      "terminos": [
+        {
+          "sigla": "CUM",
+          "nombre": "Código Único de Medicamento",
+          "que": "El número de cédula que el INVIMA le asigna a cada medicamento: marca, concentración, presentación y laboratorio exactos.",
+          "porque": "Dos cajas con el mismo nombre pero distinto tamaño tienen CUM distinto. Por eso el precio se verifica por CUM y no por nombre.",
+          "tambien": "CUM Of · CUMO"
+        },
+        {
+          "sigla": "ATC",
+          "nombre": "Clasificación Anatómica, Terapéutica y Química",
+          "que": "El sistema de la Organización Mundial de la Salud que agrupa medicamentos por para qué sirven y cómo actúan.",
+          "porque": "Permite mirar una familia entera de una vez. ATC4-A10B, por ejemplo, son todos los antidiabéticos no insulínicos.",
+          "tambien": "ATC4 · ATC-5"
+        },
+        {
+          "sigla": "ARMI",
+          "nombre": "Archivo de Reserva Med-Informática",
+          "que": "La copia que el observatorio guarda de cada documento oficial en el momento de publicarse.",
+          "porque": "Si una entidad cambia o retira un archivo de su página, el observatorio conserva la versión original.",
+          "tambien": "ARmi"
+        }
+      ]
+    },
+    {
+      "nombre": "Las entidades",
+      "color": "#B45309",
+      "terminos": [
+        {
+          "sigla": "CNPMyDM",
+          "nombre": "Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos",
+          "que": "El organismo del Estado que decide cuánto es lo máximo que puede costar un medicamento en Colombia.",
+          "porque": "Sus circulares son las que el observatorio audita: cuando la Comisión se equivoca, el error se vuelve ley.",
+          "tambien": "",
+          "buscar": [
+            "CNPMyDM",
+            "CNPM",
+            "Comisión Nacional de Precios"
+          ]
+        },
+        {
+          "sigla": "INVIMA",
+          "nombre": "Instituto Nacional de Vigilancia de Medicamentos y Alimentos",
+          "que": "La autoridad que autoriza qué medicamentos pueden venderse en el país y vigila su calidad.",
+          "porque": "Asigna los CUM y los registros sanitarios. Sin su aval, un producto no puede circular legalmente.",
+          "tambien": ""
+        },
+        {
+          "sigla": "SISMED",
+          "nombre": "Sistema de Información de Precios de Medicamentos",
+          "que": "La base de datos pública donde los laboratorios están obligados por ley a reportar cuánto y a qué precio venden.",
+          "porque": "Es la fuente de casi todas las cifras del observatorio. Su calidad depende de que alguien la revise.",
+          "tambien": ""
+        },
+        {
+          "sigla": "IPS",
+          "nombre": "Institución Prestadora de Servicios de Salud",
+          "que": "Clínicas, hospitales y centros médicos: quienes atienden al paciente y le entregan el medicamento.",
+          "porque": "Es a quien se le reconoce el margen adicional sobre el precio máximo de referencia.",
+          "tambien": ""
+        },
+        {
+          "sigla": "EPS",
+          "nombre": "Entidad Promotora de Salud",
+          "que": "La aseguradora que administra los recursos de salud de sus afiliados y contrata a las IPS.",
+          "porque": "Es el comprador grande de medicamentos. Su capacidad de negociar precios define buena parte del gasto.",
+          "tambien": ""
+        },
+        {
+          "sigla": "MiPres",
+          "nombre": "Plataforma de prescripción",
+          "que": "El sistema donde el médico debe registrar las fórmulas de medicamentos que no están en el plan de beneficios.",
+          "porque": "Cruzar MiPres con SISMED revela si se está vendiendo más de lo que se está formulando.",
+          "tambien": ""
+        },
+        {
+          "sigla": "ADRES",
+          "nombre": "Administradora de los Recursos del Sistema General de Seguridad Social en Salud",
+          "que": "La entidad del Estado que maneja la plata de la salud: recibe los recursos y les paga a las EPS, a las clínicas y a los proveedores.",
+          "porque": "Por sus manos pasan los recobros, los presupuestos máximos y el giro directo. El doctor le reclama que publique los datos de lo que paga.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "MinSalud",
+          "nombre": "Ministerio de Salud y Protección Social",
+          "que": "El ministerio que dirige la política de salud del país y expide las resoluciones sobre medicamentos y precios.",
+          "porque": "Es quien abre trámites como la declaratoria de interés público y responde por los sistemas de información SISMED y MiPres.",
+          "tambien": "Ministerio de Salud",
+          "buscar": [
+            "MinSalud",
+            "Ministerio de Salud"
+          ]
+        },
+        {
+          "sigla": "UPC",
+          "nombre": "Unidad de Pago por Capitación",
+          "que": "La suma fija que el sistema le paga cada año a la EPS por cada afiliado, para cubrir lo que está en el plan de beneficios.",
+          "porque": "Lo que no alcanza a cubrir la UPC se paga aparte (recobros o presupuestos máximos), y ahí se han ido grandes sumas.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "IETS",
+          "nombre": "Instituto de Evaluación Tecnológica en Salud",
+          "que": "Instituto que evalúa si un medicamento o tratamiento nuevo funciona mejor que lo que ya existe y cuánto vale la pena pagar por él.",
+          "porque": "La Ley 1753 de 2015 quería que su evaluación sirviera para fijar el precio de los medicamentos nuevos desde que entran al país.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "OTIC",
+          "nombre": "Oficina de Tecnología de la Información y la Comunicación",
+          "que": "La oficina del Ministerio de Salud encargada de los sistemas de información, entre ellos SISMED.",
+          "porque": "El doctor señala que no valida ni analiza los reportes, y por eso SISMED muestra cifras imposibles.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "AFIDRO",
+          "nombre": "Asociación de Laboratorios Farmacéuticos de Investigación y Desarrollo",
+          "que": "El gremio que agrupa a las farmacéuticas multinacionales en Colombia.",
+          "porque": "En 2018 le pidió al nuevo Gobierno frenar varias regulaciones de precios, y el doctor documenta que esas peticiones se cumplieron.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "CVCS",
+          "nombre": "Comité de Veeduría y Cooperación en Salud",
+          "que": "Organización de la sociedad civil que vigila el sistema de salud y le exige cuentas al Gobierno.",
+          "porque": "En 2023 le pidió al ministro de Salud corregir las fallas de los sistemas de información documentadas por el Observatorio.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "OMS",
+          "nombre": "Organización Mundial de la Salud",
+          "que": "La agencia de las Naciones Unidas para la salud. Publica guías de tratamiento y la Lista de Medicamentos Esenciales.",
+          "porque": "Sus recomendaciones sirven de referencia: por ejemplo, el dolutegravir es su tratamiento preferido para el VIH.",
+          "tambien": "OPS/OMS",
+          "buscar": [
+            "OMS"
+          ]
+        },
+        {
+          "sigla": "SIC",
+          "nombre": "Superintendencia de Industria y Comercio",
+          "que": "La entidad que vigila la competencia entre empresas y protege al consumidor; también maneja las patentes.",
+          "porque": "Frenó en 2018 la circular que iba a fijar precios de entrada a los medicamentos nuevos.",
+          "tambien": "",
+          "buscar": [
+            "Superintendencia de Industria y Comercio"
+          ]
+        },
+        {
+          "sigla": "Consejo de Estado",
+          "nombre": "Consejo de Estado",
+          "que": "El tribunal más alto para los casos contra el Estado: revisa si los decretos y resoluciones del Gobierno se ajustan a la ley.",
+          "porque": "Suspendió el Decreto 710 de 2018 y en 2026 dictó la sentencia sobre la política de precios de medicamentos que sigue el Observatorio.",
+          "tambien": "",
+          "buscar": [
+            "Consejo de Estado"
+          ]
+        },
+        {
+          "sigla": "Cuenta de Alto Costo",
+          "nombre": "Cuenta de Alto Costo",
+          "que": "Organismo técnico del sistema de salud que hace seguimiento a las enfermedades más costosas, como el VIH, el cáncer y la enfermedad renal.",
+          "porque": "Debería tener datos de los pacientes con VIH, pero el doctor señala que no publica la información sobre el dolutegravir.",
+          "tambien": "CAC",
+          "buscar": [
+            "Cuenta de Alto Costo"
+          ]
+        },
+        {
+          "sigla": "Contraloría",
+          "nombre": "Contraloría General de la República",
+          "que": "Entidad del Estado que vigila cómo se gastan y se manejan los recursos públicos.",
+          "porque": "Es la que detectó los sobrecobros y las concentraciones de dinero que cuentan estas notas.",
+          "tambien": "Contralor (su máxima autoridad)",
+          "buscar": [
+            "Contraloría"
+          ]
+        },
+        {
+          "sigla": "DIARI",
+          "nombre": "Dirección de Información, Análisis y Reacción Inmediata",
+          "que": "Dependencia de la Contraloría que analiza datos para detectar alertas sobre el uso de recursos públicos.",
+          "porque": "Fue la dependencia que encontró los presuntos sobrecobros en medicamentos.",
+          "tambien": "",
+          "buscar": [
+            "DIARI",
+            "Dirección de Información, Análisis y Reacción Inmediata"
+          ]
+        },
+        {
+          "sigla": "Integración vertical",
+          "nombre": "Integración vertical",
+          "que": "Cuando una EPS tiene vínculos empresariales con las IPS o proveedores que contrata, y les gira de forma preferente. La ley la limita para evitar concentración y abusos.",
+          "porque": "La Contraloría detectó posibles contravenciones en cuatro EPS.",
+          "tambien": "",
+          "buscar": [
+            "integración vertical",
+            "Integración vertical"
+          ]
+        },
+        {
+          "sigla": "EAPB",
+          "nombre": "Entidades Administradoras de Planes de Beneficios",
+          "que": "Entidades, como las EPS, que administran el aseguramiento en salud y reciben dinero del sistema para garantizar la atención de sus afiliados.",
+          "porque": "Solo 11 reportaron en qué usaron los presupuestos máximos; las otras 28 aún debían informar.",
+          "tambien": "",
+          "buscar": [
+            "EAPB"
+          ]
+        },
+        {
+          "sigla": "Superintendencia Nacional de Salud",
+          "nombre": "Superintendencia Nacional de Salud",
+          "que": "Entidad del Estado que vigila y controla a las EPS, las clínicas y demás actores del sistema de salud.",
+          "porque": "Trabajó con el Ministerio en el seguimiento detallado de las facturas de la Glosa Transversal.",
+          "tambien": "",
+          "buscar": [
+            "Superintendencia Nacional de Salud"
+          ]
+        },
+        {
+          "sigla": "FOSYGA",
+          "nombre": "Fondo de Solidaridad y Garantía",
+          "que": "Fondo que manejaba los recursos del sistema de salud y pagaba los recobros antes de que sus funciones pasaran a la ADRES.",
+          "porque": "Las notas lo mencionan como el antecesor de la ADRES en el flujo de dinero hacia los medicamentos NoPOS.",
+          "tambien": "",
+          "buscar": [
+            "FOSYGA"
+          ]
+        },
+        {
+          "sigla": "Asinfar",
+          "nombre": "Asociación de Industrias Farmacéuticas Colombianas",
+          "que": "Gremio que agrupa a laboratorios farmacéuticos que producen en Colombia.",
+          "porque": "El Observatorio critica que termine alineado con los intereses de las multinacionales.",
+          "tambien": "ASINFAR",
+          "buscar": [
+            "Asinfar"
+          ]
+        },
+        {
+          "sigla": "ANDI",
+          "nombre": "Asociación Nacional de Empresarios de Colombia",
+          "que": "Gremio que reúne a grandes empresas del país. Su Cámara Farmacéutica agrupa a las del sector de medicamentos.",
+          "porque": "Las notas la citan entre los gremios que el Observatorio critica por su cercanía con las multinacionales.",
+          "tambien": "Cámara Farmacéutica de la ANDI",
+          "buscar": [
+            "ANDI",
+            "Cámara Farmacéutica"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Del observatorio",
+      "color": "#6D28D9",
+      "terminos": [
+        {
+          "sigla": "VMI-CFN",
+          "nombre": "Vademécum Med-Informática y Catálogo Farmacéutico Nacional",
+          "que": "La base de datos del observatorio: información farmacológica, regulatoria y económica de los medicamentos disponibles en Colombia.",
+          "porque": "Es el único sistema que junta en una pantalla lo que reporta el laboratorio, lo que regula el Estado y lo que cobra la farmacia.",
+          "tambien": ""
+        },
+        {
+          "sigla": "BisCoM",
+          "nombre": "Boletín Informática y Salud y del Consumidor de Medicamentos",
+          "que": "La publicación semanal del observatorio, con ISSN desde 1991.",
+          "porque": "Cada edición lleva un número y la semana que cubre. Es el archivo donde vive toda esta investigación.",
+          "tambien": "BIS"
+        },
+        {
+          "sigla": "SITDIS",
+          "nombre": "Sistema Integrado Transaccional y Distribuido de Información en Salud",
+          "que": "El sistema de información que el observatorio propone para cruzar todos los datos del sector.",
+          "porque": "Es su tesis central: sin datos que se puedan cruzar entre sí, no hay control posible del gasto.",
+          "tambien": ""
+        },
+        {
+          "sigla": "ASPEEC",
+          "nombre": "Análisis, Síntesis, Proyección, Ejecución, Evaluación y Correctivos",
+          "que": "La metodología de las investigaciones especiales del observatorio.",
+          "porque": "No se queda en el diagnóstico: propone correctivos y luego evalúa si se aplicaron.",
+          "tambien": ""
+        },
+        {
+          "sigla": "APP-I",
+          "nombre": "Análisis de Precios Primarios por Internet",
+          "que": "La versión del sistema VMI-CFN que compara el precio del laboratorio con el de la farmacia. Gratis el primer mes.",
+          "porque": "Es la herramienta de la Operación Transparencia Farmacéutica, abierta a profesionales de la salud.",
+          "tambien": ""
+        },
+        {
+          "sigla": "Observatorio del Medicamento",
+          "nombre": "Observatorio del Medicamento de la Federación Médica Colombiana",
+          "que": "Es un grupo de la Federación Médica Colombiana, el gremio que reúne a organizaciones de médicos del país. Estudia y publica información sobre medicamentos, sus precios y su uso en Colombia.",
+          "porque": "Sus análisis documentaron las inconsistencias en los datos de ventas, precios y recetas de dolutegravir que recoge la carta enviada al ministro.",
+          "tambien": "Federación Médica Colombiana",
+          "buscar": [
+            "Observatorio del Medicamento de la Federación Médica Colombiana",
+            "Observatorio del Medicamento",
+            "Federación Médica Colombiana"
+          ]
+        },
+        {
+          "sigla": "Competidores B",
+          "nombre": "Competidores B (precio elevado)",
+          "que": "Productos que compiten con la marca pionera pero cobran un precio alto, cercano al de esa marca.",
+          "porque": "El Observatorio propone separarlos de los competidores de precio razonable al diseñar la política de precios.",
+          "tambien": "",
+          "buscar": [
+            "competidores B"
+          ]
+        },
+        {
+          "sigla": "Competidores A",
+          "nombre": "Competidores A (precio razonable)",
+          "que": "Productos que compiten con la marca pionera y cobran un precio razonable, menor que el de la marca.",
+          "porque": "Según el Observatorio crecen en unidades vendidas, pero reciben la menor parte del dinero.",
+          "tambien": "",
+          "buscar": [
+            "competidores A"
+          ]
+        },
+        {
+          "sigla": "Política industrial farmacéutica",
+          "nombre": "Política industrial farmacéutica",
+          "que": "Conjunto de decisiones del Estado para impulsar la producción nacional de medicamentos y regular su mercado.",
+          "porque": "Es la propuesta central del Observatorio, y la pregunta es si entrará al Plan Nacional de Desarrollo.",
+          "tambien": "",
+          "buscar": [
+            "política industrial farmacéutica"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Los medicamentos",
+      "color": "#047857",
+      "terminos": [
+        {
+          "sigla": "Marca pionera",
+          "nombre": "El original",
+          "que": "El laboratorio que desarrolló la molécula y la lanzó primero al mercado.",
+          "porque": "Suele ser la más cara aun cuando la patente ya venció y existen alternativas idénticas.",
+          "tambien": ""
+        },
+        {
+          "sigla": "Genérico genuino",
+          "nombre": "El mismo medicamento sin marca",
+          "que": "Se vende con el nombre del principio activo y cumple los mismos requisitos de calidad del INVIMA.",
+          "porque": "Misma molécula, misma dosis, hasta cuatro veces menos precio. Esa diferencia es el hallazgo central del observatorio.",
+          "tambien": "Marca competidora"
+        },
+        {
+          "sigla": "Muestra médica",
+          "nombre": "Producto sin valor comercial",
+          "que": "El medicamento que el laboratorio entrega gratis al médico para que lo conozca. Por definición no se vende.",
+          "porque": "El observatorio encontró 33 de ellas con precio regulado asignado, algunas millonarias. Si no tienen valor comercial, no deberían tener techo de precio.",
+          "tambien": ""
+        },
+        {
+          "sigla": "GLP-1",
+          "nombre": "Agonistas del péptido similar al glucagón tipo 1",
+          "que": "Familia de medicamentos para diabetes tipo 2 que también reducen el peso. Incluye semaglutida y liraglutida.",
+          "porque": "Movieron 2,9 billones de pesos en Colombia entre 2016 y 2025.",
+          "tambien": "Glutidas"
+        },
+        {
+          "sigla": "SGLT2",
+          "nombre": "Inhibidores del cotransportador de sodio-glucosa tipo 2",
+          "que": "Antidiabéticos que hacen eliminar azúcar por la orina. Dapagliflozina, empagliflozina.",
+          "porque": "Es el grupo que más dinero movió: 3,6 billones de pesos en diez años.",
+          "tambien": "Gliflozinas"
+        },
+        {
+          "sigla": "DPP-4",
+          "nombre": "Inhibidores de la dipeptidil peptidasa 4",
+          "que": "Otra familia de antidiabéticos orales. Sitagliptina, linagliptina.",
+          "porque": "1,3 billones de pesos en el período analizado.",
+          "tambien": "Gliptinas"
+        },
+        {
+          "sigla": "Irbesartán",
+          "nombre": "Irbesartán",
+          "que": "Medicamento que se usa para controlar la presión arterial alta.",
+          "porque": "Su precio y el de su pareja, el amlodipino, sirven de ejemplo para mostrar que la combinación de los dos tenía un tope mucho más alto que la suma de cada uno.",
+          "tambien": "",
+          "buscar": [
+            "Irbesartán"
+          ]
+        },
+        {
+          "sigla": "Amlodipino",
+          "nombre": "Amlodipino",
+          "que": "Medicamento que se usa para tratar la presión arterial alta y algunos dolores de pecho de origen cardíaco.",
+          "porque": "Su precio por separado se suma al del irbesartán para calcular cuánto debería costar la combinación.",
+          "tambien": "",
+          "buscar": [
+            "Amlodipino"
+          ]
+        },
+        {
+          "sigla": "Asociación fija",
+          "nombre": "Asociación fija de medicamentos",
+          "que": "Producto que trae dos o más principios activos en una misma tableta o presentación, siempre en las mismas dosis.",
+          "porque": "El boletín dice que los topes de recobro de estas combinaciones son de los más inconsistentes.",
+          "tambien": "combinación de dos medicamentos",
+          "buscar": [
+            "asociaciones fijas"
+          ]
+        },
+        {
+          "sigla": "Nusinersen",
+          "nombre": "Nusinersen (Spinraza)",
+          "que": "Medicamento de alto costo que se usa para tratar la atrofia muscular espinal, una enfermedad neuromuscular de origen genético.",
+          "porque": "Se recobraron más de $1.123 millones por solo 3 viales para una paciente.",
+          "tambien": "Spinraza",
+          "buscar": [
+            "Nusinersen",
+            "Spinraza"
+          ]
+        },
+        {
+          "sigla": "Emicizumab",
+          "nombre": "Emicizumab (Hemlibra)",
+          "que": "Medicamento que se usa para prevenir sangrados en personas con hemofilia A.",
+          "porque": "El boletín lo cita porque ingresó al mercado a $29 millones por vial sin regulación de precios.",
+          "tambien": "Hemlibra",
+          "buscar": [
+            "Emicizumab",
+            "Hemlibra"
+          ]
+        },
+        {
+          "sigla": "Ocrelizumab",
+          "nombre": "Ocrelizumab (Ocrevus)",
+          "que": "Medicamento que se usa para tratar la esclerosis múltiple, una enfermedad que ataca el sistema nervioso.",
+          "porque": "El boletín lo cita porque ingresó al mercado a $17 millones por vial sin regulación de precios.",
+          "tambien": "Ocrevus",
+          "buscar": [
+            "Ocrelizumab",
+            "Ocrevus"
+          ]
+        },
+        {
+          "sigla": "Antivirales",
+          "nombre": "Antivirales",
+          "que": "Medicamentos que combaten infecciones causadas por virus.",
+          "porque": "La declaratoria de interés público de los antivirales contra la hepatitis C llevaba 4 años de trámite.",
+          "tambien": "",
+          "buscar": [
+            "antivirales"
+          ]
+        },
+        {
+          "sigla": "Pregabalina",
+          "nombre": "Pregabalina",
+          "que": "Medicamento que se usa, entre otros, para tratar el dolor causado por daño en los nervios, la epilepsia y la ansiedad.",
+          "porque": "Es el ejemplo que usa el Observatorio para mostrar que el mismo medicamento se vende a precios muy distintos.",
+          "tambien": "",
+          "buscar": [
+            "Pregabalina",
+            "pregabalina"
+          ]
+        },
+        {
+          "sigla": "Biocompetidores",
+          "nombre": "Medicamentos biocompetidores",
+          "que": "Medicamentos biotecnológicos que compiten con el biológico original de marca, normalmente a un precio menor.",
+          "porque": "El Observatorio alertó sobre un borrador de artículo del Plan Nacional de Desarrollo que limitaría su uso.",
+          "tambien": "",
+          "buscar": [
+            "biocompetidores"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Leyes y trámites",
+      "color": "#8B1E3F",
+      "terminos": [
+        {
+          "sigla": "DIP",
+          "nombre": "Declaratoria de Interés Público",
+          "que": "Decisión del Ministerio de Salud que declara que el acceso a un medicamento es de interés público, normalmente porque es muy caro o escaso.",
+          "porque": "Es el primer paso para una licencia obligatoria o para bajar su precio. El dolutegravir está en ese trámite desde 2023.",
+          "tambien": "declaratoria de interés público",
+          "buscar": [
+            "DIP",
+            "Declaratoria de Interés Público",
+            "declaratoria de interés público"
+          ]
+        },
+        {
+          "sigla": "Licencia obligatoria",
+          "nombre": "Licencia obligatoria",
+          "que": "Permiso que da el Estado para que otros fabriquen o importen un medicamento patentado sin autorización del dueño de la patente, a cambio de una regalía.",
+          "porque": "Abre la puerta a versiones mucho más baratas. En Colombia se ha intentado varias veces sin lograrlo.",
+          "tambien": "",
+          "buscar": [
+            "licencia obligatoria",
+            "licencias obligatorias"
+          ]
+        },
+        {
+          "sigla": "Licencia voluntaria",
+          "nombre": "Licencia voluntaria",
+          "que": "Acuerdo en el que la farmacéutica dueña de la patente deja que otros fabriquen versiones genéricas, casi siempre solo para ciertos países.",
+          "porque": "ViiV Healthcare la firmó para el dolutegravir en otros países, pero Colombia no está incluida.",
+          "tambien": "",
+          "buscar": [
+            "licencia voluntaria"
+          ]
+        },
+        {
+          "sigla": "Patente",
+          "nombre": "Patente",
+          "que": "Derecho exclusivo que tiene una empresa sobre un invento, por lo general durante 20 años: mientras dure, nadie más puede vender el mismo medicamento.",
+          "porque": "Cuando la patente vence pueden entrar genéricos y el precio debería bajar.",
+          "tambien": "",
+          "buscar": [
+            "patente"
+          ]
+        },
+        {
+          "sigla": "Recobro",
+          "nombre": "Recobro",
+          "que": "Lo que la EPS le cobra al Estado (hoy a la ADRES) por medicamentos o servicios que no estaban cubiertos por la UPC.",
+          "porque": "Por los recobros se pagaron precios exorbitantes; el doctor dice que no deben usarse para calcular topes.",
+          "tambien": "recobros",
+          "buscar": [
+            "recobro",
+            "recobros",
+            "recobraron",
+            "recobrar"
+          ]
+        },
+        {
+          "sigla": "VMR",
+          "nombre": "Valores Máximos de Recobro",
+          "que": "Los topes que fijaba el Ministerio de Salud para lo que las EPS podían recobrarle al Estado por cada medicamento.",
+          "porque": "Algunos quedaron muy por encima del precio real, como el combinado de irbesartán y amlodipino.",
+          "tambien": "",
+          "buscar": [
+            "VMR",
+            "Valores Máximos de Recobro"
+          ]
+        },
+        {
+          "sigla": "Presupuestos Máximos",
+          "nombre": "Presupuestos Máximos (techos)",
+          "que": "Una suma que la ADRES le gira por adelantado cada año a cada EPS para cubrir lo que no paga la UPC; la EPS asume el riesgo si no le alcanza.",
+          "porque": "Los creó la Ley 1955 de 2019. El doctor advirtió que serían inviables y que con ellos se perdió el rastro de muchas recetas.",
+          "tambien": "techos",
+          "buscar": [
+            "Presupuestos Máximos",
+            "presupuestos máximos",
+            "Techos o Presupuestos Máximos"
+          ]
+        },
+        {
+          "sigla": "Plan de Beneficios",
+          "nombre": "Plan de Beneficios en Salud (PBS)",
+          "que": "La lista de servicios y medicamentos que la EPS tiene que darle a sus afiliados con la plata de la UPC.",
+          "porque": "Si un medicamento está en el plan, la farmacéutica suele usarlo como argumento para decir que no hace falta bajar su precio.",
+          "tambien": "PBS",
+          "buscar": [
+            "Plan de Beneficios"
+          ]
+        },
+        {
+          "sigla": "NoPBS",
+          "nombre": "Servicios no incluidos en el Plan de Beneficios",
+          "que": "Los medicamentos y servicios que no están en el plan de beneficios y se pagan aparte, por recobro o con presupuestos máximos.",
+          "porque": "Son los que más han crecido en gasto. El doctor advierte que los techos podían crear un nuevo grupo \"NoNoPBS\" sin quién lo pague.",
+          "tambien": "NoNoPBS",
+          "buscar": [
+            "NoPBS",
+            "NoNoPBS"
+          ]
+        },
+        {
+          "sigla": "Glosa",
+          "nombre": "Glosa (y Glosa Transversal)",
+          "que": "Una objeción a una factura o cuenta de cobro en salud: lo glosado no se paga hasta aclararlo. La \"Glosa Transversal\" de 2019 fue un mecanismo para pagar como deuda pública recobros pendientes.",
+          "porque": "Con ella se reconocieron cientos de miles de millones como deuda pública.",
+          "tambien": "Glosa Transversal",
+          "buscar": [
+            "Glosa Transversal"
+          ]
+        },
+        {
+          "sigla": "Giro directo",
+          "nombre": "Giro directo (y giro previo)",
+          "que": "Cuando la ADRES le paga directamente a la clínica o al proveedor, sin que la plata pase por la EPS.",
+          "porque": "Busca que el dinero llegue a quien presta el servicio; su nuevo mecanismo de reporte arranca en 2027.",
+          "tambien": "giro previo",
+          "buscar": [
+            "giro directo",
+            "giro previo"
+          ]
+        },
+        {
+          "sigla": "PND",
+          "nombre": "Plan Nacional de Desarrollo",
+          "que": "La ley con el programa de cada gobierno para sus cuatro años; suele traer artículos sobre salud y medicamentos.",
+          "porque": "La Ley 1753 de 2015 y la Ley 1955 de 2019 son planes de desarrollo que cambiaron la regulación de medicamentos.",
+          "tambien": "",
+          "buscar": [
+            "PND",
+            "Plan Nacional de Desarrollo"
+          ]
+        },
+        {
+          "sigla": "Registro sanitario",
+          "nombre": "Registro sanitario",
+          "que": "El permiso del INVIMA para fabricar, importar y vender un medicamento en Colombia.",
+          "porque": "La Ley 1753 de 2015 quería evaluar el valor terapéutico durante ese registro, pero un decreto lo separó.",
+          "tambien": "",
+          "buscar": [
+            "registro sanitario"
+          ]
+        },
+        {
+          "sigla": "Valor terapéutico",
+          "nombre": "Valor terapéutico",
+          "que": "Cuánto mejora de verdad un medicamento nuevo la salud de los pacientes frente a los tratamientos que ya existen.",
+          "porque": "Fijar el precio según el valor terapéutico evita pagar fortunas por medicamentos que no son mejores.",
+          "tambien": "",
+          "buscar": [
+            "valor terapéutico"
+          ]
+        },
+        {
+          "sigla": "Exequible",
+          "nombre": "Exequible",
+          "que": "Cuando la Corte Constitucional decide que una ley sí está de acuerdo con la Constitución y sigue vigente.",
+          "porque": "La Corte declaró exequible el Artículo 72 sobre precios por valor terapéutico, pero aun así no se aplicó.",
+          "tambien": "",
+          "buscar": [
+            "exequible"
+          ]
+        },
+        {
+          "sigla": "Plan de Vigilancia y Control Fiscal",
+          "nombre": "Plan de Vigilancia y Control Fiscal",
+          "que": "Programa de la Contraloría que define qué entidades y recursos auditará durante el periodo.",
+          "porque": "Allí se incluirán auditorías a 28 EPS en el segundo semestre.",
+          "tambien": "",
+          "buscar": [
+            "Plan de Vigilancia y Control Fiscal"
+          ]
+        },
+        {
+          "sigla": "Régimen subsidiado",
+          "nombre": "Régimen subsidiado de salud",
+          "que": "Forma de afiliación a la salud para personas sin capacidad de pago, financiada principalmente con recursos del Estado.",
+          "porque": "Cinco EPS recibieron cerca del 44% del dinero (UPC) de este régimen.",
+          "tambien": "",
+          "buscar": [
+            "régimen subsidiado"
+          ]
+        },
+        {
+          "sigla": "Régimen contributivo",
+          "nombre": "Régimen contributivo de salud",
+          "que": "Forma de afiliación a la salud para quienes tienen empleo o ingresos y cotizan una parte de ellos.",
+          "porque": "Sirve de comparación: recibió $14,73 billones de UPC en el mismo periodo.",
+          "tambien": "",
+          "buscar": [
+            "régimen contributivo"
+          ]
+        },
+        {
+          "sigla": "Liquidación Mensual de Afiliados",
+          "nombre": "Liquidación Mensual de Afiliados",
+          "que": "Cálculo mensual con el que se determina cuánto dinero (UPC) recibe cada EPS del régimen subsidiado según sus afiliados.",
+          "porque": "Es la fuente de las cifras sobre cuánto recibieron las cinco EPS.",
+          "tambien": "",
+          "buscar": [
+            "Liquidación Mensual de Afiliados"
+          ]
+        },
+        {
+          "sigla": "Acuerdo de Punto Final",
+          "nombre": "Acuerdo de Punto Final",
+          "que": "Mecanismo para que el Estado pague deudas atrasadas del sistema de salud con EPS y prestadores.",
+          "porque": "Solo se había pagado $1,51 billones de los $6,7 billones proyectados.",
+          "tambien": "Punto Final",
+          "buscar": [
+            "Acuerdo de Punto Final",
+            "Punto Final"
+          ]
+        },
+        {
+          "sigla": "Política Farmacéutica Nacional",
+          "nombre": "Política Farmacéutica Nacional",
+          "que": "Política del Estado colombiano que reúne estrategias para que la gente tenga acceso a medicamentos a precios razonables.",
+          "porque": "De sus diez estrategias, el Ministerio desarrolló solo seis.",
+          "tambien": "",
+          "buscar": [
+            "Política Farmacéutica Nacional"
+          ]
+        },
+        {
+          "sigla": "Deuda pública",
+          "nombre": "Deuda pública",
+          "que": "Dinero que el Estado reconoce que debe y se compromete a pagar.",
+          "porque": "El Decreto 1350 de 2019 reconoció como deuda pública hasta $222.654 millones por la Glosa Transversal.",
+          "tambien": "",
+          "buscar": [
+            "deuda pública"
+          ]
+        },
+        {
+          "sigla": "Guía de Comparabilidad",
+          "nombre": "Guía de Comparabilidad",
+          "que": "Documento técnico que define cómo demostrar que un medicamento biotecnológico nuevo es comparable a uno ya aprobado.",
+          "porque": "Era una de las tareas que aún le faltaban al Decreto de Biotecnológicos de 2014.",
+          "tambien": "",
+          "buscar": [
+            "Guía de Comparabilidad"
+          ]
+        },
+        {
+          "sigla": "Planes de Gestión de Riesgo",
+          "nombre": "Planes de Gestión de Riesgo",
+          "que": "Planes que describen cómo se vigilarán y se reducirán los riesgos de un medicamento una vez está en el mercado.",
+          "porque": "Eran otra tarea pendiente del Decreto de Biotecnológicos de 2014.",
+          "tambien": "",
+          "buscar": [
+            "Planes de Gestión de Riesgo"
+          ]
+        },
+        {
+          "sigla": "POS",
+          "nombre": "Plan Obligatorio de Salud",
+          "que": "Nombre anterior del conjunto de servicios y medicamentos que el sistema de salud debe cubrir a todos los afiliados, hoy llamado Plan de Beneficios en Salud (PBS).",
+          "porque": "Las notas dividen las ventas entre lo que está dentro del plan (POS-PBS) y lo que queda por fuera.",
+          "tambien": "POS-PBS",
+          "buscar": [
+            "POS-PBS"
+          ]
+        },
+        {
+          "sigla": "NoPOS",
+          "nombre": "Medicamentos por fuera del Plan Obligatorio de Salud",
+          "que": "Medicamentos que no están incluidos en el plan de beneficios y que el sistema paga por trámites especiales.",
+          "porque": "Son solo el 37 % de las unidades vendidas, pero se llevan el 68 % del dinero.",
+          "tambien": "NoPOS-NoPBS",
+          "buscar": [
+            "NoPOS-NoPBS",
+            "NoPOS"
+          ]
+        },
+        {
+          "sigla": "Evergreening",
+          "nombre": "Evergreening (patente perennizada)",
+          "que": "Práctica de alargar el monopolio de un medicamento con cambios menores en el producto para obtener nuevas patentes cuando la original está por vencer.",
+          "porque": "El Observatorio propone usar licencias obligatorias para combatirla.",
+          "tambien": "",
+          "buscar": [
+            "evergreening"
+          ]
+        },
+        {
+          "sigla": "Tutelas",
+          "nombre": "Acción de tutela",
+          "que": "Mecanismo con el que cualquier persona pide a un juez que proteja de inmediato un derecho fundamental, como la salud. Muchas veces se usa para obtener un medicamento.",
+          "porque": "El Observatorio las señala como parte del flujo de recursos hacia medicamentos NoPOS de alto costo.",
+          "tambien": "tutela",
+          "buscar": [
+            "tutelas"
+          ]
+        },
+        {
+          "sigla": "Litigio inducido",
+          "nombre": "Litigio inducido",
+          "que": "Demandas o tutelas que se promueven con apoyo de intereses comerciales para obligar al sistema a pagar ciertos medicamentos.",
+          "porque": "El Observatorio lo identifica como uno de los canales que desvían dinero del sistema de salud.",
+          "tambien": "",
+          "buscar": [
+            "litigio inducido"
+          ]
+        },
+        {
+          "sigla": "Abuso de posición dominante",
+          "nombre": "Abuso de posición dominante",
+          "que": "Cuando una empresa con mucho poder en el mercado lo usa para frenar a sus competidores o imponer condiciones.",
+          "porque": "Una de las siete propuestas del Observatorio es acabarlo en los medicamentos biotecnológicos.",
+          "tambien": "",
+          "buscar": [
+            "abuso de posición dominante"
+          ]
+        },
+        {
+          "sigla": "Transferencia de tecnología",
+          "nombre": "Transferencia de tecnología",
+          "que": "Acuerdo por el cual una empresa que ya sabe fabricar un producto comparte ese conocimiento con otra, para que también pueda producirlo.",
+          "porque": "El Observatorio propone exigirla a cambio de cualquier cesión de mercado.",
+          "tambien": "",
+          "buscar": [
+            "transferencia de tecnología"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Empresas y marcas",
+      "color": "#6D28D9",
+      "terminos": [
+        {
+          "sigla": "GSK",
+          "nombre": "GlaxoSmithKline",
+          "que": "Farmacéutica multinacional británica. Sus medicamentos para el VIH los maneja a través de ViiV Healthcare.",
+          "porque": "Vende el dolutegravir en Colombia (TIVICAY, TRIUMEQ, DOVATO) y el doctor anticipa que se opondrá a la licencia obligatoria.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "ViiV Healthcare",
+          "nombre": "ViiV Healthcare",
+          "que": "Compañía especializada en medicamentos para el VIH, de la que GSK es la dueña mayoritaria.",
+          "porque": "Es la titular del dolutegravir y firmó una licencia voluntaria para otros países, no para Colombia.",
+          "tambien": "",
+          "buscar": [
+            "ViiV Healthcare",
+            "ViiV"
+          ]
+        },
+        {
+          "sigla": "MPP",
+          "nombre": "Medicines Patent Pool",
+          "que": "Organización respaldada por las Naciones Unidas que negocia con las farmacéuticas licencias voluntarias para que se fabriquen genéricos baratos en países de ingresos bajos y medios.",
+          "porque": "Gracias a ella hay dolutegravir genérico en muchos países, pero Colombia quedó por fuera.",
+          "tambien": "",
+          "buscar": [
+            "Medicines Patent Pool"
+          ]
+        },
+        {
+          "sigla": "TIVICAY",
+          "nombre": "TIVICAY (dolutegravir)",
+          "que": "Nombre comercial del dolutegravir de 50 mg, un medicamento para el VIH.",
+          "porque": "Es el producto número uno de GSK en Colombia por valor vendido, y su precio regulado casi cuadruplica el que reporta el laboratorio.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "TRIUMEQ",
+          "nombre": "TRIUMEQ (dolutegravir + abacavir + lamivudina)",
+          "que": "Nombre comercial de una pastilla que combina tres medicamentos para el VIH, uno de ellos el dolutegravir.",
+          "porque": "Su precio regulado quedó muy por encima de lo que reporta el laboratorio y de lo que cuesta en farmacias.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "DOVATO",
+          "nombre": "DOVATO (dolutegravir + lamivudina)",
+          "que": "Nombre comercial de una pastilla que combina dos medicamentos para el VIH.",
+          "porque": "Entró sin precio regulado.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "KALETRA",
+          "nombre": "KALETRA (lopinavir + ritonavir)",
+          "que": "Nombre comercial de un medicamento combinado para el VIH.",
+          "porque": "Para él se pidió una declaratoria de interés público y fue negada: es el antecedente que pesa sobre el caso del dolutegravir.",
+          "tambien": "",
+          "buscar": [
+            "KALETRA",
+            "lopinavir"
+          ]
+        },
+        {
+          "sigla": "GLIVEC",
+          "nombre": "GLIVEC (imatinib)",
+          "que": "Nombre comercial del imatinib, un medicamento para un tipo de leucemia (leucemia mieloide crónica).",
+          "porque": "Fue el primer caso de declaratoria de interés público en Colombia: no hubo licencia obligatoria, pero sí se le bajó el precio.",
+          "tambien": "",
+          "buscar": [
+            "GLIVEC",
+            "imatinib"
+          ]
+        },
+        {
+          "sigla": "ISENTRESS",
+          "nombre": "ISENTRESS (raltegravir)",
+          "que": "Nombre comercial del raltegravir, otro medicamento para el VIH.",
+          "porque": "Su precio máximo triplica lo que reporta el laboratorio: el problema no es solo de un fabricante.",
+          "tambien": "",
+          "buscar": [
+            "ISENTRESS",
+            "raltegravir"
+          ]
+        },
+        {
+          "sigla": "DOXOPEG",
+          "nombre": "Doxopeg (doxorrubicina liposomada pegilada)",
+          "que": "Medicamento de quimioterapia inyectable que se usa, entre otros, en el cáncer de ovario.",
+          "porque": "Es el medicamento que se habría recobrado hasta 8.000% por encima del precio máximo.",
+          "tambien": "DOXOPEG (suspensión liposomada pegilada inyectable 20 mg/10 mL)",
+          "buscar": [
+            "DOXOPEG"
+          ]
+        },
+        {
+          "sigla": "HAEMATE P",
+          "nombre": "Haemate P 500 UI",
+          "que": "Medicamento que aporta factores de coagulación (factor VIII y factor von Willebrand) para tratar la enfermedad de von Willebrand.",
+          "porque": "Se habría recobrado hasta 6.000% por encima del precio máximo permitido.",
+          "tambien": "HAEMATE P 500 UI",
+          "buscar": [
+            "HAEMATE P 500 UI",
+            "HAEMATE P"
+          ]
+        },
+        {
+          "sigla": "IMMUNATE",
+          "nombre": "Immunate",
+          "que": "Medicamento de la empresa Baxter que aporta factores de coagulación para tratar la enfermedad de von Willebrand.",
+          "porque": "Se habría recobrado hasta 3.000% por encima del precio máximo permitido.",
+          "tambien": "IMMUNATE 1000",
+          "buscar": [
+            "IMMUNATE 1000 factor de coagulación",
+            "IMMUNATE"
+          ]
+        },
+        {
+          "sigla": "Biotoscana",
+          "nombre": "Biotoscana",
+          "que": "Empresa farmacéutica que comercializa medicamentos en Colombia.",
+          "porque": "Es la empresa asociada al HAEMATE P, señalado por superar el precio máximo.",
+          "tambien": "",
+          "buscar": [
+            "Biotoscana"
+          ]
+        },
+        {
+          "sigla": "Baxter",
+          "nombre": "Baxter",
+          "que": "Empresa multinacional de productos médicos y medicamentos.",
+          "porque": "Es la empresa asociada al IMMUNATE, señalado por superar el precio máximo.",
+          "tambien": "",
+          "buscar": [
+            "Baxter"
+          ]
+        },
+        {
+          "sigla": "Sanofi-Aventis",
+          "nombre": "Sanofi-Aventis",
+          "que": "Empresa farmacéutica multinacional con presencia en Colombia.",
+          "porque": "Según el boletín, comparte equipo técnico con Genzyme y Genfar, que cometió el mismo error de reporte.",
+          "tambien": "Sanofi",
+          "buscar": [
+            "Sanofi-Aventis"
+          ]
+        },
+        {
+          "sigla": "Genzyme",
+          "nombre": "Genzyme",
+          "que": "Laboratorio farmacéutico que hace parte del grupo Sanofi.",
+          "porque": "Sus reportes de ventas a SISMED mostraron cifras que parecen errores.",
+          "tambien": "",
+          "buscar": [
+            "Genzyme"
+          ]
+        },
+        {
+          "sigla": "Genfar",
+          "nombre": "Genfar",
+          "que": "Laboratorio que vende medicamentos genéricos y hace parte del grupo Sanofi.",
+          "porque": "Según el boletín, comparte el equipo técnico que cometió el error de reporte.",
+          "tambien": "",
+          "buscar": [
+            "Genfar"
+          ]
+        },
+        {
+          "sigla": "Winthrop",
+          "nombre": "Winthrop",
+          "que": "Marca farmacéutica del grupo Sanofi, con la que se vende el amlodipino citado en la nota.",
+          "porque": "Su precio de $19.680 es uno de los dos datos con los que el boletín hace la cuenta de la combinación.",
+          "tambien": "",
+          "buscar": [
+            "Winthrop"
+          ]
+        },
+        {
+          "sigla": "Biogen",
+          "nombre": "Biogen",
+          "que": "Empresa farmacéutica que fabrica el Spinraza.",
+          "porque": "Su medicamento aparece como ejemplo de costos exorbitantes en los recobros.",
+          "tambien": "",
+          "buscar": [
+            "Biogen-Holanda"
+          ]
+        },
+        {
+          "sigla": "Roche",
+          "nombre": "Roche",
+          "que": "Empresa farmacéutica multinacional de origen suizo que fabrica el Hemlibra y el Ocrevus.",
+          "porque": "Dos de sus medicamentos son ejemplo de altos costos de entrada sin regulación.",
+          "tambien": "",
+          "buscar": [
+            "Roche"
+          ]
+        },
+        {
+          "sigla": "Pfizer",
+          "nombre": "Pfizer",
+          "que": "Empresa farmacéutica multinacional de origen estadounidense.",
+          "porque": "El boletín la menciona como una de las dos multinacionales que son en realidad la misma, junto con Mylan.",
+          "tambien": "",
+          "buscar": [
+            "Pfizer"
+          ]
+        },
+        {
+          "sigla": "Mylan",
+          "nombre": "Mylan",
+          "que": "Empresa farmacéutica multinacional dedicada sobre todo a medicamentos genéricos.",
+          "porque": "Aparece junto a Pfizer entre las multinacionales dueñas de competidores de los biotecnológicos.",
+          "tambien": "",
+          "buscar": [
+            "Mylan"
+          ]
+        },
+        {
+          "sigla": "Big Pharma",
+          "nombre": "Big Pharma (grandes farmacéuticas multinacionales)",
+          "que": "Forma de nombrar a las grandes empresas multinacionales que dominan el mercado mundial de medicamentos.",
+          "porque": "El Observatorio acusa a algunos gremios locales de alinearse con sus intereses.",
+          "tambien": "multinacionales",
+          "buscar": [
+            "Big Pharma"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Salud y tratamientos",
+      "color": "#0F766E",
+      "terminos": [
+        {
+          "sigla": "VIH",
+          "nombre": "Virus de la Inmunodeficiencia Humana",
+          "que": "El virus que ataca las defensas del cuerpo. Sin tratamiento puede llevar al sida; con tratamiento diario, la persona puede vivir muchos años.",
+          "porque": "El tratamiento es de por vida, así que el precio de los antirretrovirales pesa mucho en el gasto del país.",
+          "tambien": "SIDA, sida",
+          "buscar": [
+            "VIH",
+            "SIDA",
+            "sida"
+          ]
+        },
+        {
+          "sigla": "Antirretroviral",
+          "nombre": "Antirretroviral",
+          "que": "Medicamento que frena el VIH dentro del cuerpo. Se toma todos los días y casi siempre combinado con otros.",
+          "porque": "Es un gasto permanente del sistema; por eso su precio importa tanto.",
+          "tambien": "antirretrovirales",
+          "buscar": [
+            "antirretroviral",
+            "antirretrovirales"
+          ]
+        },
+        {
+          "sigla": "Dolutegravir",
+          "nombre": "Dolutegravir",
+          "que": "Un antirretroviral moderno para el VIH, recomendado por la OMS como tratamiento preferido desde 2019.",
+          "porque": "Entre 2013 y 2022 sumó más de 287.000 millones de pesos en ventas en Colombia, y está en trámite de declaratoria de interés público.",
+          "tambien": "DTG",
+          "buscar": [
+            "dolutegravir",
+            "Dolutegravir",
+            "DTG"
+          ]
+        },
+        {
+          "sigla": "MABs",
+          "nombre": "Anticuerpos monoclonales",
+          "que": "Medicamentos biológicos fabricados en laboratorio que se pegan a un blanco específico, por ejemplo una célula del cáncer. Sus nombres terminan en \"-mab\", como pembrolizumab.",
+          "porque": "Son de los medicamentos más caros: cuatro de ellos para el cáncer gastaron unos 3,2 billones de pesos en diez años.",
+          "tambien": "MABS, anticuerpos monoclonales",
+          "buscar": [
+            "MABs",
+            "MABS",
+            "anticuerpos monoclonales",
+            "pembrolizumab",
+            "pertuzumab"
+          ]
+        },
+        {
+          "sigla": "Biotecnológicos",
+          "nombre": "Medicamentos biotecnológicos (biológicos)",
+          "que": "Medicamentos producidos con células vivas, como las vacunas o los anticuerpos monoclonales. Son más complejos y costosos que una pastilla común.",
+          "porque": "Las reglas para que entren sus versiones más baratas (biosimilares) han sido muy discutidas en Colombia.",
+          "tambien": "biológicos",
+          "buscar": [
+            "biotecnológicos",
+            "Biotecnológicos"
+          ]
+        },
+        {
+          "sigla": "Alto costo",
+          "nombre": "Medicamentos de alto costo",
+          "que": "Tratamientos que cuestan millones de pesos por paciente, como los del cáncer, las enfermedades raras o la hemofilia.",
+          "porque": "Pocos pacientes pueden consumir una parte enorme del presupuesto si su precio no se regula al entrar.",
+          "tambien": "",
+          "buscar": [
+            "alto costo"
+          ]
+        },
+        {
+          "sigla": "Hepatitis C",
+          "nombre": "Hepatitis C",
+          "que": "Infección del hígado por un virus. Hoy se cura con antivirales nuevos, pero esos medicamentos fueron muy caros.",
+          "porque": "Colombia tramitó una declaratoria de interés público para bajar el precio de esos antivirales.",
+          "tambien": "",
+          "buscar": [
+            "hepatitis C"
+          ]
+        },
+        {
+          "sigla": "Principio activo",
+          "nombre": "Principio activo",
+          "que": "La sustancia del medicamento que produce el efecto; el resto de la pastilla son ingredientes de relleno. Varias marcas pueden tener el mismo principio activo.",
+          "porque": "Comparar por principio activo permite ver cuánto cobra cada marca por lo mismo.",
+          "tambien": "principios activos",
+          "buscar": [
+            "principio activo",
+            "principios activos"
+          ]
+        },
+        {
+          "sigla": "B24X",
+          "nombre": "Código B24X",
+          "que": "El código de la clasificación internacional de enfermedades para \"enfermedad por VIH sin otra especificación\".",
+          "porque": "Casi todas las recetas de dolutegravir en MiPres usan ese código genérico, lo que dice poco del paciente.",
+          "tambien": "",
+          "buscar": []
+        },
+        {
+          "sigla": "Transacciones primarias y secundarias",
+          "nombre": "Ventas primarias, secundarias y finales (SISMED)",
+          "que": "En SISMED, las primarias son las ventas del laboratorio; las secundarias, las de los intermediarios (mayoristas y distribuidores) a farmacias e instituciones; y las finales, las que llegan al paciente.",
+          "porque": "Si las secundarias superan por mucho a las primarias, los intermediarios estarían vendiendo más de lo que compraron: señal de datos errados.",
+          "tambien": "",
+          "buscar": [
+            "transacciones secundarias",
+            "primarias"
+          ]
+        },
+        {
+          "sigla": "Microdatos",
+          "nombre": "Microdatos",
+          "que": "Los datos registro por registro (cada pago, cada receta), no solo los totales.",
+          "porque": "Sin ellos nadie puede verificar a quién y por qué paga la ADRES.",
+          "tambien": "",
+          "buscar": [
+            "microdatos"
+          ]
+        },
+        {
+          "sigla": "Trazabilidad",
+          "nombre": "Trazabilidad",
+          "que": "Poder seguir el recorrido de un medicamento o de una receta paso a paso, desde quien lo receta hasta quien lo recibe.",
+          "porque": "Con los presupuestos máximos se perdió el rastro de muchas recetas de dolutegravir.",
+          "tambien": "",
+          "buscar": [
+            "trazabilidad"
+          ]
+        },
+        {
+          "sigla": "Veeduría ciudadana",
+          "nombre": "Veeduría ciudadana",
+          "que": "Grupo de ciudadanos organizados que vigila cómo se usan los recursos públicos y le exige cuentas al Estado.",
+          "porque": "Una veeduría llevó al ministro de Salud las fallas de información que documenta el Observatorio.",
+          "tambien": "",
+          "buscar": [
+            "veeduría ciudadana"
+          ]
+        },
+        {
+          "sigla": "Suspensión liposomada pegilada",
+          "nombre": "Suspensión liposomada pegilada inyectable",
+          "que": "Forma de presentar un medicamento: el principio activo va dentro de partículas diminutas de grasa (liposomas) recubiertas para que duren más en el cuerpo, y se aplica por inyección.",
+          "porque": "Describe la presentación del DOXOPEG, cuyo precio está regulado.",
+          "tambien": "20 mg/10 mL indica la cantidad de medicamento por frasco",
+          "buscar": [
+            "suspensión liposomada pegilada inyectable"
+          ]
+        },
+        {
+          "sigla": "Enfermedad de von Willebrand",
+          "nombre": "Enfermedad de von Willebrand",
+          "que": "Trastorno de la coagulación, generalmente hereditario, en el que la sangre no coagula bien y hay sangrados prolongados.",
+          "porque": "Es la enfermedad para la que sirven los dos medicamentos con sobrecobros de hasta 6.000% y 3.000%.",
+          "tambien": "",
+          "buscar": [
+            "enfermedad de von Willebrand"
+          ]
+        },
+        {
+          "sigla": "Factor de coagulación",
+          "nombre": "Factor de coagulación",
+          "que": "Proteína de la sangre necesaria para frenar un sangrado; cuando falta, se puede dar como medicamento.",
+          "porque": "IMMUNATE es un medicamento de este tipo para tratar el von Willebrand.",
+          "tambien": "",
+          "buscar": [
+            "factor de coagulación"
+          ]
+        },
+        {
+          "sigla": "Racionalidad terapéutica",
+          "nombre": "Racionalidad terapéutica",
+          "que": "Criterio según el cual un medicamento o una combinación debe tener sentido médico y un valor que corresponda a lo que aporta al paciente.",
+          "porque": "El boletín plantea que los valores de recobro deberán ajustarse con este criterio.",
+          "tambien": "",
+          "buscar": [
+            "racionalidad terapéutica"
+          ]
+        },
+        {
+          "sigla": "Vial",
+          "nombre": "Vial",
+          "que": "Frasco pequeño de vidrio o plástico que contiene una dosis de un medicamento inyectable.",
+          "porque": "El costo de los recobros se mide aquí por vial, y 3 viales sumaron más de $1.123 millones.",
+          "tambien": "viales",
+          "buscar": [
+            "viales",
+            "vial"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,704 @@
+{
+  "_nota": "Registro de todas las ediciones publicadas. obs-armar añade aquí cada edición nueva y regenera boletines/index.html. Las entradas 'legado' son las páginas hechas a mano antes del agente.",
+  "ediciones": [
+    {
+      "id": "biscom22de2026",
+      "tipo": "especial",
+      "etiqueta": "BisCoM 22 · Informe especial",
+      "fecha": "2026",
+      "orden": "2026-06-01",
+      "titulo": "$9,6 billones en antidiabéticos: las ventas que no cuadran",
+      "resumen": "Lo reportado a SISMED frente a lo entregado por MiPres entre 2016 y 2025. Dos fuentes oficiales que no coinciden.",
+      "url": "../boletin-22.html",
+      "datos": [
+        "Informe especial",
+        "2016–2025"
+      ]
+    },
+    {
+      "id": "biscom21de2026",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 21 de 2026",
+      "fecha": "18 al 24 de mayo de 2026",
+      "orden": "2026-05-18",
+      "titulo": "Soberanía farmacéutica: buen diagnóstico, implementación a medias",
+      "resumen": "Colombia importa 7 de cada 10 medicamentos. Qué prometen la ley y el CONPES, en qué se va $1,37 billones, y por qué Observamed considera parcial lo cumplido.",
+      "url": "../boletin.html",
+      "datos": [
+        "Serie «Venas abiertas»",
+        "13 diapositivas"
+      ]
+    },
+    {
+      "id": "biscom21de2026-18a24may26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 21 de 2026",
+      "fecha": "18 al 24 de mayo de 2026",
+      "oculta": false,
+      "orden": "2026-21",
+      "titulo": "Ley 2386 de 2024 y CONPES 4170 de 2025 sobre Soberanía Farmacéutica en Colombia",
+      "resumen": "La Ley 2386 del 25 de julio de 2024 \"Por la cual se fortalecen las capacidades nacionales en investigación, innovación y desarrollo farmacéutico\" y el documento CONPES 4170 del 30 de octubre de 2025 \"para …",
+      "url": "biscom21de2026-18a24may26.html",
+      "tablas": 16,
+      "filas": 119,
+      "alertas": 8,
+      "anio": "2026",
+      "dentro": [
+        "Infografía sobre Ley 2386 del 25 de julio de 2024 en Misión Salud — \"Autonomía Sanitaria en Colombia: Hacia la Soberanía Farmacéutica y el Desarrollo Sostenible\"",
+        "Infografía sobre el documento CONPES 4170 del 30 de octubre de 2025 — \"CONPES 4170: Soberanía Sanitaria: Hoja de Ruta para la Autonomía Farmacéutica en Colombia\"",
+        "Rentabilidad Social y Financiera (Viabilidad Económica) — tabla incrustada en la infografía del CONPES 4170"
+      ],
+      "datos": [
+        "16 tablas",
+        "119 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom22de2025-26may01jun25",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 22 de 2025",
+      "fecha": "26 de mayo al 1 de junio de 2025",
+      "oculta": false,
+      "orden": "2025-22",
+      "titulo": "Publicados los reportes de ventas y precios de medicamentos a SISMED de trimestres 1° a 4° de 2024 ¿se evidencia la crisis?",
+      "resumen": "Según reporte a SISMED de fabricantes e importadores de medicamentos, en 2023 y 2024 existió una drástica reducción de ventas en unidades y un sorprendente AUMENTO de ventas en valores. De acuerdo con los …",
+      "url": "biscom22de2025-26may01jun25.html",
+      "tablas": 13,
+      "filas": 161,
+      "alertas": 8,
+      "anio": "2025",
+      "dentro": [
+        "Gráfico N°1: Mercado Farmacéutico colombiano. Ventas se unidades y valores reportadas a SISMED (2015 a 2024)",
+        "Gráfico N°2. Reportes de Recobros (2015 a 2019) y de Transacciones Finales (Cobros y Recobros de 2020 a 2024)",
+        "Gráfico N°3. Reportes de Mayoristas (2015a2019) y de Transacciones Secundarias (de otros actores de 2020 a 2024)"
+      ],
+      "datos": [
+        "13 tablas",
+        "161 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom22de2026-25a31may26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 22 de 2026",
+      "fecha": "25 al 31 de mayo de 2026",
+      "oculta": false,
+      "orden": "2026-22",
+      "titulo": "Medicamentos AntiDiabetes-2 y Antiobesidad: Evidencia de multimillonarios gastos en medicamentos, sin control y con pobres o discutibles resultados en salud pública",
+      "resumen": "Desde Metformina y sus combinaciones fijas hasta Gliptinas, Gliflozinas, Glutidas y Tirzepatida, los medicamentos del grupo ATC4-A10B son ejemplos gráficos de gastos multimillonarios del Sistema de Salud, …",
+      "url": "biscom22de2026-25a31may26.html",
+      "tablas": 62,
+      "filas": 502,
+      "alertas": 22,
+      "anio": "2026",
+      "dentro": [
+        "A10B - GLIPTINAS - GLIFLOZINAS - GLUTIDAS y Tirzepatida — Total última Década",
+        "A10B – Agonistas GLP-1 + Tirzepatida",
+        "A10BJ02 - LIRAGLUTIDA"
+      ],
+      "datos": [
+        "62 tablas",
+        "502 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom23de2025-02a08jun25",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 23 de 2025",
+      "fecha": "2 al 8 de junio de 2025",
+      "oculta": false,
+      "orden": "2025-23",
+      "titulo": "Serie \"Venas abiertas del sistema de salud\" - Anticuerpos Monoclonales: Los medicamentos más vendidos según reportes de Laboratorios a SISMED de 2015 a 2024",
+      "resumen": "Según reportes a SISMED de laboratorios, los Biotecnológicos pasaron de vender 464.758 unidades por COP 674.755 millones en 2015 a 1.470.640 unidades por 4,3 Billones en 2024. ¿Esto muestra que el Decreto …",
+      "url": "biscom23de2025-02a08jun25.html",
+      "tablas": 6,
+      "filas": 66,
+      "alertas": 0,
+      "anio": "2025",
+      "dentro": [
+        "Gráfico N°2. Ventas de Anticuerpos Monoclonales crecieron inconteniblemente: De 464.758 unidades por $674.755 millones en 2015 hasta 1.470.640 unidades por 4,3 Billones en 2024",
+        "Gráfico N°3. Según reportes de 4T24 de las 10 presentaciones más vendidas, 4 son Anticuerpos Monoclonales",
+        "Gráfico 4. PEMBROLIZUMAB (KEYTRUDA 100 mg MS&D) De 464.758 unidades por $674.755 millones en 2015 a 1.470.640 unidades por 4,3 Billones en 2024"
+      ],
+      "datos": [
+        "6 tablas",
+        "66 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom23de2026-01a07jun26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 23 de 2026",
+      "fecha": "1 al 7 de junio de 2026",
+      "oculta": false,
+      "orden": "2026-23",
+      "titulo": "Medicamentos AntiDiabetes-2 y AntiObesidad: evidencia de pobres o discutibles resultados en salud — Serie \"Venas Abiertas del Sistema de Salud Colombiano\" N°2, Análisis N°2.1: Cuenta de Alto Costo CAC y resultados en salud",
+      "resumen": "BisBcM23de2026 | ISSN-0121-4675 | Res.Min.Gobierno 0036/91 | Año 36 (1991-2026) | Actualizado el 06jun26. Esta edición avanza el Análisis N°2 de la serie \"Venas abiertas del sistema de salud colombiano\" —m…",
+      "url": "biscom23de2026-01a07jun26.html",
+      "tablas": 5,
+      "filas": 52,
+      "alertas": 2,
+      "anio": "2026",
+      "dentro": [
+        "Análisis N°2.1 — Infografía \"Financiamiento del Sistema de Salud en Colombia: Análisis de Fuentes y Usos (2011-2022)\"",
+        "Costo del Aseguramiento por Régimen (2022) — tabla interna de la infografía del Análisis N°2.1",
+        "Análisis N°2 — Ventas de medicamentos AntiDiabetes-2 y AntiObesidad reportadas por los laboratorios al SISMED, 2016-2025 (Gráficos N°1.1 a N°1.6)"
+      ],
+      "datos": [
+        "5 tablas",
+        "52 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom24de2025-09a15jun25",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 24 de 2025",
+      "fecha": "9 al 15 de junio de 2025",
+      "oculta": false,
+      "orden": "2025-24",
+      "titulo": "Serie \"Venas abiertas del sistema de salud\" — Antidiabéticos-2 y Adelgazantes: Del éxito terapéutico relativo al desastre económico según reportes de Laboratorios 2015 a 2024",
+      "resumen": "Según reportes de los laboratorios a SISMED de los años 2015 a 2024, los Antidiabéticos orales Empagliflozina y Dapagliflozina pasaron a ser los más vendidos y los adelgazantes Liraglutida y Semaglutida lo…",
+      "url": "biscom24de2025-09a15jun25.html",
+      "tablas": 10,
+      "filas": 110,
+      "alertas": 0,
+      "anio": "2025",
+      "dentro": [
+        "A10BK03 - EMPAGLIFLOZINA — Ventas Unidades y Valores Total Colombia 2015a2024",
+        "A10BD20 - EMPAGLIFLOZINA - METFORMINA — Ventas Unidades y Valores Total Colombia 2015a2024",
+        "A10BD19 - LINAGLIPTINA - EMPAGLIFLOZINA — Ventas Unidades y Valores Total Colombia 2015a2024"
+      ],
+      "datos": [
+        "10 tablas",
+        "110 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom24de2026-08a14jun26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 24 de 2026",
+      "fecha": "8 al 14 de junio de 2026",
+      "oculta": false,
+      "orden": "2026-24",
+      "titulo": "Circular 21 de 2026 sobre reportes a SISMED — \"Por la cual se establecen los anexos técnicos para el reporte de información al Sistema de Información de Precios de Medicamentos (SISMED), se derogan las Circulares 06 de 2018 y 17 de 2023 y se dictan otras disposiciones\"",
+      "resumen": "BisCoM24de2026 | ISSN-0121-4675 | Res.Min.Gobierno 0036/91 | Año 36 (1991-2026) | Actualizado el 14jun26. La Circular 021 de 09jun26, expedida por la Comisión Nacional de Precios de Medicamentos y Disposit…",
+      "url": "biscom24de2026-08a14jun26.html",
+      "tablas": 17,
+      "filas": 102,
+      "alertas": 9,
+      "anio": "2026",
+      "dentro": [
+        "Infografía \"Circular 021 de 2026: El Nuevo Estándar para el Reporte de Precios de Medicamentos en Colombia\"",
+        "Periodicidad y Plazos de Reporte — tabla interna de la infografía de la Circular 021",
+        "Puntos clave de la normativa — \"A continuación se detallan los puntos clave de esta normativa:\""
+      ],
+      "datos": [
+        "17 tablas",
+        "102 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom25de2026-15a21jun26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 25 de 2026",
+      "fecha": "15 al 21 de junio de 2026",
+      "oculta": false,
+      "orden": "2026-25",
+      "titulo": "Circular 22/2026: PMV Régimen Control Directo — \"Por la cual se incorpora, modifica y se actualiza el precio máximo de venta de los medicamentos sujetos al régimen de control directo de precios\"",
+      "resumen": "BisCoM25de2026 | ISSN-0121-4675 | Res.Min.Gobierno 0036/91 | Año 36 (1991-2026). La Circular 022 de 19jun26, expedida por la Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos CNPMyDM \"Por…",
+      "url": "biscom25de2026-15a21jun26.html",
+      "tablas": 16,
+      "filas": 96,
+      "alertas": 0,
+      "anio": "2026",
+      "dentro": [
+        "Infografía \"Nueva Regulación de Precios de Medicamentos en Colombia: Análisis de la Circular 022 de 2026\"",
+        "\"DATA TABLE: EJEMPLOS DE PRECIOS MÁXIMOS\" — tabla interna de la infografía de la Circular 022",
+        "Diapositiva 01 — Portada: \"CIRCULAR NÚMERO 000022 DE 2026 — Actualización del régimen de control directo de precios para medicamentos comercializados en el territorio nacional\""
+      ],
+      "datos": [
+        "16 tablas",
+        "96 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom29de2026-13a19jul26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 29 de 2026",
+      "fecha": "13 al 19 de julio de 2026",
+      "oculta": false,
+      "orden": "2026-29",
+      "titulo": "Ley 2386 de 2024 y CONPES 4170 de 2025 sobre Soberanía Farmacéutica en Colombia",
+      "resumen": "BisCoM29de2026 (13 a 19 de julio de 2026) | ISSN-0121-4675 | Res.Min.Gobierno 0036/91 | Año 36 (1991-2026) | Actualizado el 16jul26. La edición está dedicada a los dos documentos que forman el eje de la po…",
+      "url": "biscom29de2026-13a19jul26.html",
+      "tablas": 17,
+      "filas": 135,
+      "alertas": 14,
+      "anio": "2026",
+      "dentro": [
+        "Infografía sobre Ley 2386 del 25 de julio de 2024 en Misión Salud — \"Autonomía Sanitaria en Colombia: Hacia la Soberanía Farmacéutica y el Desarrollo Sostenible\"",
+        "Infografía sobre el documento CONPES 4170 del 30 de octubre de 2025 — \"CONPES 4170: Soberanía Sanitaria: Hoja de Ruta para la Autonomía Farmacéutica en Colombia\"",
+        "Rentabilidad Social y Financiera (Viabilidad Económica) — tabla incrustada en la infografía del CONPES 4170"
+      ],
+      "datos": [
+        "17 tablas",
+        "135 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom31de2026-27jul02ago26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 31 de 2026",
+      "fecha": "27 de julio al 2 de agosto de 2026",
+      "oculta": false,
+      "orden": "2026-31",
+      "titulo": "Serie Venas Abiertas del Sistema de Salud Colombiano — Venas abiertas del sistema de salud: el ejemplo de los Anticuerpos Monoclonales y la crisis",
+      "resumen": "El nuevo gobierno anuncia una inyección de recursos para rescatar el sistema de salud. Pero antes de repetir soluciones ya ensayadas, conviene mirar las 'venas abiertas' que explican la magnitud de la cris…",
+      "url": "biscom31de2026-27jul02ago26.html",
+      "tablas": 7,
+      "filas": 31,
+      "alertas": 1,
+      "anio": "2026",
+      "dentro": [
+        "DATA TABLE: EJEMPLOS DE PRECIOS MÁXIMOS",
+        "El Tablero de Impacto Regulatorio",
+        "Lente Clínico: Oncología y Enfermedades Huérfanas"
+      ],
+      "datos": [
+        "7 tablas",
+        "31 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom32de2026-03a09ago26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 32 de 2026",
+      "fecha": "3 al 9 de agosto de 2026",
+      "oculta": false,
+      "orden": "2026-32",
+      "titulo": "Circular 22/2026: PMV Régimen Control Directo",
+      "resumen": "La Circular 022 de 19jun26, expedida por la Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos CNPMyDM 'Por la cual se incorpora, modifica y se actualiza el precio máximo de venta de los m…",
+      "url": "biscom32de2026-03a09ago26.html",
+      "tablas": 15,
+      "filas": 74,
+      "alertas": 2,
+      "anio": "2026",
+      "dentro": [
+        "Ficha del documento normativo oficial — Circular Número 000022 de 2026",
+        "DATA TABLE: EJEMPLOS DE PRECIOS MÁXIMOS",
+        "El Tablero de Impacto Regulatorio"
+      ],
+      "datos": [
+        "15 tablas",
+        "74 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom35de2025-25a31ago25",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 35 de 2025",
+      "fecha": "25 al 31 de agosto de 2025",
+      "oculta": false,
+      "orden": "2025-35",
+      "titulo": "Serie \"Venas abiertas del sistema de salud\" — Desabastecimiento de medicamentos: Factores estructurales y coyunturales que acentúan la crisis actual del sistema de salud",
+      "resumen": "El tema del desabastecimiento de medicamentos hace parte del ambiente de crisis generalizada en que se está debatiendo el sistema de salud. Prácticamente todos los medios siguen difundiendo fallas en la en…",
+      "url": "biscom35de2025-25a31ago25.html",
+      "tablas": 10,
+      "filas": 110,
+      "alertas": 0,
+      "anio": "2025",
+      "dentro": [
+        "Gráfico N°1: Ventas anuales de Empagliflozina en Colombia 2015 a 2024 en unidades y valores en COP corrientes",
+        "Gráfico N°2. Ventas anuales de Empagliflozina + Metformina en Colombia 2015 a 2024",
+        "Gráfico N°3. Ventas anuales de Linagliptina + Empagliflozina en Colombia 2019 a 2024"
+      ],
+      "datos": [
+        "10 tablas",
+        "110 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom35de2026-24a30ago26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 35 de 2026",
+      "fecha": "24 al 30 de agosto de 2026",
+      "oculta": true,
+      "orden": "2026-35",
+      "titulo": "Persisten las inconsistencias en nuevo listado de precios regulados por la CNPMyDM. La Ley 2386 del 25 de julio de 2024 \"Por la cual se fortalecen las capacidades nacionales en investigación, innovación y desarrollo farmacéutico\" y el documento CONPES 4170 del 30 de octubre de 2025 \"para el fortalecimiento de la producción nacional\" constituyen el eje central de la política pública de soberanía farmacéutica y de tecnologías sanitarias esenciales en Colombia",
+      "resumen": "Temario: 1. Ley 2386 del 25 de julio de 2024. 2. CONPES 4170 del 30 de octubre de 2025. 3. Objetivos principales y Puntos clave de esta normatividad. 4. Infografía sobre Ley 2386 del 25 de julio de 2024 en…",
+      "url": "biscom35de2026-24a30ago26.html",
+      "tablas": 0,
+      "filas": 0,
+      "alertas": 0,
+      "anio": "2026",
+      "dentro": [],
+      "datos": [
+        "0 tablas",
+        "0 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom36de2026-31ago06sep26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 36 de 2026",
+      "fecha": "31 de agosto al 6 de septiembre de 2026",
+      "oculta": true,
+      "orden": "2026-36",
+      "titulo": "30 días de la nueva administración de MinSalud: Seguimiento Defensor de la salud y pacientes",
+      "resumen": "Esta edición del BisCoM no desarrolla un tema de precios de medicamentos. El cuerpo editorial reproduce dos infografías de seguimiento elaboradas por el Dr. Pedro Agámez Hernández (Defensor de la salud y d…",
+      "url": "biscom36de2026-31ago06sep26.html",
+      "tablas": 0,
+      "filas": 0,
+      "alertas": 0,
+      "anio": "2026",
+      "dentro": [],
+      "datos": [
+        "0 tablas",
+        "0 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom38de2026-14a20sep26",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 38 de 2026",
+      "fecha": "14 al 20 de septiembre de 2026",
+      "oculta": false,
+      "orden": "2026-38",
+      "titulo": "De la Circular 22/2026 a un listado de la CNPMyDM con errores multimillonarios",
+      "resumen": "La Circular 022 de 19jun26, expedida por la Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos CNPMyDM \"Por la cual se incorpora, modifica y se actualiza el precio máximo de venta de los m…",
+      "url": "biscom38de2026-14a20sep26.html",
+      "tablas": 9,
+      "filas": 261,
+      "alertas": 0,
+      "anio": "2026",
+      "dentro": [
+        "Lista N°1: Muestra de 119 \"Precios Máximos de Referencia\" y \"Ajustados para Prestadores\" mayores de COP 100 millones — imagen 1 de 4 (puestos 1 a 34)",
+        "Lista N°1: Muestra de 119 \"Precios Máximos de Referencia\" y \"Ajustados para Prestadores\" mayores de COP 100 millones — imagen 2 de 4 (archivo MayPR36a72; muestra en realidad los puestos 3 a 39)",
+        "Lista N°1: Muestra de 119 \"Precios Máximos de Referencia\" y \"Ajustados para Prestadores\" mayores de COP 100 millones — imagen 3 de 4 (archivo MayPR73a108; muestra de nuevo los puestos 3 a 39)"
+      ],
+      "datos": [
+        "9 tablas",
+        "261 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom45de2024-04a10nov24",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 45 de 2024",
+      "fecha": "4 al 10 de noviembre de 2024",
+      "oculta": true,
+      "orden": "2024-45",
+      "titulo": "Viabilidad de compartir información de precios de medicamentos entre países de la OCDE: Necesidades de Colombia",
+      "resumen": "[PARÁFRASIS, NO TEXTO LITERAL] El doctor resume el informe 'Exploring the feasibility of sharing information on medicine prices across countries' (OECD Health Working Papers No. 171; Moens, Barrenho y Pari…",
+      "url": "biscom45de2024-04a10nov24.html",
+      "tablas": 0,
+      "filas": 0,
+      "alertas": 0,
+      "anio": "2024",
+      "dentro": [],
+      "datos": [
+        "0 tablas",
+        "0 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom44de2023-30oct05nov23",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 44 de 2023",
+      "fecha": "30 de octubre al 5 de noviembre de 2023",
+      "oculta": false,
+      "orden": "2023-44",
+      "titulo": "Si ignoramos la historia, seguiremos cometiendo los mismos errores. Crisis actual de Prestaciones NoPOS-NoPBS y la política de \"Todo el poder a las EPS\" de Duque",
+      "resumen": "En más de 20 años de tensión por tecnologías de alto costo no incluidos en el Plan de Beneficios, pasamos del \"Octenio de Desregulación\" de Uribe-Palacio a la Regulación de Santos-Gaviria y de la \"Desregul…",
+      "url": "biscom44de2023-30oct05nov23.html",
+      "tablas": 4,
+      "filas": 40,
+      "alertas": 14,
+      "anio": "2023",
+      "dentro": [
+        "DOLUTEGRAVIR (TIVICAY 50 mg GSK CUM 20071938-01) – Transacciones SISMED por trimestre y año (pantalla VMI-Vademécum MED-INFORMÁTICA, Productos Registrados: TIVICAY 50 mg)",
+        "DOLUTEGRAVIR (TIVICAY 50 mg) – Precios reportados, encuestados y regulados por periodo (Pr. REP. ENC. y REG.)",
+        "DOLUTEGRAVIR (TIVICAY 50 mg) – Precios encuestados en farmacias y estado del registro"
+      ],
+      "datos": [
+        "4 tablas",
+        "40 filas de datos"
+      ]
+    },
+    {
+      "id": "biscom24de2023-12a18jun23",
+      "tipo": "boletin",
+      "etiqueta": "BisCoM 24 de 2023",
+      "fecha": "12 al 18 de junio de 2023",
+      "oculta": false,
+      "orden": "2023-24",
+      "titulo": "DIP Dolutegravir: Evidencias para reflexionar. Falta de Integración, validación y analítica del sistema de información en salud",
+      "resumen": "#DIP_Dolutegravir Res.881/2023 @MinSaludCol Inicia trámite Declaratoria Interés Público DIP fines Licencia Obligatoria. GSK introdujo TIVICAY en 2016 Su protección D2085 PatenteExpress.co venció el 05ene20…",
+      "url": "biscom24de2023-12a18jun23.html",
+      "tablas": 16,
+      "filas": 184,
+      "alertas": 3,
+      "anio": "2023",
+      "dentro": [
+        "DOLUTEGRAVIR y Combinaciones - Ventas Unidades y Valores Total Colombia 2013a2022",
+        "DOLUTEGRAVIR - Transacciones Primarias vs Secundarias vs Finales (Unidades y Valores por trimestre 2020-2022)",
+        "DOLUTEGRAVIR y Combinaciones - Transacciones Primarias vs Secundarias vs Finales (Unidades y Valores por trimestre 2020-2022)"
+      ],
+      "datos": [
+        "16 tablas",
+        "184 filas de datos"
+      ]
+    },
+    {
+      "id": "bisbcm14de2022-04a10abr22",
+      "tipo": "boletin",
+      "etiqueta": "BisBcm 14 de 2022",
+      "fecha": "4 al 10 de abril de 2022",
+      "oculta": false,
+      "orden": "2022-14",
+      "titulo": "¿Error grave? o ¿Gran crecimiento? Reportes Genzyme a Sismed-21 evidencian fallas en \"malla de validación\"",
+      "resumen": "Sanofi-Aventis, Genzyme y Genfar tienen el mismo equipo técnico que cometió el mismo error en sus reportes. (El doctor no escribe un párrafo con cifras junto a la tabla: las cifras están en la imagen. Segú…",
+      "url": "bisbcm14de2022-04a10abr22.html",
+      "tablas": 1,
+      "filas": 11,
+      "alertas": 0,
+      "anio": "2022",
+      "dentro": [
+        "GENZYME - Ventas Unidades y Valores Total Colombia 2012a2021"
+      ],
+      "datos": [
+        "1 tablas",
+        "11 filas de datos"
+      ]
+    },
+    {
+      "id": "bisbcm47de2019-18a24nov19",
+      "tipo": "boletin",
+      "etiqueta": "BisBcm 47 de 2019",
+      "fecha": "18 al 24 de noviembre de 2019",
+      "oculta": true,
+      "orden": "2019-47",
+      "titulo": "Sobre VMR y Techos de Recobro ¿a dónde va el sistema de salud?",
+      "resumen": "(Paráfrasis, no texto literal: la herramienta de lectura no permite copiar el párrafo completo). El doctor abre citando al Ministerio de Salud: la Ley 1955 de 2019, que expidió el Plan Nacional de Desarrol…",
+      "url": "bisbcm47de2019-18a24nov19.html",
+      "tablas": 2,
+      "filas": 6,
+      "alertas": 0,
+      "anio": "2019",
+      "dentro": [
+        "Varios VMR, especialmente asociaciones fijas, son inconsistentes e irracionales",
+        "¿Por qué regular las nuevas moléculas que ingresan al país? Comportamiento de recobros 2014-2016 en precios constantes 2014"
+      ],
+      "datos": [
+        "2 tablas",
+        "6 filas de datos"
+      ]
+    },
+    {
+      "id": "bisbcm11de2019-11a17mar19",
+      "tipo": "boletin",
+      "etiqueta": "BisBcm 11 de 2019",
+      "fecha": "11 al 17 de marzo de 2019",
+      "oculta": true,
+      "orden": "2019-11",
+      "titulo": "Política Industrial Farmacéutica en el Plan Nacional de Desarrollo",
+      "resumen": "Observamed-FMC hizo referencia a que -de acuerdo con los reportes de los laboratorios al sistema de información de precios y ventas de medicamentos SISMED- el mercado farmacéutico creció de COP 9,4 billone…",
+      "url": "bisbcm11de2019-11a17mar19.html",
+      "tablas": 6,
+      "filas": 41,
+      "alertas": 0,
+      "anio": "2019",
+      "dentro": [
+        "Gráfico N°1: Ventas Mercado Farmacéutico Colombia en unidades y valores",
+        "Gráfico N°2: Ventas medicamentos importados versus fabricación nacional",
+        "Gráfico N°3: Prescripciones de Pregabalina en MI-PRES 2017-2018"
+      ],
+      "datos": [
+        "6 tablas",
+        "41 filas de datos"
+      ]
+    },
+    {
+      "id": "analisis-res1809de2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "23 de octubre de 2026",
+      "orden": "2026-10-23",
+      "titulo": "Giro directo y presupuestos máximos: la Resolución 1809 de 2026 y su prórroga",
+      "resumen": "Análisis de la Fundación sobre el mecanismo único de reporte para el giro directo, que se aplaza seis meses: del 1 de noviembre de 2026 al 3 de mayo de 2027.",
+      "url": "analisis-res1809de2026.html",
+      "datos": [
+        "Informe especial",
+        "Giro directo"
+      ]
+    },
+    {
+      "id": "analisis-res2445de2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "26 de octubre de 2026",
+      "orden": "2026-10-26",
+      "titulo": "Crédito directo y plan de choque en salud: la Resolución 2445 de 2026",
+      "resumen": "Análisis normativo y financiero de la línea de crédito que administra la ADRES para pagarles a los prestadores: reembolsable, sin condonación de deudas.",
+      "url": "analisis-res2445de2026.html",
+      "datos": [
+        "Informe especial",
+        "Financiamiento"
+      ]
+    },
+    {
+      "id": "analisis-agonistas-glp1-2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "28 de octubre de 2026",
+      "orden": "2026-10-28",
+      "titulo": "Alerta epidemiológica: el uso indebido de los agonistas GLP-1 en Colombia",
+      "resumen": "De la revolución metabólica a la crisis de salud pública: ventas en SISMED, prescripciones en MiPres y los riesgos del uso estético sin supervisión.",
+      "url": "analisis-agonistas-glp1-2026.html",
+      "datos": [
+        "Informe especial",
+        "Alerta sanitaria"
+      ]
+    },
+    {
+      "id": "analisis-aseguramiento-salud-2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "12 de noviembre de 2026",
+      "orden": "2026-11-12",
+      "titulo": "Aseguramiento en salud en Colombia: EPS, medicina prepagada y pólizas de salud, frente a frente",
+      "resumen": "Matriz comparativa de la Fundación, a propósito de la solicitud de opiniones del Dr. Iván Jaramillo: qué cubre cada modelo, quién lo vigila, cuánto cuesta y sus fortalezas y debilidades.",
+      "url": "analisis-aseguramiento-salud-2026.html",
+      "datos": [
+        "Aseguramiento",
+        "Sistema de salud"
+      ]
+    },
+    {
+      "id": "analisis-ley-cancer-cuello-uterino-2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "17 de noviembre de 2026",
+      "orden": "2026-11-17",
+      "titulo": "Ley Fin del Cáncer de Cuello Uterino en Colombia: Proyecto de Ley 577 de 2026 Cámara / 33 de 2025 Senado",
+      "resumen": "Hacia la eliminación del cáncer de cuello uterino: la magnitud del problema, lo que cambia frente al Acuerdo 117 de 1998 y las disposiciones clave del proyecto.",
+      "url": "analisis-ley-cancer-cuello-uterino-2026.html",
+      "datos": [
+        "Salud de la mujer",
+        "Proyecto de ley"
+      ]
+    },
+    {
+      "id": "analisis-medicos-argentina-2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "22 de noviembre de 2026",
+      "orden": "2026-11-22",
+      "titulo": "Encuesta Medscape 2026: realidad económica y laboral del cuerpo médico en Argentina",
+      "resumen": "Ingresos, pluriempleo, horas no pagadas y presión tributaria de cerca de 600 médicos argentinos. La Fundación sugiere al cuerpo médico colombiano elaborar un informe similar.",
+      "url": "analisis-medicos-argentina-2026.html",
+      "datos": [
+        "ASMEDAS",
+        "Talento humano en salud"
+      ]
+    },
+    {
+      "id": "invitacion-dia-panamericano-medico-2026",
+      "tipo": "especial",
+      "etiqueta": "Invitación · Colegio Médico de Cundinamarca y Bogotá",
+      "fecha": "25 de noviembre de 2026",
+      "orden": "2026-11-25",
+      "titulo": "Invitación: Día Panamericano del Médico. El talento humano, pilar del sistema de salud",
+      "resumen": "Jueves 3 de diciembre de 2026, 9:00 a. m., transmisión virtual por YouTube. Convocan el Colegio Médico de Cundinamarca y Bogotá, el colectivo Acuerdos Fundamentales y MediUniandes.",
+      "url": "invitacion-dia-panamericano-medico-2026.html",
+      "datos": [
+        "Colegio Médico de Cundinamarca y Bogotá",
+        "3 de diciembre"
+      ]
+    },
+    {
+      "id": "analisis-vih-colombia-2025",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "27 de noviembre de 2026",
+      "orden": "2026-11-27",
+      "titulo": "Situación del VIH en Colombia 2025: hallazgos clínicos, brechas de atención y el imperativo del acceso a medicamentos",
+      "resumen": "Más de 200.000 personas viven con VIH en Colombia y el sistema les prolonga la vida, pero el 87,52 % de los casos nuevos se diagnostica tarde y casi uno de cada cinco pacientes abandona el tratamiento. BisCoM 48 de 2026, del 23 al 29 de noviembre.",
+      "url": "analisis-vih-colombia-2025.html",
+      "datos": [
+        "BisCoM 48 de 2026",
+        "VIH"
+      ]
+    },
+    {
+      "id": "invitacion-dia-mundial-vih-2026",
+      "tipo": "especial",
+      "etiqueta": "Invitación · Defensoría del Pueblo",
+      "fecha": "30 de noviembre de 2026",
+      "orden": "2026-11-30",
+      "titulo": "Invitación: Día Mundial del VIH/SIDA. Acceso, derecho y soberanía",
+      "resumen": "Acto simbólico conmemorativo en la Defensoría del Pueblo: martes 1 de diciembre de 2026, 2:45 p. m., Auditorio Alfredo Molano, Calle 55 # 10-32, Bogotá.",
+      "url": "invitacion-dia-mundial-vih-2026.html",
+      "datos": [
+        "Defensoría del Pueblo",
+        "1 de diciembre"
+      ]
+    },
+    {
+      "id": "analisis-venas-abiertas-5-medicamentos-2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "2 de diciembre de 2026",
+      "orden": "2026-12-02",
+      "titulo": "Venas Abiertas del Sistema de Salud (1): cinco medicamentos, $27,8 billones y un trimestre que no cuadra",
+      "resumen": "Kisqali, Zavicefta, Jardiance, Keytruda y Dupixent: lo que sus farmacéuticas reportaron a SISMED entre 2021 y 2026, los errores del segundo trimestre de 2022 y el derecho de petición del Colegio Médico de Cundinamarca y Bogotá a la ministra de Salud. BisCoM 49 de 2026, del 30 de noviembre al 6 de diciembre.",
+      "url": "analisis-venas-abiertas-5-medicamentos-2026.html",
+      "datos": [
+        "BisCoM 49 de 2026",
+        "Venas Abiertas"
+      ]
+    },
+    {
+      "id": "analisis-proyecto-resolucion-upc-2027",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "8 de diciembre de 2026",
+      "orden": "2026-12-08",
+      "titulo": "Proyecto de resolución de la UPC 2027: qué financia, sus puntos fuertes y sus debilidades",
+      "resumen": "Análisis de la Fundación Observamed STAR del proyecto de resolución del Ministerio de Salud que actualiza los servicios y tecnologías financiados con la UPC desde el 1 de enero de 2027 y deroga la Resolución 2765 de 2025. En consulta pública del 7 al 16 de diciembre. BisCoM 50 de 2026, del 7 al 13 de diciembre.",
+      "url": "analisis-proyecto-resolucion-upc-2027.html",
+      "datos": [
+        "BisCoM 50 de 2026",
+        "UPC 2027"
+      ]
+    },
+    {
+      "id": "analisis-financiacion-upc-2027",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "9 de diciembre de 2026",
+      "orden": "2026-12-09",
+      "titulo": "Financiación del sistema de salud 2027: lo que vale la UPC y cómo se reparte",
+      "resumen": "Análisis de la Fundación Observamed STAR del proyecto de resolución del Ministerio de Salud que fija el valor de la UPC de los regímenes contributivo y subsidiado para 2027: $1.859.641,20 y $1.728.252,00 por afiliado al año, 25 grupos de edad, prima por cáncer y primas territoriales. En consulta pública del 7 al 16 de diciembre. BisCoM 50 de 2026, del 7 al 13 de diciembre.",
+      "url": "analisis-financiacion-upc-2027.html",
+      "datos": [
+        "BisCoM 50 de 2026",
+        "UPC 2027"
+      ]
+    },
+    {
+      "id": "medinfocomic-cancer-cuello-uterino-2026",
+      "tipo": "especial",
+      "etiqueta": "MedInfoComic de la Fundación · Informe especial",
+      "fecha": "13 de diciembre de 2026",
+      "orden": "2026-12-13",
+      "titulo": "MedInfoComic: la Ley Fin del Cáncer de Cuello Uterino, contada en 12 páginas",
+      "resumen": "El primer MedInfoComic de la Fundación Observamed STAR: tres personajes explican el Proyecto de Ley 577 de 2026 Cámara / 33 de 2025 Senado, Ley Fin del Cáncer de Cuello Uterino, al que solo le falta el último debate. BisCoM 51 de 2026, del 14 al 20 de diciembre.",
+      "url": "medinfocomic-cancer-cuello-uterino-2026.html",
+      "datos": [
+        "BisCoM 51 de 2026",
+        "MedInfoComic"
+      ]
+    }
+  ]
+}

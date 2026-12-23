@@ -1,0 +1,29 @@
+{
+ "id": "analisis-financiacion-upc-2027",
+ "fecha": "2026-12-09",
+ "fecha_texto": "9 de diciembre de 2026",
+ "titulo": "Financiación del sistema de salud 2027: lo que vale la UPC y cómo se reparte",
+ "resumen": "Análisis de la Fundación Observamed STAR del proyecto de resolución del Ministerio de Salud que fija el valor de la UPC de los regímenes contributivo y subsidiado para 2027: $1.859.641,20 y $1.728.252,00 por afiliado al año, 25 grupos de edad, prima por cáncer y primas territoriales. En consulta pública del 7 al 16 de diciembre. BisCoM 50 de 2026, del 7 al 13 de diciembre.",
+ "parrafos": [
+  "El Ministerio de Salud y Protección Social tiene en consulta pública, del 7 al 16 de diciembre de 2026, el proyecto de resolución «Por la cual se fija el valor de la Unidad de Pago por Capitación (UPC) para financiar los servicios y tecnologías de salud de los regímenes subsidiado y contributivo del SGSSS para la vigencia 2027 y se dictan otras disposiciones», suscrito por la ministra Ana María Vesga Gaviria. Sus recomendaciones fueron aprobadas por unanimidad en la Sesión N.° 54 de la Comisión Asesora, el 4 de diciembre de 2026. Tiene 29 artículos en cuatro títulos y rige desde el 1 de enero de 2027.",
+  "La UPC del régimen contributivo queda en $1.859.641,20 anuales por afiliado ($5.165,67 diarios), con un 10 % para gastos de administración y $24.925,28 al año para demanda inducida. La del subsidiado queda en $1.728.252,00 ($4.800,70 diarios), con un 8 % de administración. La diferencia es de $131.389,20 (-7,07 %): la prima pura del subsidiado se equipara al 95 % de la del contributivo, como lo ordenó la Corte Constitucional en el Auto 1302 de 2026.",
+  "El modelo actuarial pasa de 14 a 25 grupos de edad y deroga el Acuerdo 026 de 2011 de la CRES. Un ajustador ex post por cáncer reconoce primas adicionales a 11 EPS del contributivo (entre +0,08 % en Salud Mía y +2,63 % en Aliansalud), pero a una sola del subsidiado (Capital Salud, +0,64 %). Las primas territoriales llegan hasta +37,9 % en San Andrés y +17,81 % en Guainía; las EPS indígenas reciben +4,81 % y la EPSI03 AIC del Cauca, +26 % por la transición al SISPI.",
+  "En su hallazgo actuarial, la Fundación señala que el grupo de hombres de 75 a 79 años (2,3003) presenta una caída atípica de 30,5 % frente al de 70 a 74 años (3,3109) y de 43 % frente al de 80 a 84 años (4,0411), una anomalía no justificada en el texto que amerita auditoría técnica.",
+  "El proyecto obliga a reportes anuales y trimestrales acumulativos hasta enero de 2028, integra los RIPS a la factura electrónica (artículo 25) y remite a la Superintendencia de Salud a quien incumpla (artículo 26). La Fundación califica la viabilidad jurídica como sólida, el desarrollo técnico como avanzado y la viabilidad financiera como tensionada, supeditada al comportamiento macroeconómico y al flujo efectivo de caja de la ADRES.",
+  "Nota: esta es una propuesta analítica de la Fundación Observamed STAR, elaborada con apoyo de inteligencia artificial (IA) y sujeta a revisión, contraste y validación contra la fuente normativa original."
+ ],
+ "imagenes": [
+  "medinfografia-financiacion-upc-2027.jpg"
+ ],
+ "portada": 1,
+ "portada_pie": "MedInfoGrafía · Fundación Observamed STAR. Propuesta de financiación del sistema de salud colombiano (UPC 2027): análisis normativo y viabilidad técnica.",
+ "pdf": "ProyResUPCfinanciarRegContribySubsid2027_MedInfoPres09dic26.pdf",
+ "pdf_titulo": "Presentación: Financiación del Sistema de Salud 2027, arquitectura de la UPC (PDF, 15 láminas)",
+ "laminas_pdf": true,
+ "enlace": "https://observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/ProyResUPCfinanciarRegContribySubsid2027_MedInfoWeb09dic26.html",
+ "enlace_titulo": "Ver el análisis interactivo (MedInfoWeb) en observamed.org",
+ "datos": [
+  "BisCoM 50 de 2026",
+  "UPC 2027"
+ ]
+}

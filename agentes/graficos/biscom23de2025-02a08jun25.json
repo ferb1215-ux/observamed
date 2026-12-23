@@ -1,0 +1,74 @@
+{
+ "edicion": "BisCoM23de2025_02a08jun25",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom23de2025-02a08jun25-g1.png",
+   "titular": "Los biotecnológicos pasaron de $674.755 millones a $4,3 Billones en ventas",
+   "antetitulo": "BisCoM 23 de 2025 · Anticuerpos monoclonales",
+   "que_significa": "Las ventas de los biotecnológicos se multiplicaron entre 2015 y 2024, pese a la apertura de competencia del Decreto 1782.",
+   "fuente": "Fuente: Gráfico N°2, ventas de anticuerpos monoclonales reportadas a SISMED 2015 a 2024 · BisCoM 23 de 2025",
+   "spec": "contra | Ventas 2015 :: $674.755 millones :: Ventas 2024 :: $4,3 Billones :: ventas en alza",
+   "evidencia": [
+    "s según reportes de Laboratorios a SISMED de 2015 a 2024\",   \"intro\": \"Según reportes a SISMED",
+    " reportes de Laboratorios a SISMED de 2015 a 2024\",   \"intro\": \"Según reportes a SISMED de lab",
+    "55 millones en 2015 a 1.470.640 unidades por 4,3 Billones en 2024. ¿Esto muestra que el Decre",
+    "s pasaron de vender 464.758 unidades por COP 674.755 millones en 2015 a 1.470.640 unidades por 4,"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom23de2025-02a08jun25-g2.png",
+   "titular": "Las unidades vendidas de biotecnológicos pasaron de 464.758 a 1.470.640 entre 2015 y 2024",
+   "antetitulo": "BisCoM 23 de 2025 · Anticuerpos monoclonales",
+   "que_significa": "No solo subió el valor: también se vendieron muchas más unidades de estos medicamentos.",
+   "fuente": "Fuente: Gráfico N°2, ventas de anticuerpos monoclonales reportadas a SISMED 2015 a 2024 · BisCoM 23 de 2025",
+   "spec": "contra | Unidades 2015 :: 464.758 :: Unidades 2024 :: 1.470.640 :: más unidades",
+   "evidencia": [
+    " unidades por COP 674.755 millones en 2015 a 1.470.640 unidades por 4,3 Billones en 2024. ¿Esto mue",
+    "s según reportes de Laboratorios a SISMED de 2015 a 2024\",   \"intro\": \"Según reportes a SISMED",
+    " reportes de Laboratorios a SISMED de 2015 a 2024\",   \"intro\": \"Según reportes a SISMED de lab",
+    "orios, los Biotecnológicos pasaron de vender 464.758 unidades por COP 674.755 millones en 2015 a "
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom23de2025-02a08jun25-g3.png",
+   "titular": "Keytruda lidera las presentaciones más vendidas del 4T24: $205.235.696.000",
+   "antetitulo": "BisCoM 23 de 2025 · Anticuerpos monoclonales",
+   "que_significa": "Ventas del trimestre en millones de pesos. De las 10 presentaciones más vendidas, 4 son anticuerpos monoclonales; Keytruda duplica con holgura al segundo lugar.",
+   "fuente": "Fuente: Gráfico N°3, 10 presentaciones más vendidas, reportes a SISMED 4T24 · BisCoM 23 de 2025",
+   "spec": "barras | Keytruda 100 mg :: $205.235 millones || Forxiga 10 mg :: $74.305 millones || Opdivo 100 mg :: $68.108 millones || Jardiance 25 mg :: $65.831 millones || Dupixent 300 mg :: $52.562 millones || Erleada :: $49.456 millones",
+   "evidencia": [
+    "propia de cada tabla: (a) que la suma de las 10 vigencias anuales cuadre con la fila Total10",
+    "4\"],         [\"1\", \"20085509-02\", \"KEYTRUDA® 100 MG\", \"PEMBROLIZUMAB\", \"8.956\", \"205.235.696.",
+    "idades a 22.916.000 pesos cada una y facturó 205.235 millones — tres veces más dinero con mil tre",
+    "EYTRUDA® 100 MG\", \"PEMBROLIZUMAB\", \"8.956\", \"205.235.696.000\", \"22.916.000\"],         [\"2\", \"20067183-02\"",
+    "eportes de Laboratorios a SISMED de 2015 a 2024\",   \"intro\": \"Según reportes a SISMED de lab",
+    "{   \"edicion\": \"BisCoM23de2025_02a08jun25\",   \"titulo_edicion\": \"Serie \\\"Ve",
+    "0\"],         [\"6\", \"20152069-07\", \"DUPIXENT® 300MG\", \"DUPILUMAB\", \"9.981\", \"52.562.481.977\", ",
+    "portes de Laboratorios a SISMED de 2015 a 2024\",   \"intro\": \"Según reportes a SISMED de lab",
+    "DA ® TABLETAS REC\", \"APALUTAMIDA\", \"6.490\", \"49.456.477.720\", \"7.620.413\"],         [\"8\", \"20060",
+    "\", \"DUPIXENT® 300MG\", \"DUPILUMAB\", \"9.981\", \"52.562.481.977\", \"5.266.254\"],         [\"7\", \"20137",
+    "IANCE® 25 MG\", \"EMPAGLIFLOZINA\", \"523.557\", \"65.831.999.204\", \"125.740\"],         [\"6\", \"2015206",
+    "OPDIVO® 100MG/10ML\", \"NIVOLUMAB\", \"11.401\", \"68.108.319.890\", \"5.973.890\"],         [\"5\", \"20061",
+    "0 MG COMPRIM\", \"DAPAGLIFLOZINA\", \"594.410\", \"74.305.805.252\", \"125.008\"],         [\"3\", \"1999386"
+   ],
+   "operacion": "valores en millones truncados (últimos 6 dígitos); 'duplica' se verifica: 205.235.696.000 / 74.305.805.252 = 2,76 (python)"
+  },
+  {
+   "archivo": "img/graf/biscom23de2025-02a08jun25-g4.png",
+   "titular": "Nivolumab (Opdivo) pasó de $29.624 millones en 2017 a $304.294 millones en 2024",
+   "antetitulo": "BisCoM 23 de 2025 · Anticuerpos monoclonales",
+   "que_significa": "Otro anticuerpo monoclonal oncológico cuyas ventas reportadas se multiplicaron entre 2017 y 2024.",
+   "fuente": "Fuente: Gráfico 5, ventas de Nivolumab (Opdivo) reportadas a SISMED · BisCoM 23 de 2025",
+   "spec": "contra | Ventas 2017 :: $29.624 millones :: Ventas 2024 :: $304.294 millones :: ventas en alza",
+   "evidencia": [
+    "6\", \"531.189\", \"830.135.178.592\"],         [\"2017\", \"557.979\", \"956.815.396.835\"],         [\"2",
+    " reportes de Laboratorios a SISMED de 2015 a 2024\",   \"intro\": \"Según reportes a SISMED de lab",
+    "00 mg y 40 mg de BMS) De 5.721 unidades por $29.624 millones en 2015 a 72.711 unidades por $304.",
+    ".624 millones en 2015 a 72.711 unidades por $304.294 millones en 2024\",       \"nota\": \"Rótulo int"
+   ],
+   "operacion": ""
+  }
+ ]
+}

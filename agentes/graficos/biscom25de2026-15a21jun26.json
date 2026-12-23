@@ -1,0 +1,47 @@
+{
+ "edicion": "BisCoM25de2026_15a21jun26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom25de2026-15a21jun26-g1.png",
+   "titular": "La Circular 22 actualiza 528 mercados de medicamentos y suma 33 nuevos al control",
+   "antetitulo": "BisCoM 25 de 2026 · Circular 22/2026: precios máximos",
+   "que_significa": "El Gobierno revisó el techo de precio de cientos de medicamentos y amplió la lista de los regulados.",
+   "fuente": "Fuente: Introducción de la edición (Circular 022 de 2026, CNPMyDM)",
+   "spec": "cifra | 528 :: mercados de medicamentos actualizados; además entran 33 mercados nuevos al control directo de precios",
+   "evidencia": [
+    "528 mercados relevantes actualizados",
+    "33 mercados relevantes y 4 submercados que entran por primera vez al control directo"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom25de2026-15a21jun26-g2.png",
+   "titular": "33 mercados entran al control directo y 22 se modifican, según la Circular 22",
+   "antetitulo": "BisCoM 25 de 2026 · Circular 22/2026: precios máximos",
+   "que_significa": "Una parte de los mercados se regula por primera vez y otra parte cambia sus reglas de precio.",
+   "fuente": "Fuente: Introducción y Diapositiva 02 (tablero de impacto regulatorio)",
+   "spec": "contra | Entran por primera vez (Art. 1) :: 33 :: Modificados (Art. 2) :: 22 :: Mercados nuevos frente a mercados ajustados",
+   "evidencia": [
+    "33 mercados relevantes y 4 submercados que entran por primera vez al control directo",
+    "22 mercados y 10 submercados modificados por eficiencia o por referenciación internacional",
+    "Nuevos Mercados Relevantes Incorporados (Art. 1)",
+    "Mercados Relevantes Modificados (Art. 2)"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom25de2026-15a21jun26-g3.png",
+   "titular": "El precio máximo aplica un margen de +9,6% y un ajuste cambiario de -7,43%",
+   "antetitulo": "BisCoM 25 de 2026 · Circular 22/2026: precios máximos",
+   "que_significa": "Un ajuste sube el techo de precio y el otro lo baja; la Circular reduce en promedio 7,43% los precios máximos.",
+   "fuente": "Fuente: Infografía y Diapositiva 04 (motor de cálculo del PMV)",
+   "spec": "contra | Margen de ajuste :: +9,6% :: Ajuste por tasa de cambio :: -7,43% :: Dos ajustes en sentido contrario",
+   "evidencia": [
+    "un margen de ajuste de +9,6%",
+    "un ajuste por tasa de cambio de -7,43%",
+    "Reduce en promedio 7,43% los precios máximos de venta"
+   ],
+   "operacion": ""
+  }
+ ]
+}

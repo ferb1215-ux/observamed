@@ -1,0 +1,35 @@
+{
+ "id": "analisis-agonistas-glp1-2026",
+ "fecha": "2026-10-28",
+ "fecha_texto": "28 de octubre de 2026",
+ "titulo": "Alerta epidemiológica: el uso indebido de los agonistas GLP-1 en Colombia",
+ "resumen": "De la revolución metabólica a la crisis de salud pública: ventas en SISMED, prescripciones en MiPres y los riesgos del uso estético sin supervisión.",
+ "parrafos": [
+  "Presentación de la Fundación basada en el documento de Salud y Fármacos (27 de febrero de 2026), la alerta epidemiológica de la OPS/OMS y los reportes del Invima.",
+  "De un lado, la utilidad terapéutica: estos medicamentos entraron a la 24.ª Lista de Medicamentos Esenciales de la OMS y transformaron el manejo de la diabetes tipo 2 y la reducción del riesgo cardiovascular.",
+  "Del otro, el peligro sanitario: falsificación, abuso estético sin supervisión (fuera de indicación) y desabastecimiento para los pacientes crónicos. La brecha entre el uso clínico supervisado y el abuso estético se volvió un problema de salud pública.",
+  "La presentación incluye las ventas de liraglutida y semaglutida reportadas por los laboratorios a SISMED y las prescripciones de tirzepatida reportadas en MiPres."
+ ],
+ "imagenes": [],
+ "pdf": "AgonistasGLP1enColombiaUsoRacional_28oct26.pdf",
+ "pdf_titulo": "Presentación completa: Agonistas GLP-1 en Colombia, uso racional (PDF, 20 láminas)",
+ "enlace": "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/Diabetes2ySindromeMetabolico/AgonistasGLP1usoRacional/AgonistasGLP1enColombiaUsoRacional.html",
+ "enlace_titulo": "Informe ejecutivo interactivo en observamed.org",
+ "laminas_pdf": true,
+ "datos": [
+  "Informe especial",
+  "Alerta sanitaria"
+ ],
+ "enlaces": [
+  [
+   "Versión ampliada del 21 de noviembre de 2026: eficacia, alertas FDA y MHRA, mercado ilegal",
+   "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/Diabetes2ySindromeMetabolico/AgonistasGLP1usoRacional/AgonistasGLP1ColUsoRacionalMedInfoWeb21nov26.html"
+  ],
+  [
+   "Presentación actualizada del 21 de noviembre de 2026, versión para Medicentro (PDF)",
+   "../docs/AgonistasGLP1enColombiaUsoRacional_21nov26.pdf"
+  ]
+ ],
+ "portada": 2,
+ "portada_pie": "Lámina 2 de la presentación: utilidad terapéutica frente a peligro sanitario · Fundación Observamed STAR"
+}

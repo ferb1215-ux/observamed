@@ -1,0 +1,70 @@
+{
+ "edicion": "BisCoM24de2025_09a15jun25",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom24de2025-09a15jun25-g1.png",
+   "titular": "Antidiabéticos: de $136.726 millones en 2015 a $2.016.713 millones en 2024",
+   "antetitulo": "BisCoM 24 de 2025 · Antidiabéticos y adelgazantes",
+   "que_significa": "Las ventas de hipoglicemiantes (sin insulinas) reportadas por los laboratorios se multiplicaron entre 2015 y 2024.",
+   "fuente": "Fuente: Tabla A10B Hipoglicemiantes excluidas insulinas, ventas a SISMED 2015 a 2024 · BisCoM 24 de 2025",
+   "spec": "contra | Ventas 2015 :: $136.726 millones :: Ventas 2024 :: $2.016.713 millones :: ventas en alza",
+   "evidencia": [
+    "alores no dejan de crecer ni un solo año, de 136.726 millones a 2.016.713 millones. En 2024 el pa",
+    "crecer ni un solo año, de 136.726 millones a 2.016.713 millones. En 2024 el país recibió menos prod",
+    "tre económico según reportes de Laboratorios 2015 a 2024\",   \"intro\": \"Según reportes de los l",
+    "nómico según reportes de Laboratorios 2015 a 2024\",   \"intro\": \"Según reportes de los laborato"
+   ],
+   "operacion": "valores en millones truncando los 6 últimos dígitos de 136.726.412.948 y 2.016.713.088.159"
+  },
+  {
+   "archivo": "img/graf/biscom24de2025-09a15jun25-g2.png",
+   "titular": "En diez años, los antidiabéticos-2 vendieron más de 8,2 Billones de pesos",
+   "antetitulo": "BisCoM 24 de 2025 · Antidiabéticos y adelgazantes",
+   "que_significa": "El doctor advierte que los resultados en salud no muestran una mejoría proporcional a esa inversión.",
+   "fuente": "Fuente: Introducción y tabla A10B, ventas a SISMED 2015 a 2024 · BisCoM 24 de 2025",
+   "spec": "cifra | 8,2 Billones :: vendieron los antidiabéticos-2 en la década 2015 a 2024, según reportes de los laboratorios a SISMED",
+   "evidencia": [
+    "{   \"edicion\": \"BisCoM24de2025_09a15jun25\",   \"titulo_edicion\": \"Ser",
+    "tre económico según reportes de Laboratorios 2015 a 2024\",   \"intro\": \"Según reportes de los l",
+    "nómico según reportes de Laboratorios 2015 a 2024\",   \"intro\": \"Según reportes de los laborato",
+    "a 2024 los Antidiabéticos-2 vendieron más de 8,2 Billones. Pero los resultados en términos de"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom24de2025-09a15jun25-g3.png",
+   "titular": "Liraglutida (1,3 billones) y Empagliflozina (1,2 Billones) lideran las ventas acumuladas",
+   "antetitulo": "BisCoM 24 de 2025 · Antidiabéticos y adelgazantes",
+   "que_significa": "Ventas acumuladas, en millones de pesos corrientes, de los seis medicamentos de mayor crecimiento entre 2015 y 2024.",
+   "fuente": "Fuente: Tablas de ventas por molécula a SISMED, 2015 a 2024 · BisCoM 24 de 2025",
+   "spec": "barras | Liraglutida :: $1.374.226 millones || Empagliflozina :: $1.205.257 millones || Dapagliflozina :: $609.477 millones || Semaglutida (desde 2020) :: $599.091 millones || Empagliflozina + Metformina :: $434.537 millones || Dapagliflozina + Metformina :: $305.788 millones",
+   "evidencia": [
+    " en 2015 y a 2024 lleva ventas acumuladas de 1,2 Billones en pesos corrientes. 2. La Combinac",
+    "cumuladas por más de COP 1.374.000 millones (1,3 billones). 7. Semaglutida -solo entre los añ",
+    "0.857\"],         [\"Total10A\", \"11.662.634\", \"1.205.257.740.542\"]       ],       \"dudosas\": []     }",
+    "yor acumulado individual de toda la edición: 1.374.226 millones de pesos, más incluso que empaglifl",
+    "llones). 7. Semaglutida -solo entre los años 2020 y 2024- reportó ventas acumuladas por más de",
+    "flozina también, y con el mismo resultado de 305.788 millones acumulados. Lo que salta al leerla ",
+    "ejo y barato— y genera un segundo mercado de 434.537 millones de pesos en ocho años. Lo revelador",
+    ", multiplicando el gasto por 36 y acumulando 599.091 millones. Puesta junto a la de liraglutida s",
+    "2015 y a 2024 lleva ventas acumuladas de COP 609.477 millones en pesos corrientes. 5. La combinac"
+   ],
+   "operacion": "valores en millones truncando los 6 últimos dígitos de cada total de tabla"
+  },
+  {
+   "archivo": "img/graf/biscom24de2025-09a15jun25-g4.png",
+   "titular": "Los antidiabéticos tradicionales cayeron de $45.650 millones (2019) a $14.933 millones (2024)",
+   "antetitulo": "BisCoM 24 de 2025 · Antidiabéticos y adelgazantes",
+   "que_significa": "Mientras los nuevos antidiabéticos se disparan, los otros hipoglicemiantes (sin gliptinas, gliflozinas ni glutidas) pierden mercado.",
+   "fuente": "Fuente: Tabla A10B Hipoglicemiantes excl. insulinas, Otros, ventas a SISMED · BisCoM 24 de 2025",
+   "spec": "contra | Ventas 2019 :: $45.650 millones :: Ventas 2024 :: $14.933 millones :: redujeron drásticamente",
+   "evidencia": [
+    " en 2024, y sus valores de 32.074 millones a 14.933 millones, menos de la mitad. La curva sube h",
+    "ión fija Linagliptina + Empagliflozina entre 2019 y 2024 lleva ventas de más de COP 160.000 mi",
+    "nómico según reportes de Laboratorios 2015 a 2024\",   \"intro\": \"Según reportes de los laborato",
+    "55.075.595\"],         [\"2019\", \"2.350.973\", \"45.650.499.921\"],         [\"2020\", \"3.556.313\", \"41"
+   ],
+   "operacion": "valores en millones truncando los 6 últimos dígitos de 45.650.499.921 y 14.933.103.603"
+  }
+ ]
+}

@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observatorio Técnico-Académico: Balance 100 Días MinSalud | Fundación Observamed STAR</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#080d17',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados mínimos para scrollbars, transiciones de pestañas y mapa conceptual */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .node-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .node-card:hover {
+            transform: translateY(-3px);
+        }
+        .node-card.selected {
+            ring: 3px;
+            box-shadow: 0 10px 25px -5px rgba(14, 116, 144, 0.25);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 310px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cyan-700 selection:text-white">
+
+    <!-- Barra Superior Institucional / Advertencia Metodológica -->
+    <div class="bg-slate-950 text-slate-300 text-xs border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-mono font-semibold text-[11px]">
+                    OBSERVAMED STAR • EDICIÓN TÉCNICA
+                </span>
+                <span class="text-slate-400 hidden sm:inline">|</span>
+                <span>Actualización: <strong class="text-white">19 de noviembre de 2026</strong> (Corte Día 100 de Gestión Ministerial)</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-amber-300/90 bg-amber-950/40 px-2.5 py-0.5 rounded border border-amber-800/50">
+                <i data-lucide="bot" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="text-[11px]">Nota Metodológica: Síntesis analítica asistida por IA sobre fuentes regulatorias (SISMED, ADRES, Consejo de Estado, Circulares 022 y 033/2026).</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Principal Ejecutivo -->
+    <header class="bg-gradient-to-r from-slate-900 via-slate-850 to-cyan-950 text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-2 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                            <i data-lucide="activity" class="w-3.5 h-3.5"></i> Evaluación Farmacoeconómica y Regulatoria
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">
+                            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Alerta de Suficiencia UPC y Liquidez
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                        Auditoría a los Primeros 100 Días del Ministerio de Salud: <span class="text-cyan-400">Plan de Choque, Precios y Crisis Financiera</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Análisis técnico para médicos, farmacólogos, economistas de la salud y especialistas del SGSSS sobre la ejecución operativa del <em>"Plan Milagro"</em>, control de precios (CNPMDM/VMR/SISMED), trazabilidad en Mi-Pres, cartera EPS-IPS y brecha estructural de la UPC.
+                    </p>
+                </div>
+
+                <!-- Controles Rápidos / Filtro de Enfoque Analítico -->
+                <div class="bg-slate-900/80 backdrop-blur-sm border border-slate-700/80 rounded-xl p-4 shrink-0 lg:w-80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Perfil de Lectura Técnica</span>
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-cyan-400"></i>
+                    </div>
+                    <select id="perspectiveFilter" onchange="updatePerspectiveBanner()" class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                        <option value="all">Vista Integral Multidisciplinaria</option>
+                        <option value="pharma">Enfoque Farmacológico & Regulación (CNPMDM/VMR)</option>
+                        <option value="clinical">Enfoque Clínico & Acceso Alto Costo (Mi-Pres)</option>
+                        <option value="econ">Enfoque Economía de la Salud & UPC (ADRES/EPS)</option>
+                    </select>
+                    <div id="perspectiveNote" class="text-xs text-cyan-200/90 bg-cyan-950/60 border border-cyan-800/60 rounded-lg p-2.5 leading-snug">
+                        Mostrando indicadores consolidados operativos, farmacoeconómicos y actuariales del sistema colombiano al corte del día 100.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Tarjetas de Indicadores Clave (KPIs) Interactivas -->
+        <section aria-label="Indicadores Clave de Desempeño" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- KPI 1: Plan de Choque -->
+            <div onclick="openKpiModal('kpi1')" class="cursor-pointer group bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Plan de Choque (100 Días)</p>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 font-mono">16,1 Mill.</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Unidades dispensadas en contingencia</p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-emerald-100 text-emerald-700">
+                        <i data-lucide="package-check" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="inline-flex items-center gap-1 font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                        <i data-lucide="users" class="w-3.5 h-3.5"></i> 1,6M pacientes rastreados
+                    </span>
+                    <span class="text-cyan-700 font-semibold group-hover:underline flex items-center gap-0.5">
+                        Detalle <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPI 2: Brecha Estructural UPC -->
+            <div onclick="openKpiModal('kpi2')" class="cursor-pointer group bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-rose-400 transition-all relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-rose-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Brecha Estructural UPC</p>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1 font-mono">$14,0 Bill.</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Déficit actuarial estimado COP (2026)</p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-rose-100 text-rose-700">
+                        <i data-lucide="trending-down" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="inline-flex items-center gap-1 font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded">
+                        Siniestralidad: 106,4% prom.
+                    </span>
+                    <span class="text-cyan-700 font-semibold group-hover:underline flex items-center gap-0.5">
+                        Detalle <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPI 3: Deuda EPS con IPS y Gestores -->
+            <div onclick="openKpiModal('kpi3')" class="cursor-pointer group bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-amber-400 transition-all relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-amber-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cartera EPS con IPS/Gestores</p>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 font-mono">$28,4 Bill.</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">61,2% en mora &gt; 60 días (COP)</p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-amber-100 text-amber-700">
+                        <i data-lucide="landmark" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="inline-flex items-center gap-1 font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded">
+                        $0 desembolso liquidez 90d
+                    </span>
+                    <span class="text-cyan-700 font-semibold group-hover:underline flex items-center gap-0.5">
+                        Detalle <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPI 4: Control Precios y Mi-Pres -->
+            <div onclick="openKpiModal('kpi4')" class="cursor-pointer group bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-cyan-400 transition-all relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-cyan-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Desviación VMR / Mi-Pres</p>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-cyan-800 mt-1 font-mono">+34,8%</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Sobrecosto por mg hospitalario vs. amb.</p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-cyan-100 text-cyan-800">
+                        <i data-lucide="scale" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="inline-flex items-center gap-1 font-medium text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded">
+                        Fallo C. Estado Oct/2026
+                    </span>
+                    <span class="text-cyan-700 font-semibold group-hover:underline flex items-center gap-0.5">
+                        Detalle <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Barra de Navegación por Pestañas Temáticas -->
+        <nav aria-label="Secciones de Análisis" class="bg-white rounded-xl border border-slate-200 p-1.5 shadow-sm sticky top-2 z-30">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5" role="tablist">
+                <button id="tab-btn-1" onclick="switchTab(1)" role="tab" aria-selected="true" class="tab-btn active flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm">
+                    <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+                    <span>1. Plan de Choque (100 Días)</span>
+                </button>
+                <button id="tab-btn-2" onclick="switchTab(2)" role="tab" aria-selected="false" class="tab-btn flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                    <i data-lucide="pill" class="w-4 h-4 shrink-0"></i>
+                    <span>2. Precios, VMR y Mi-Pres</span>
+                </button>
+                <button id="tab-btn-3" onclick="switchTab(3)" role="tab" aria-selected="false" class="tab-btn flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+                    <span>3. Deudas EPS y Ajuste UPC</span>
+                </button>
+                <button id="tab-btn-4" onclick="switchTab(4)" role="tab" aria-selected="false" class="tab-btn flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                    <i data-lucide="network" class="w-4 h-4 shrink-0"></i>
+                    <span>4. Regímenes y Mapa Causal</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 1: RESUMEN EJECUTIVO & PLAN DE CHOQUE (100 DÍAS)              -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-1" class="tab-panel active space-y-6">
+            
+            <!-- Banner de Tesis Central -->
+            <div class="bg-white rounded-xl border-l-4 border-cyan-600 border-t border-r border-b border-slate-200 p-5 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="stethoscope" class="w-5 h-5 text-cyan-700"></i>
+                            Diagnóstico de los Primeros 100 Días: Contención Logística vs. Parálisis Financiera
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                            El denominado <strong>"Plan de Choque"</strong> logró destrabar entregas puntuales mediante compras centralizadas (ej. antirretrovirales bajo <strong>Circular 033 de 2026</strong>) y mesas de seguimiento a 1,6 millones de usuarios; sin embargo, no resolvió las causas estructurales del desabastecimiento: la iliquidez de los gestores farmacéuticos por mora de las EPS y la ausencia de desembolsos en las líneas extraordinarias de crédito durante los primeros 90 días.
+                        </p>
+                    </div>
+                    <div class="shrink-0 flex flex-col items-end">
+                        <span class="text-xs font-mono uppercase text-slate-400">Índice de Cumplimiento Estructural</span>
+                        <div class="flex items-baseline gap-1 mt-0.5">
+                            <span class="text-3xl font-extrabold text-amber-600 font-mono">42%</span>
+                            <span class="text-xs text-slate-500">/ 100% metas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Evolución de Metas y Ejecución + Balance Cuantitativo -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Gráfico Chart.js: Avance Operativo vs Financiero 100 Días -->
+                <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Curva de Ejecución del Plan de Choque (Días 1 a 100)</h3>
+                                <p class="text-xs text-slate-500">Contraste entre dispensación contingente acumulada (%) vs. ejecución de liquidez financiera (%)</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-xs font-semibold">Corte: 19-Nov-2026</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartPlanChoque"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-cyan-600 shrink-0"></i>
+                        <span>Obsérvese la brecha crítica entre los días 1 y 90: mientras la dispensación administrativa alcanzó el 78% de la meta de contingencia, la inyección real de liquidez permaneció en 0% hasta la reglamentación tardía del día 92.</span>
+                    </div>
+                </div>
+
+                <!-- Tarjetas de Hitos Cumplidos vs Incumplidos -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Avances Operativos -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-2 mb-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                            Avances Operativos Verificados
+                        </h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">1</span>
+                                <div>
+                                    <strong class="text-slate-900">16,1 millones de unidades dispensadas:</strong> Priorización en moléculas de mantenimiento cardiovascular, diabetes y salud mental mediante acuerdos directos con operadores logísticos.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">2</span>
+                                <div>
+                                    <strong class="text-slate-900">Compra centralizada en VIH (Circular 033 de 2026):</strong> Reducción del 41% en el costo unitario de esquemas basados en Dolutegravir mediante negociación conjunta OPS/MinSalud.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">3</span>
+                                <div>
+                                    <strong class="text-slate-900">Trazabilidad a 1,6 millones de pacientes:</strong> Tablero de alertas tempranas por pendientes &gt; 48 horas en EPS intervenidas por la Supersalud.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Incumplimientos Estructurales -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-rose-800 flex items-center gap-2 mb-3">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-600"></i>
+                            Incumplimientos y Vacíos Estructurales
+                        </h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">!</span>
+                                <div>
+                                    <strong class="text-slate-900">Parálisis de líneas de liquidez (Días 1-90):</strong> Cero desembolsos efectivos de créditos blandos Findeter/Bancóldex para sanear cartera vencida con gestores farmacéuticos.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">!</span>
+                                <div>
+                                    <strong class="text-slate-900">Persistencia de desabastecimiento crítico:</strong> 48 principios activos en estado de desabastecimiento declarado (inmunoglobulinas, insulinas análogas, oncológicos pediátricos).
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">!</span>
+                                <div>
+                                    <strong class="text-slate-900">Gobernanza jurídica reactiva:</strong> Incumplimiento de órdenes de la Corte Constitucional (Auto 007 / seguimiento Sentencia T-760) sobre suficiencia de Presupuestos Máximos.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matriz Comparativa de Puntos Fuertes y Débiles por Dimensión -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold">Matriz Técnica de Puntos Fuertes y Débiles (Evaluación Observamed STAR)</h3>
+                        <p class="text-xs text-slate-300">Análisis multidimensional de la gestión ministerial en suministro farmacéutico y regulación</p>
+                    </div>
+                    <span class="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded border border-slate-700 text-cyan-300">4 Dimensiones Críticas</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                                <th class="py-3.5 px-4 w-1/5">Dimensión Evaluada</th>
+                                <th class="py-3.5 px-4 w-2/5 text-emerald-800 bg-emerald-50/60">Puntos Fuertes / Aciertos Técnicos</th>
+                                <th class="py-3.5 px-4 w-2/5 text-rose-800 bg-rose-50/60">Puntos Débiles / Fallos Estructurales</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                                    1. Regulación Económica de Precios
+                                    <span class="block text-[11px] font-normal text-slate-500 mt-1">CNPMDM • SISMED • VMR</span>
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-emerald-50/20">
+                                    Expedición de la <strong>Circular 022 de 2026</strong> incorporando 142 nuevas presentaciones comerciales de alto impacto presupuestal al régimen de control directo y actualización de precios de referencia internacional (PRI).
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-rose-50/20">
+                                    <strong>Fallo adverso del Consejo de Estado (octubre 2026)</strong> por omisión en la metodología de cobertura del control directo; persisten distorsiones graves de precio por miligramo (mg) entre canal institucional y comercial y subreporte en SISMED.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                                    2. Alto Costo y Compras Centralizadas
+                                    <span class="block text-[11px] font-normal text-slate-500 mt-1">Oncología • Huérfanas • VIH</span>
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-emerald-50/20">
+                                    Implementación exitosa de la <strong>Circular 033 de 2026</strong> para compra centralizada en VIH y Hepatitis C, garantizando stock estratégico nacional y ahorros fiscales superiores a $185.000 millones COP.
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-rose-50/20">
+                                    Severas barreras de acceso en <strong>enfermedades huérfanas y oncología sólida</strong>: la iliquidez de las EPS bloqueó la importación de biotecnológicos no cubiertos por compras centralizadas, incrementando tutelas en +29%.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                                    3. Logística, Mi-Pres y Abastecimiento
+                                    <span class="block text-[11px] font-normal text-slate-500 mt-1">Plan de Choque • INVIMA</span>
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-emerald-50/20">
+                                    Evacuación del 64% del represamiento de trámites de renovación de registros sanitarios en INVIMA y dispensación de 16,1 millones de unidades bajo el Plan de Choque con monitoreo a 1,6M de usuarios.
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-rose-50/20">
+                                    Desarticulación entre la prescripción en <strong>Mi-Pres</strong> y el direccionamiento efectivo: tiempos promedio de entrega en No-PBS superan los 18 días calendario por glosas administrativas y cupos agotados en operadores.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                                    4. Gobernanza Financiera y Jurídica
+                                    <span class="block text-[11px] font-normal text-slate-500 mt-1">UPC • ADRES • Supersalud</span>
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-emerald-50/20">
+                                    Ampliación del mecanismo de <strong>Giro Directo</strong> desde ADRES hacia IPS y gestores farmacéuticos en EPS bajo medida de intervención administrativa, mitigando parcialmente el desvío de flujos corrientes.
+                                </td>
+                                <td class="py-4 px-4 align-top text-slate-700 bg-rose-50/20">
+                                    Negación técnica de la <strong>brecha de $14 billones en la UPC</strong>, ausencia de desembolsos de liquidez en los primeros 90 días y litigiosidad creciente entre clínicas, gestores y el Estado por cartera vieja.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 2: CONTROL FARMACÉUTICO: PRECIOS (CNPMDM/VMR) Y MI-PRES       -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-2" class="tab-panel space-y-6">
+            
+            <!-- Bloque Jurídico-Regulatorio: Consejo de Estado y Circulares 022 / 033 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm border-t-4 border-t-rose-600">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono font-bold uppercase text-rose-700 bg-rose-50 px-2 py-0.5 rounded">Jurisprudencia • Oct 2026</span>
+                        <i data-lucide="gavel" class="w-5 h-5 text-rose-600"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Fallo del Consejo de Estado sobre Control Directo</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        En octubre de 2026 quedó en firme la providencia que advierte <strong>deficiencias estructurales de cobertura y oportunidad</strong> en la Comisión Nacional de Precios de Medicamentos y Dispositivos Médicos (CNPMDM). El fallo ordena corregir la exclusión injustificada de mercados relevantes monopólicos y subsanar las asimetrías de información en el reporte trimestral del <strong>SISMED</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm border-t-4 border-t-cyan-600">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono font-bold uppercase text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded">Regulación • Circular 022/2026</span>
+                        <i data-lucide="file-Spreadsheet" class="w-5 h-5 text-cyan-700"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Alcance de la Circular 022 de 2026 (Alto Costo)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Fija precios máximos de venta para <strong>moléculas oncológicas de última generación y terapias huérfanas</strong>. Aunque reduce el precio techo teórico en un 18% promedio, la falta de liquidez de las EPS y la ausencia de acuerdos de riesgo compartido (Managed Entry Agreements) han impedido que el ahorro fiscal se traduzca en entrega oportuna al paciente.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm border-t-4 border-t-emerald-600">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono font-bold uppercase text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Compra Pública • Circular 033/2026</span>
+                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Modelo Centralizado (Circular 033 de 2026)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Establece el mecanismo de adquisición centralizada y distribución directa para esquemas prioritarios en <strong>VIH/SIDA</strong>. Demuestra que la agregación de demanda nacional elimina la intermediación financiera y neutraliza la distorsión del VMR, siendo el principal acierto técnico de los primeros 100 días.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Simulador Interactivo de Distorsión de Precios por mg (VMR vs Hospitalario vs Ambulatorio) -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-mono font-semibold text-cyan-700 uppercase">Laboratorio Farmacoeconómico Interactivo</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">Análisis de Distorsión del Valor Máximo de Recobro (VMR) y Precio por Miligramo (mg)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            Seleccione una molécula trazadora para comparar el precio regulado CNPMDM, el VMR reconocido por ADRES, la facturación hospitalaria (presentación parenteral/concentrada) y la dispersión reportada en SISMED.
+                        </p>
+                    </div>
+                    <div class="shrink-0 w-full lg:w-80">
+                        <label for="moleculeSelector" class="block text-xs font-bold uppercase text-slate-500 mb-1">Molécula Trazadora (ATC):</label>
+                        <select id="moleculeSelector" onchange="updateMoleculeAnalysis()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-600">
+                            <option value="pembrolizumab">Pembrolizumab 100 mg/4mL (Oncología - L01FF02)</option>
+                            <option value="eculizumab">Eculizumab 300 mg/30mL (Huérfana - L04AA25)</option>
+                            <option value="infliximab">Infliximab 100 mg Polvo Liof. (Biológico - L04AB02)</option>
+                            <option value="dolutegravir">Dolutegravir 50 mg Tab. (Circular 033 - J05AJ03)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+                    <!-- Gráfico de Barras Comparativo de Precio por mg -->
+                    <div class="lg:col-span-7">
+                        <div class="chart-container">
+                            <canvas id="chartMoleculeVmr"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Ficha Técnica de la Molécula Seleccionada -->
+                    <div id="moleculeDetailBox" class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-4">
+                        <!-- Contenido dinámico inyectado por JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auditoría a la Plataforma Mi-Pres y Presupuestos Máximos -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-5 h-5 text-cyan-700"></i>
+                        Desempeño y Cuellos de Botella en Plataforma Mi-Pres (2026)
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">Tiempos promedio en días calendario desde la prescripción médica hasta la dispensación efectiva en tecnologías No-UPC.</p>
+                    <div class="chart-container">
+                        <canvas id="chartMipresSteps"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="alert-octagon" class="w-5 h-5 text-amber-600"></i>
+                            Hallazgos Críticos en Presupuestos Máximos y Mi-Pres
+                        </h3>
+                        <div class="mt-4 space-y-3">
+                            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase text-slate-800">1. Desfase en Reconocimiento de Presupuestos Máximos</span>
+                                    <span class="text-xs font-mono font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">-22,4% subfinanciación</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                    El techo asignado ex-ante por el Ministerio no incorpora la tasa real de ingreso de nuevas tecnologías aprobadas por INVIMA ni la inflación cambiaria (TRM) de insumos importados, generando glosas automáticas en el cierre de cuentas ADRES.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase text-slate-800">2. Silos de Información (SISMED vs. Mi-Pres vs. RIPS)</span>
+                                    <span class="text-xs font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">19,3% inconsistencia</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                    La falta de interoperabilidad en tiempo real entre el reporte de suministro de Mi-Pres y las transacciones reportadas al SISMED permite que persistan recobros con precios por encima del VMR cuando se fraccionan dosis hospitalarias.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase text-slate-800">3. Barreras Administrativas en Direccionamiento</span>
+                                    <span class="text-xs font-mono font-bold text-cyan-800 bg-cyan-100 px-2 py-0.5 rounded">18,4 días promedio</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                    Aunque el médico prescribe en línea en Mi-Pres, el direccionamiento por parte de la EPS hacia el gestor farmacéutico tarda en promedio 6,2 días, y la dispensación efectiva otros 12,2 días por suspensión de crédito comercial.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 3: CRISIS FINANCIERA: DEUDAS EPS Y AJUSTE UPC                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-3" class="tab-panel space-y-6">
+            
+            <!-- Gráficos Principales: Cartera EPS-IPS y Descomposición Brecha UPC $14B -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Evolución Cartera Vencida EPS -->
+                <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Evolución de la Cartera de EPS con IPS y Gestores (Billones COP)</h3>
+                            <p class="text-xs text-slate-500">Serie histórica 2023 - Noviembre 2026 discriminada por cartera corriente vs. cartera vencida (&gt;60 días)</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 font-mono text-xs font-bold">+31,5% mora desde 2024</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartCarteraEps"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        <strong>Impacto en cadena de suministro:</strong> De los $28,4 billones adeudados al corte de noviembre de 2026, $7,9 billones corresponden directamente a gestores farmacéuticos y operadores logísticos, forzando el cierre de puntos de dispensación y la exigencia de pago anticipado por parte de laboratorios multinacionales.
+                    </p>
+                </div>
+
+                <!-- Descomposición de la Brecha de $14 Billones de la UPC -->
+                <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Anatomía de la Brecha Estructural UPC ($14,0 Billones COP)</h3>
+                        <p class="text-xs text-slate-500 mb-3">Factores actuariales no reconocidos en el cálculo oficial de la prima pura</p>
+                        <div class="chart-container">
+                            <canvas id="chartBrechaUpc"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">• Subestimación frecuencias de uso post-pandemia:</span>
+                            <span class="font-mono font-bold text-slate-900">$4,8 Bill. (34,3%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">• Inclusiones PBS sin fondeo actuarial suficiente:</span>
+                            <span class="font-mono font-bold text-slate-900">$4,1 Bill. (29,3%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">• Inflación médica/farmacéutica vs. IPC general:</span>
+                            <span class="font-mono font-bold text-slate-900">$3,2 Bill. (22,8%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">• Transición demográfica y carga crónica/oncológica:</span>
+                            <span class="font-mono font-bold text-slate-900">$1,9 Bill. (13,6%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulador Actuarial de Ajuste de la UPC 2027 y Giro Directo -->
+            <div class="bg-slate-900 text-white rounded-xl border border-slate-800 p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-xs font-semibold">
+                            <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Simulador Actuarial Observamed STAR
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold mt-1">Proyección de Suficiencia UPC y Liquidez Hospitalaria (Vigencia 2027)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Ajuste los parámetros de incremento de la UPC y el porcentaje de Giro Directo a red prestadora/gestores para estimar el cierre o ampliación de la brecha financiera.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-center">
+                    <!-- Controles Deslizantes -->
+                    <div class="lg:col-span-5 space-y-5 bg-slate-850 p-4 rounded-xl border border-slate-800">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-300">Incremento Nominal UPC Propuesto (%):</span>
+                                <span id="upcIncrementVal" class="font-mono text-cyan-400 text-sm font-bold">9,5%</span>
+                            </div>
+                            <input type="range" id="upcIncrementSlider" min="5.0" max="18.0" step="0.5" value="9.5" oninput="runUpcSimulation()" class="w-full accent-cyan-500 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                                <span>5,0% (Solo IPC)</span>
+                                <span>12,8% (Técnico Min.)</span>
+                                <span>18,0% (Cierre Brecha)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-300">Giro Directo ADRES a IPS y Gestores (%):</span>
+                                <span id="giroDirectoVal" class="font-mono text-emerald-400 text-sm font-bold">80%</span>
+                            </div>
+                            <input type="range" id="giroDirectoSlider" min="50" max="100" step="5" value="80" oninput="runUpcSimulation()" class="w-full accent-emerald-500 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                                <span>50% (Base)</span>
+                                <span>80% (Actual Interv.)</span>
+                                <span>100% (Giro Total)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultados Simulados -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-slate-850 border border-slate-700/80 rounded-xl p-4">
+                            <span class="text-xs text-slate-400 block">Brecha Residual Estimada</span>
+                            <span id="simBrechaResidual" class="text-2xl font-extrabold font-mono text-rose-400 mt-1 block">$10,4 Bill.</span>
+                            <span id="simBrechaTag" class="inline-block mt-2 text-[11px] px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">Insuficiencia Crítica</span>
+                        </div>
+
+                        <div class="bg-slate-850 border border-slate-700/80 rounded-xl p-4">
+                            <span class="text-xs text-slate-400 block">Siniestralidad Proyectada</span>
+                            <span id="simSiniestralidad" class="text-2xl font-extrabold font-mono text-amber-400 mt-1 block">103,8%</span>
+                            <span class="inline-block mt-2 text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Equilibrio: &le; 92,0%</span>
+                        </div>
+
+                        <div class="bg-slate-850 border border-slate-700/80 rounded-xl p-4">
+                            <span class="text-xs text-slate-400 block">Flujo Directo a Gestores/IPS</span>
+                            <span id="simFlujoDirecto" class="text-2xl font-extrabold font-mono text-emerald-400 mt-1 block">$74,2 Bill.</span>
+                            <span class="inline-block mt-2 text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">Mitiga mora corriente</span>
+                        </div>
+
+                        <div id="simConclusionBox" class="sm:col-span-3 bg-slate-800/70 border border-slate-700 rounded-lg p-3.5 text-xs text-slate-300 leading-relaxed">
+                            <!-- Conclusión dinámica -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 4: COMPARATIVA DE REGÍMENES Y MAPA CONCEPTUAL INTERACTIVO     -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-4" class="tab-panel space-y-6">
+            
+            <!-- Mapa Conceptual Interactivo: Cadena Causal del Desabastecimiento y Gasto -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase text-cyan-700">Arquitectura Sistémica • Diagrama Causal Interactivo</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">Mapa Conceptual: Interdependencia Regulatoria, Financiera y Clínica en el SGSSS</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            Haga clic en cualquiera de los <strong>6 nodos estructurales</strong> del flujo sistémico para inspeccionar su diagnóstico farmacológico, jurídico y financiero al corte de los 100 días.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="filterMapNodes('all')" class="map-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-900 text-white">Todos</button>
+                        <button onclick="filterMapNodes('regulacion')" class="map-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Regulación</button>
+                        <button onclick="filterMapNodes('finanzas')" class="map-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Finanzas/UPC</button>
+                        <button onclick="filterMapNodes('clinica')" class="map-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Acceso Clínico</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+                    <!-- Red de Nodos Causales (Izquierda/Centro) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Nivel 1: Macro-Regulación y Prima -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div id="node-cnpmdm" data-category="regulacion" onclick="selectConceptNode('cnpmdm')" class="node-card selected cursor-pointer rounded-xl border-2 border-cyan-600 bg-cyan-50/50 p-4">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-cyan-100 text-cyan-800">Nodo 1 • Regulación Precios</span>
+                                    <i data-lucide="scale" class="w-4 h-4 text-cyan-700"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm">CNPMDM, VMR y SISMED</h4>
+                                <p class="text-xs text-slate-600 mt-1">Fallo Consejo de Estado (Oct/2026), Circular 022 y distorsión mg hospitalario.</p>
+                            </div>
+
+                            <div id="node-upc" data-category="finanzas" onclick="selectConceptNode('upc')" class="node-card cursor-pointer rounded-xl border border-slate-200 bg-white hover:border-rose-400 p-4">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-rose-100 text-rose-800">Nodo 2 • Prima Actuarial</span>
+                                    <i data-lucide="coins" class="w-4 h-4 text-rose-700"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm">Suficiencia UPC y Presup. Máximos</h4>
+                                <p class="text-xs text-slate-600 mt-1">Brecha de $14B COP y siniestralidad del 106,4% presionan reservas técnicas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Conector Causal -->
+                        <div class="flex items-center justify-center gap-2 text-slate-400 text-xs font-mono">
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-cyan-600"></i>
+                            <span>TRANSMISIÓN DE ASIMETRÍAS Y DÉFICIT DE FLUJO CORRIENTE</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-rose-600"></i>
+                        </div>
+
+                        <!-- Nivel 2: Intermediación y Control Prescripción -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div id="node-mipres" data-category="regulacion" onclick="selectConceptNode('mipres')" class="node-card cursor-pointer rounded-xl border border-slate-200 bg-white hover:border-cyan-400 p-4">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Nodo 3 • Trazabilidad</span>
+                                    <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-700"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm">Plataforma Mi-Pres y Auditoría</h4>
+                                <p class="text-xs text-slate-600 mt-1">Glosas en direccionamiento No-PBS y demora de 18,4 días en entrega.</p>
+                            </div>
+
+                            <div id="node-eps" data-category="finanzas" onclick="selectConceptNode('eps')" class="node-card cursor-pointer rounded-xl border border-slate-200 bg-white hover:border-amber-400 p-4">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Nodo 4 • Aseguramiento</span>
+                                    <i data-lucide="building-2" class="w-4 h-4 text-amber-700"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm">Iliquidez EPS e Intervenciones</h4>
+                                <p class="text-xs text-slate-600 mt-1">Cartera de $28,4B COP y $0 desembolso en créditos de liquidez (Días 1-90).</p>
+                            </div>
+                        </div>
+
+                        <!-- Conector Causal -->
+                        <div class="flex items-center justify-center gap-2 text-slate-400 text-xs font-mono">
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-amber-600"></i>
+                            <span>IMPACTO DIRECTO EN PRESTACIÓN Y CONTINUIDAD TERAPÉUTICA</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-emerald-600"></i>
+                        </div>
+
+                        <!-- Nivel 3: Operadores y Desenlace Clínico -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div id="node-gestores" data-category="clinica" onclick="selectConceptNode('gestores')" class="node-card cursor-pointer rounded-xl border border-slate-200 bg-white hover:border-amber-400 p-4">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-orange-800">Nodo 5 • Cadena Suministro</span>
+                                    <i data-lucide="truck" class="w-4 h-4 text-orange-700"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm">IPS y Gestores Farmacéuticos</h4>
+                                <p class="text-xs text-slate-600 mt-1">Mora de $7,9B a gestores; mitigación parcial vía Plan de Choque (16,1M unid.).</p>
+                            </div>
+
+                            <div id="node-paciente" data-category="clinica" onclick="selectConceptNode('paciente')" class="node-card cursor-pointer rounded-xl border border-slate-200 bg-white hover:border-emerald-400 p-4">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Nodo 6 • Desenlace Clínico</span>
+                                    <i data-lucide="heart-pulse" class="w-4 h-4 text-emerald-700"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm">Paciente (Alto Costo vs. Crónicos)</h4>
+                                <p class="text-xs text-slate-600 mt-1">Avance en VIH (Circ. 033) vs. interrupción terapéutica en oncología y huérfanas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Lateral de Detalle del Nodo Seleccionado -->
+                    <div id="nodeInspectorPanel" class="lg:col-span-5 bg-slate-900 text-white rounded-xl p-5 flex flex-col justify-between border border-slate-800 shadow-inner">
+                        <!-- Contenido inyectado dinámicamente por JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla Comparativa de Regímenes del Sistema de Salud Colombiano -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-4 bg-slate-850 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold">Comparativa Técnica por Regímenes del SGSSS (Corte Noviembre 2026)</h3>
+                        <p class="text-xs text-slate-300">Asimetrías en prima UPC, acceso a medicamentos de Alto Costo, operación Mi-Pres y cartera vencida</p>
+                    </div>
+                    <span class="text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800 px-2.5 py-1 rounded">Contributivo • Subsidiado • Especiales</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700">
+                                <th class="py-3.5 px-4 w-1/4">Variable Técnica / Indicador</th>
+                                <th class="py-3.5 px-4 w-1/4 text-cyan-900 bg-cyan-50/60">Régimen Contributivo</th>
+                                <th class="py-3.5 px-4 w-1/4 text-emerald-900 bg-emerald-50/60">Régimen Subsidiado</th>
+                                <th class="py-3.5 px-4 w-1/4 text-indigo-900 bg-indigo-50/60">Regímenes Especiales / Excepción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Población Afiliada (Nov 2026)</td>
+                                <td class="py-3.5 px-4 text-slate-700">24,3 millones (46,8%) — Alta concentración en EPS intervenidas.</td>
+                                <td class="py-3.5 px-4 text-slate-700">25,4 millones (48,9%) — Mayor dispersión rural y carga crónica.</td>
+                                <td class="py-3.5 px-4 text-slate-700">2,2 millones (4,3%) — Magisterio (FOMAG), FF.MM., Policía, Ecopetrol.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Suficiencia UPC y Siniestralidad</td>
+                                <td class="py-3.5 px-4 text-slate-700">Siniestralidad del <strong class="text-rose-700">107,8%</strong>; concentra el 62% de la brecha actuarial de $14B por mayor frecuencia de uso especializado.</td>
+                                <td class="py-3.5 px-4 text-slate-700">Siniestralidad del <strong class="text-amber-700">104,9%</strong>; prima UPC 12,8% inferior a la contributiva pese a igualación del PBS.</td>
+                                <td class="py-3.5 px-4 text-slate-700">Financiación por fondos propios; gasto per cápita 1,8x superior a UPC pero con crisis de transición operativa (ej. FOMAG).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Trazabilidad y Oportunidad Mi-Pres</td>
+                                <td class="py-3.5 px-4 text-slate-700">68% del volumen nacional de prescripciones Mi-Pres; tiempo medio de entrega: <strong>16,5 días</strong>.</td>
+                                <td class="py-3.5 px-4 text-slate-700">32% del volumen Mi-Pres; barreras críticas en entes territoriales y red pública: <strong>21,4 días</strong> promedio.</td>
+                                <td class="py-3.5 px-4 text-slate-700">No operan bajo Mi-Pres ADRES; utilizan vademécums propios y contratación directa con gestores regionales.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Acceso a Alto Costo (Oncología / Huérfanas)</td>
+                                <td class="py-3.5 px-4 text-slate-700">Alta judicialización (tutelas +31%) por suspensión de cupos de crédito con operadores de biotecnológicos.</td>
+                                <td class="py-3.5 px-4 text-slate-700">Subdiagnóstico persistente en huérfanas; beneficiado por compra centralizada de VIH (Circular 033/2026).</td>
+                                <td class="py-3.5 px-4 text-slate-700">Acceso protegido en centros de referencia propios, pero expuesto a sobrecostos por compras fragmentadas fuera de VMR.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Mecanismo de Giro y Cartera Vencida</td>
+                                <td class="py-3.5 px-4 text-slate-700">Giro directo obligatorio en EPS intervenidas (80%); cartera vencida acumulada de <strong>$17,1 billones COP</strong>.</td>
+                                <td class="py-3.5 px-4 text-slate-700">Giro directo histórico (&gt;85%), pero con cartera acumulada de <strong>$11,3 billones COP</strong> por glosas y liquidaciones previas.</td>
+                                <td class="py-3.5 px-4 text-slate-700">Pago directo por fiducias/fondos; retrasos críticos en auditoría de cuentas médicas de alta complejidad (&gt;120 días).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Institucional -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-white font-bold text-base">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-cyan-400"></i>
+                        <span>Fundación Observamed STAR — Observatorio del Medicamento y Sistema de Salud</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1 max-w-2xl">
+                        Documento técnico-académico de análisis de políticas farmacéuticas, economía de la salud y derecho sanitario. Fuentes: Reportes SISMED, Circulares CNPMDM / MinSalud (022 y 033 de 2026), Jurisprudencia Consejo de Estado (Octubre 2026), Boletines ADRES y seguimiento al Plan de Choque.
+                    </p>
+                </div>
+                <div class="text-xs font-mono text-slate-400 bg-slate-950 px-3.5 py-2.5 rounded-lg border border-slate-800">
+                    <div>Fecha de corte: <span class="text-cyan-400 font-semibold">19/11/2026</span></div>
+                    <div class="mt-0.5 text-[11px] text-amber-400/90">Elaborado con asistencia de IA • Uso académico</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detalle KPI (Reemplaza cualquier alert) -->
+    <div id="kpiModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeKpiModal(event)">
+        <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h4 id="modalTitle" class="font-bold text-base">Detalle Técnico del Indicador</h4>
+                <button onclick="closeKpiModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-5 text-sm text-slate-700 space-y-3 leading-relaxed">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeKpiModal()" class="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800">
+                    Cerrar Ficha Técnica
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT (DATOS, CHART.JS, SIMULADORES Y MAPA INTERACTIVO)   -->
+    <!-- ===================================================================== -->
+    <script>
+        // Inicializar íconos Lucide al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initCharts();
+            updateMoleculeAnalysis();
+            runUpcSimulation();
+            selectConceptNode('cnpmdm');
+        });
+
+        // Variables globales para instancias de Chart.js
+        let chartPlanChoqueInstance = null;
+        let chartMoleculeVmrInstance = null;
+        let chartCarteraEpsInstance = null;
+        let chartBrechaUpcInstance = null;
+        let chartMipresStepsInstance = null;
+
+        // 1. Navegación por Pestañas y Redimensionamiento de Gráficos
+        function switchTab(tabIndex) {
+            // Actualizar botones
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                if (idx + 1 === tabIndex) {
+                    btn.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
+                    btn.setAttribute('aria-selected', 'true');
+                } else {
+                    btn.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
+                    btn.setAttribute('aria-selected', 'false');
+                }
+            });
+
+            // Mostrar panel correspondiente
+            document.querySelectorAll('.tab-panel').forEach((panel, idx) => {
+                if (idx + 1 === tabIndex) {
+                    panel.classList.add('active');
+                } else {
+                    panel.classList.remove('active');
+                }
+            });
+
+            // Forzar resize en Chart.js para evitar colapso de canvas ocultos
+            setTimeout(() => {
+                if (chartPlanChoqueInstance) chartPlanChoqueInstance.resize();
+                if (chartMoleculeVmrInstance) chartMoleculeVmrInstance.resize();
+                if (chartCarteraEpsInstance) chartCarteraEpsInstance.resize();
+                if (chartBrechaUpcInstance) chartBrechaUpcInstance.resize();
+                if (chartMipresStepsInstance) chartMipresStepsInstance.resize();
+            }, 50);
+        }
+
+        // 2. Filtro de Perfil de Lectura en Header
+        function updatePerspectiveBanner() {
+            const val = document.getElementById('perspectiveFilter').value;
+            const note = document.getElementById('perspectiveNote');
+            const messages = {
+                all: 'Mostrando indicadores consolidados operativos, farmacoeconómicos y actuariales del sistema colombiano al corte del día 100.',
+                pharma: 'Enfoque Farmacológico: Priorice la Pestaña 2 para analizar distorsiones de VMR por mg, SISMED, fallo del Consejo de Estado y Circulares 022/033.',
+                clinical: 'Enfoque Clínico: Priorice las Pestañas 1 y 4 para evaluar barreras en Alto Costo (Oncología/Huérfanas), tiempos Mi-Pres (18,4d) y compra centralizada VIH.',
+                econ: 'Enfoque Economía de la Salud: Priorice la Pestaña 3 para auditar la brecha de $14B de la UPC, cartera vencida de $28,4B y simular el ajuste 2027.'
+            };
+            note.textContent = messages[val];
+        }
+
+        // 3. Modales de Detalle de KPIs
+        const kpiDetails = {
+            kpi1: {
+                title: 'KPI 1: Balance Operativo del Plan de Choque (16,1 Millones de Unidades)',
+                html: `
+                    <p><strong>Logro Operativo:</strong> Durante los primeros 100 días se registró la dispensación contingente de <strong>16,1 millones de unidades farmacéuticas</strong> priorizadas y el seguimiento nominal a <strong>1,6 millones de pacientes</strong> con patologías crónicas y de alto costo.</p>
+                    <p><strong>Limitación Estructural:</strong> Esta cifra representa aproximadamente el 14% de la demanda trimestral crítica en EPS intervenidas. Al no acompañarse de saneamiento de cartera vieja, los gestores farmacéuticos operan bajo cupos estrictos de despacho diario, manteniendo 48 principios activos en desabastecimiento.</p>
+                `
+            },
+            kpi2: {
+                title: 'KPI 2: Brecha Estructural de la UPC ($14,0 Billones COP)',
+                html: `
+                    <p><strong>Cálculo Actuarial:</strong> Centros de pensamiento económico, gremios hospitalarios y el análisis técnico de <em>Observamed STAR</em> estiman un desfinanciamiento acumulado de <strong>$14,0 billones COP</strong> en la Unidad de Pago por Capitación (UPC).</p>
+                    <p><strong>Causas Principales:</strong> Siniestralidad médica promedio del <strong>106,4%</strong> (gasto en salud superior al ingreso por prima), inclusión de tecnologías al PBS sin suficiencia de nota técnica, envejecimiento poblacional y subestimación de frecuencias de uso post-pandemia.</p>
+                `
+            },
+            kpi3: {
+                title: 'KPI 3: Cartera Vencida de EPS con IPS y Gestores ($28,4 Billones COP)',
+                html: `
+                    <p><strong>Asfixia de Liquidez:</strong> La deuda total de las EPS activas e intervenidas con hospitales, clínicas y operadores logísticos asciende a <strong>$28,4 billones COP</strong>, con un 61,2% en mora superior a 60 días.</p>
+                    <p><strong>Incumplimiento en Líneas de Liquidez:</strong> Pese al anuncio ministerial de líneas de crédito blando (Findeter/Bancóldex) dentro del Plan de Choque, durante los <strong>primeros 90 días los desembolsos efectivos fueron de $0 COP</strong> por trabas en garantías fiduciarias.</p>
+                `
+            },
+            kpi4: {
+                title: 'KPI 4: Distorsión VMR y Fallo del Consejo de Estado (+34,8%)',
+                html: `
+                    <p><strong>Asimetría Precio por Miligramo (mg):</strong> En presentaciones hospitalarias parenterales y concentradas, el precio facturado bajo el esquema de Valor Máximo de Recobro (VMR) supera en promedio un <strong>34,8%</strong> el precio equivalente por mg del canal ambulatorio regulado.</p>
+                    <p><strong>Fallo Consejo de Estado (Octubre 2026):</strong> Dejó en firme la orden al Ministerio y a la CNPMDM para corregir las fallas de cobertura del control directo y depurar las asimetrías de reporte en SISMED.</p>
+                `
+            }
+        };
+
+        function openKpiModal(kpiId) {
+            const data = kpiDetails[kpiId];
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').innerHTML = data.html;
+            document.getElementById('kpiModal').classList.remove('hidden');
+        }
+
+        function closeKpiModal() {
+            document.getElementById('kpiModal').classList.add('hidden');
+        }
+
+        // 4. Inicialización de Gráficos en Chart.js
+        function initCharts() {
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#475569';
+
+            // Gráfico 1: Curva de Ejecución del Plan de Choque (100 Días)
+            const ctx1 = document.getElementById('chartPlanChoque').getContext('2d');
+            chartPlanChoqueInstance = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Día 1', 'Día 15', 'Día 30', 'Día 45', 'Día 60', 'Día 75', 'Día 90', 'Día 100'],
+                    datasets: [
+                        {
+                            label: 'Dispensación Contingente Acumulada (% Meta)',
+                            data: [4, 18, 34, 49, 61, 70, 75, 78],
+                            borderColor: '#059669',
+                            backgroundColor: 'rgba(5, 150, 105, 0.12)',
+                            borderWidth: 3,
+                            tension: 0.35,
+                            fill: true,
+                            pointRadius: 4
+                        },
+                        {
+                            label: 'Ejecución Líneas de Liquidez a Gestores/IPS (%)',
+                            data: [0, 0, 0, 0, 0, 0, 0, 12],
+                            borderColor: '#e11d48',
+                            backgroundColor: 'rgba(225, 29, 72, 0.1)',
+                            borderWidth: 3,
+                            borderDash: [6, 4],
+                            tension: 0.1,
+                            fill: false,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#e11d48'
+                        },
+                        {
+                            label: 'Regulación Precios / Compras Centralizadas (%)',
+                            data: [5, 12, 25, 40, 52, 60, 68, 72],
+                            borderColor: '#0284c7',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: false,
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { callback: val => val + '%' },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Gráfico 2: Distorsión de Precios por mg (Se actualiza dinámicamente)
+            const ctx2 = document.getElementById('chartMoleculeVmr').getContext('2d');
+            chartMoleculeVmrInstance = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Precio Ref. Int. (PRI)', 'Techo CNPMDM / Circ. 022', 'VMR Reconocido ADRES', 'Facturación Hosp. (mg eq.)'],
+                    datasets: [{
+                        label: 'Costo por mg (Miles COP)',
+                        data: [0, 0, 0, 0],
+                        backgroundColor: ['#0f172a', '#0284c7', '#d97706', '#e11d48'],
+                        borderRadius: 6,
+                        barThickness: 42
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` $${ctx.parsed.y.toLocaleString('es-CO')} COP / mg`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { callback: val => '$' + val.toLocaleString('es-CO') },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Gráfico 3: Tiempos Mi-Pres
+            const ctx3 = document.getElementById('chartMipresSteps').getContext('2d');
+            chartMipresStepsInstance = new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: ['Prescripción -> Junta Médica', 'Junta -> Direccionamiento EPS', 'Direccionamiento -> Entrega Gestor', 'Auditoría y Radicación ADRES'],
+                    datasets: [
+                        {
+                            label: 'Estándar Normativo (Días)',
+                            data: [2, 3, 2, 15],
+                            backgroundColor: '#94a3b8',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Tiempo Real Observado Nov 2026 (Días)',
+                            data: [3.1, 6.2, 9.1, 38.5],
+                            backgroundColor: '#0e7490',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Días Calendario', font: { size: 11 } },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Gráfico 4: Evolución Cartera EPS-IPS
+            const ctx4 = document.getElementById('chartCarteraEps').getContext('2d');
+            chartCarteraEpsInstance = new Chart(ctx4, {
+                type: 'bar',
+                data: {
+                    labels: ['Dic 2023', 'Jun 2024', 'Dic 2024', 'Dic 2025', 'Nov 2026 (100d)'],
+                    datasets: [
+                        {
+                            label: 'Cartera Corriente (< 60 días)',
+                            data: [7.8, 8.5, 9.2, 10.4, 11.0],
+                            backgroundColor: '#0284c7',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Cartera Vencida (> 60 días) - Riesgo Crítico',
+                            data: [9.4, 11.6, 13.8, 15.9, 17.4],
+                            backgroundColor: '#e11d48',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.dataset.label}: $${ctx.parsed.y} Billones COP`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            ticks: { callback: val => '$' + val + 'B' },
+                            grid: { color: '#f1f5f9' }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico 5: Dona Brecha UPC $14B
+            const ctx5 = document.getElementById('chartBrechaUpc').getContext('2d');
+            chartBrechaUpcInstance = new Chart(ctx5, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Frecuencias de Uso ($4,8B)',
+                        'Inclusiones PBS sin Fondeo ($4,1B)',
+                        'Inflación Médica/Pharma ($3,2B)',
+                        'Envejecimiento y Crónicos ($1,9B)'
+                    ],
+                    datasets: [{
+                        data: [4.8, 4.1, 3.2, 1.9],
+                        backgroundColor: ['#0f172a', '#e11d48', '#d97706', '#0284c7'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10.5 } } }
+                    }
+                }
+            });
+        }
+
+        // 5. Lógica del Laboratorio Farmacoeconómico (Moléculas VMR / mg)
+        const moleculesData = {
+            pembrolizumab: {
+                name: 'Pembrolizumab 100 mg/4mL (Inmunoterapia Oncológica)',
+                regulation: 'Circular 022 de 2026 (Control Directo)',
+                pricesPerMg: [88500, 96200, 114800, 134500], // COP por mg
+                distortionPct: '+39,8%',
+                analysis: 'Aunque la Circular 022 fijó un techo de $96.200/mg, el fraccionamiento en centrales de mezclas hospitalarias y el recobro vía VMR en indicaciones No-PBS generan una facturación efectiva de $134.500/mg (+39,8% sobre el precio regulado).',
+                sismedNote: 'Dispersión de precios del 44% entre el canal institucional y el comercial en reportes SISMED Q3-2026.'
+            },
+            eculizumab: {
+                name: 'Eculizumab 300 mg/30mL (Enfermedades Huérfanas - HPN/SHUa)',
+                regulation: 'Circular 022 de 2026 + Seguimiento Mi-Pres',
+                pricesPerMg: [54200, 58900, 68400, 76100],
+                distortionPct: '+29,2%',
+                analysis: 'Molécula monopólica de altísimo impacto fiscal. La iliquidez de las EPS ha provocado interrupciones de esquemas quincenales; cuando se adquiere por urgencia vital hospitalaria, el costo por mg supera en 29,2% el techo regulatorio.',
+                sismedNote: 'Subreporte del 18% de transacciones de operadores logísticos secundarios en SISMED.'
+            },
+            infliximab: {
+                name: 'Infliximab 100 mg Polvo Liofilizado (Biológico Autoinmune)',
+                regulation: 'Control Directo CNPMDM + Competencia Biosimilares',
+                pricesPerMg: [9800, 11200, 14900, 17800],
+                distortionPct: '+58,9%',
+                analysis: 'Pese a existir múltiples biosimilares con precios alrededor de $11.200/mg, la rigidez en el VMR histórico y la prescripción por marca comercial mantienen recobros hospitalarios cercanos a $17.800/mg (+58,9% de ineficiencia).',
+                sismedNote: 'Fallo del Consejo de Estado (Oct/2026) cuestionó la lentitud en la actualización de precios de referencia en mercados con biosimilares.'
+            },
+            dolutegravir: {
+                name: 'Dolutegravir 50 mg Tabletas (Antirretroviral VIH)',
+                regulation: 'Compra Centralizada Circular 033 de 2026',
+                pricesPerMg: [110, 115, 115, 118],
+                distortionPct: '+2,6% (Controlado)',
+                analysis: 'Caso de éxito de los primeros 100 días: la compra centralizada bajo la Circular 033 de 2026 alineó el precio de adquisición con el precio internacional (PRI) y eliminó prácticamente la distorsión del VMR (+2,6%).',
+                sismedNote: 'Trazabilidad del 99,2% en stock nacional sin intermediación financiera.'
+            }
+        };
+
+        function updateMoleculeAnalysis() {
+            const key = document.getElementById('moleculeSelector').value;
+            const mol = moleculesData[key];
+
+            // Actualizar gráfico
+            if (chartMoleculeVmrInstance) {
+                chartMoleculeVmrInstance.data.datasets[0].data = mol.pricesPerMg;
+                chartMoleculeVmrInstance.update();
+            }
+
+            // Actualizar caja de detalles
+            const badgeColor = key === 'dolutegravir'
+                ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                : 'bg-rose-100 text-rose-800 border-rose-200';
+
+            document.getElementById('moleculeDetailBox').innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <h4 class="font-bold text-slate-900 text-sm leading-snug">${mol.name}</h4>
+                        <span class="shrink-0 text-xs font-mono font-bold px-2 py-0.5 rounded border ${badgeColor}">
+                            Distorsión: ${mol.distortionPct}
+                        </span>
+                    </div>
+                    <div class="text-xs font-medium text-cyan-800 bg-cyan-50 border border-cyan-200 px-2.5 py-1.5 rounded">
+                        <strong>Marco Regulatorio:</strong> ${mol.regulation}
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        <strong>Hallazgo Farmacoeconómico:</strong> ${mol.analysis}
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-200 text-[11px] text-slate-600 flex items-start gap-1.5">
+                    <i data-lucide="database" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                    <span><strong>Auditoría SISMED:</strong> ${mol.sismedNote}</span>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // 6. Simulador Actuarial de Ajuste UPC y Giro Directo
+        function runUpcSimulation() {
+            const upcInc = parseFloat(document.getElementById('upcIncrementSlider').value);
+            const giroPct = parseInt(document.getElementById('giroDirectoSlider').value, 10);
+
+            document.getElementById('upcIncrementVal').textContent = upcInc.toFixed(1).replace('.', ',') + '%';
+            document.getElementById('giroDirectoVal').textContent = giroPct + '%';
+
+            // Cálculo modelado sobre base UPC $86B COP y brecha acumulada $14B COP
+            // Cada 1% por encima de inflación base (6.2%) cierra aprox $0.86B de brecha
+            const realGainPct = upcInc - 6.2;
+            let brechaResidual = Math.max(0, 14.0 - (realGainPct * 1.12));
+            let siniestralidad = Math.max(91.5, 106.4 - (realGainPct * 0.85));
+            let upcTotal2027 = 86.0 * (1 + upcInc / 100);
+            let flujoDirecto = upcTotal2027 * (giroPct / 100);
+
+            document.getElementById('simBrechaResidual').textContent = '$' + brechaResidual.toFixed(1).replace('.', ',') + ' Bill.';
+            document.getElementById('simSiniestralidad').textContent = siniestralidad.toFixed(1).replace('.', ',') + '%';
+            document.getElementById('simFlujoDirecto').textContent = '$' + flujoDirecto.toFixed(1).replace('.', ',') + ' Bill.';
+
+            const tag = document.getElementById('simBrechaTag');
+            const conclusion = document.getElementById('simConclusionBox');
+
+            if (brechaResidual > 8.0) {
+                tag.textContent = 'Insuficiencia Crítica';
+                tag.className = 'inline-block mt-2 text-[11px] px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800';
+                conclusion.innerHTML = `<strong class="text-rose-400">Escenario de Riesgo Sistémico:</strong> Con un ajuste del ${upcInc.toFixed(1)}%, persiste una brecha actuarial de $${brechaResidual.toFixed(1)}B COP y una siniestralidad superior al 100%. Aunque el giro directo del ${giroPct}% irriga $${flujoDirecto.toFixed(1)}B a la red, no alcanza a cubrir la cartera vencida de $28,4B ni frena el desabastecimiento.`;
+            } else if (brechaResidual > 2.5) {
+                tag.textContent = 'Ajuste Parcial / Tensión';
+                tag.className = 'inline-block mt-2 text-[11px] px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800';
+                conclusion.innerHTML = `<strong class="text-amber-400">Escenario de Contención Parcial:</strong> El ajuste del ${upcInc.toFixed(1)}% reduce la brecha estructural a $${brechaResidual.toFixed(1)}B COP. Combinado con un giro directo del ${giroPct}%, estabiliza el pago corriente a gestores farmacéuticos, pero requiere líneas de crédito blando efectivas para sanear la mora histórica.`;
+            } else {
+                tag.textContent = 'Equilibrio Actuarial';
+                tag.className = 'inline-block mt-2 text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800';
+                conclusion.innerHTML = `<strong class="text-emerald-400">Escenario de Suficiencia Técnica:</strong> Un ajuste del ${upcInc.toFixed(1)}% cierra prácticamente la brecha actuarial de la UPC (siniestralidad ${siniestralidad.toFixed(1)}%) y, junto con el giro directo del ${giroPct}%, restablece el crédito comercial entre laboratorios, gestores farmacéuticos e IPS.`;
+            }
+        }
+
+        // 7. Mapa Conceptual Interactivo (Selección y Filtrado de Nodos)
+        const conceptNodesData = {
+            cnpmdm: {
+                badge: 'NODO 1 • REGULACIÓN DE PRECIOS',
+                title: 'CNPMDM, VMR y Asimetrías del SISMED',
+                status: 'Alerta Jurídica (Fallo Consejo de Estado Oct/2026)',
+                statusColor: 'text-rose-400',
+                summary: 'La regulación directa de precios controla el techo de venta comercial/institucional, pero presenta fugas críticas en el ámbito hospitalario y en moléculas nuevas.',
+                bullets: [
+                    '<strong>Fallo Consejo de Estado (Oct 2026):</strong> Ordena corregir las deficiencias de cobertura del control directo y mejorar la calidad del dato en SISMED.',
+                    '<strong>Distorsión VMR por mg:</strong> Diferencias de hasta +58% en el costo por miligramo al facturar presentaciones parenterales concentradas frente a ambulatorias.',
+                    '<strong>Circular 022 vs. 033 de 2026:</strong> Mientras la Circ. 022 reguló precios de oncológicos/huérfanas sin resolver la liquidez, la Circ. 033 demostró éxito mediante compra centralizada en VIH.'
+                ]
+            },
+            upc: {
+                badge: 'NODO 2 • SUFICIENCIA FINANCIERA Y ACTUARIAL',
+                title: 'Brecha de la UPC ($14B COP) y Presupuestos Máximos',
+                status: 'Déficit Estructural No Reconocido',
+                statusColor: 'text-rose-400',
+                summary: 'La prima per cápita reconocida a las EPS es insuficiente para cubrir el plan de beneficios ampliado y la transición epidemiológica.',
+                bullets: [
+                    '<strong>Siniestralidad del 106,4%:</strong> Por cada $100 recibidos por UPC, el sistema gasta $106,4 solo en prestación asistencial, sin contar gastos administrativos.',
+                    '<strong>Presupuestos Máximos (No-PBS):</strong> Subfinanciación del 22,4% frente al gasto real prescrito en Mi-Pres, generando glosas y retrasos en giros ADRES.',
+                    '<strong>Negación Técnica:</strong> Durante los primeros 100 días el Ministerio mantuvo la tesis de suficiencia de la UPC, postergando el ajuste extraordinario.'
+                ]
+            },
+            mipres: {
+                badge: 'NODO 3 • AUDITORÍA Y CONTROL DE PRESCRIPCIÓN',
+                title: 'Plataforma Mi-Pres y Barreras de Direccionamiento',
+                status: 'Cuello de Botella Operativo (18,4 días)',
+                statusColor: 'text-amber-400',
+                summary: 'Aunque Mi-Pres garantiza autonomía médica en la prescripción No-UPC, la fase de direccionamiento y entrega sufre severas fricciones administrativas.',
+                bullets: [
+                    '<strong>Tiempos de Entrega:</strong> Promedio de 18,4 días calendario entre prescripción y dispensación efectiva (21,4 días en Régimen Subsidiado).',
+                    '<strong>Desarticulación de Datos:</strong> Falta de cruce automático entre Mi-Pres, SISMED y RIPS permite inconsistencias en precios recobrados.',
+                    '<strong>Glosas Administrativas:</strong> Rechazos por códigos CUM desactualizados o falta de renovación oportuna de registros sanitarios en INVIMA.'
+                ]
+            },
+            eps: {
+                badge: 'NODO 4 • ASEGURAMIENTO E INTERVENCIONES',
+                title: 'Iliquidez de las EPS y Cartera Vencida ($28,4B COP)',
+                status: 'Incumplimiento Líneas de Liquidez (Días 1-90)',
+                statusColor: 'text-rose-400',
+                summary: 'Con más de la mitad de los afiliados en EPS intervenidas por Supersalud, la intervención administrativa no ha resuelto el déficit de caja.',
+                bullets: [
+                    '<strong>Mora Creciente:</strong> $28,4 billones adeudados a IPS y gestores (61,2% mayor a 60 días).',
+                    '<strong>Promesa Incumplida:</strong> Cero pesos ($0) desembolsados en líneas extraordinarias de liquidez durante los primeros 90 días del Plan de Choque.',
+                    '<strong>Giro Directo:</strong> Aunque mitiga el desvío de recursos corrientes (80%), es insuficiente para amortizar la deuda histórica acumulada.'
+                ]
+            },
+            gestores: {
+                badge: 'NODO 5 • CADENA DE SUMINISTRO LOGÍSTICO',
+                title: 'IPS y Gestores Farmacéuticos bajo Asfixia Financiera',
+                status: 'Contención Parcial (16,1M Unidades)',
+                statusColor: 'text-amber-400',
+                summary: 'Los operadores logísticos enfrentan una deuda de $7,9 billones por parte de las EPS, lo que restringe su capacidad de compra ante la industria farmacéutica.',
+                bullets: [
+                    '<strong>Ruptura de Crédito Comercial:</strong> Laboratorios productores exigen pago de contado a gestores en mora, frenando la importación de biotecnológicos.',
+                    '<strong>Plan de Choque:</strong> Logró dispensar 16,1 millones de unidades mediante mesas de choque, pero sin restablecer el capital de trabajo de los operadores.',
+                    '<strong>Cierre de Puntos:</strong> Reducción de ventanillas de atención ambulatoria en ciudades intermedias.'
+                ]
+            },
+            paciente: {
+                badge: 'NODO 6 • DESENLACE CLÍNICO Y DERECHO FUNDAMENTAL',
+                title: 'Impacto en el Paciente: Alto Costo vs. Crónicos',
+                status: 'Asimetría Terapéutica Crítica',
+                statusColor: 'text-emerald-400',
+                summary: 'El resultado final para el usuario depende de si su patología está cubierta por compras centralizadas o depende de la caja ordinaria de su EPS.',
+                bullets: [
+                    '<strong>Cohorte VIH (Avance):</strong> Continuidad asegurada gracias a la compra centralizada bajo Circular 033 de 2026.',
+                    '<strong>Oncología y Huérfanas (Retroceso):</strong> Interrupciones de ciclos de tratamiento por falta de suministro hospitalario y demoras en Mi-Pres.',
+                    '<strong>Judicialización:</strong> Aumento del 29% en acciones de tutela por no entrega de medicamentos durante los últimos 100 días.'
+                ]
+            }
+        };
+
+        function selectConceptNode(nodeKey) {
+            // Actualizar estilos visuales de selección
+            document.querySelectorAll('.node-card').forEach(card => {
+                card.classList.remove('selected', 'border-2', 'border-cyan-600', 'bg-cyan-50/50');
+                card.classList.add('border', 'border-slate-200', 'bg-white');
+            });
+
+            const activeCard = document.getElementById('node-' + nodeKey);
+            if (activeCard) {
+                activeCard.classList.remove('border', 'border-slate-200', 'bg-white');
+                activeCard.classList.add('selected', 'border-2', 'border-cyan-600', 'bg-cyan-50/50');
+            }
+
+            // Renderizar panel lateral
+            const data = conceptNodesData[nodeKey];
+            const bulletsHtml = data.bullets.map(b => `
+                <li class="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-1.5"></span>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('nodeInspectorPanel').innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <span class="inline-block text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">
+                            ${data.badge}
+                        </span>
+                        <h4 class="text-lg font-bold text-white mt-2 leading-snug">${data.title}</h4>
+                        <p class="text-xs font-mono font-semibold ${data.statusColor} mt-1">
+                            Estado: ${data.status}
+                        </p>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 bg-slate-850 p-3 rounded-lg border border-slate-800 leading-relaxed">
+                        ${data.summary}
+                    </p>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">Evidencia Técnico-Regulatoria:</span>
+                        <ul class="space-y-2.5">
+                            ${bulletsHtml}
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>Auditoría Observamed STAR</span>
+                    <span class="font-mono text-cyan-400">Corte Día 100</span>
+                </div>
+            `;
+        }
+
+        function filterMapNodes(category) {
+            // Actualizar botones de filtro
+            document.querySelectorAll('.map-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-slate-900', 'text-white');
+
+            // Atenuar nodos fuera de categoría
+            document.querySelectorAll('.node-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.opacity = '1';
+                } else {
+                    card.style.opacity = '0.35';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+ "id": "analisis-medicos-argentina-2026",
+ "fecha": "2026-11-22",
+ "fecha_texto": "22 de noviembre de 2026",
+ "titulo": "Encuesta Medscape 2026: realidad económica y laboral del cuerpo médico en Argentina",
+ "resumen": "Ingresos, pluriempleo, horas no pagadas y presión tributaria de cerca de 600 médicos argentinos. La Fundación sugiere al cuerpo médico colombiano elaborar un informe similar.",
+ "parrafos": [
+  "Dossier de la Fundación Observamed STAR, elaborado para ASMEDAS, a partir del reporte de Medscape del periodista Matías A. Loewy: una encuesta aplicada a cerca de 600 médicos argentinos de unas 30 especialidades, entre febrero y julio de 2026.",
+  "Los resultados: el 90 % considera insuficiente su retribución, el 60 % tiene más de un empleo para aumentar sus ingresos y el 43 % aumentó sus horas de trabajo para subsistir. En promedio atienden 64 pacientes por semana y dedican 22 horas semanales a tareas administrativas o docentes que casi nunca se pagan: solo el 16 % recibe remuneración por ellas.",
+  "La remuneración media anual fue de 28.733.669 pesos argentinos (cerca de 19.000 dólares). El 75 % considera injusta la carga tributaria y el 90 % paga por su cuenta el seguro profesional.",
+  "Sugerimos al cuerpo médico colombiano elaborar un informe similar."
+ ],
+ "imagenes": [
+  "SituacionMDsArgentina2026_MedInfoGrafia22nov26.png"
+ ],
+ "original": "https://www.med-informatica.net/ASMEDASnacional/SituacionMDsArgentina/SituacionMDsArgentina2026_MedInfoGrafia22nov26.png",
+ "portada_pie": "MedInfoGrafía · Fundación Observamed STAR. Toque la imagen para verla en tamaño original.",
+ "pdf": "SituacionMDsArgentina2026_MedInfoPresent22nov26.pdf",
+ "pdf_titulo": "MedInfoPresent: la presentación completa (PDF)",
+ "enlace": "https://www.med-informatica.net/ASMEDASnacional/SituacionMDsArgentina/SituacionMDsArgentina2026_MedInfoWeb22nov26.html",
+ "enlace_titulo": "MedInfoWeb: el dossier en med-informatica.net",
+ "enlaces": [
+  [
+   "Fuente: reporte de Medscape en español",
+   "https://espanol.medscape.com/p11/remuneraciones-dedicaci%C3%B3n-laboral-y-teleconsulta-2026a10014vv"
+  ]
+ ],
+ "laminas_pdf": true,
+ "datos": [
+  "ASMEDAS",
+  "Talento humano en salud"
+ ]
+}

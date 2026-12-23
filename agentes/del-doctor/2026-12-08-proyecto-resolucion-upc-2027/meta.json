@@ -1,0 +1,29 @@
+{
+ "id": "analisis-proyecto-resolucion-upc-2027",
+ "fecha": "2026-12-08",
+ "fecha_texto": "8 de diciembre de 2026",
+ "titulo": "Proyecto de resolución de la UPC 2027: qué financia, sus puntos fuertes y sus debilidades",
+ "resumen": "Análisis de la Fundación Observamed STAR del proyecto de resolución del Ministerio de Salud que actualiza los servicios y tecnologías financiados con la UPC desde el 1 de enero de 2027 y deroga la Resolución 2765 de 2025. En consulta pública del 7 al 16 de diciembre. BisCoM 50 de 2026, del 7 al 13 de diciembre.",
+ "parrafos": [
+  "El Ministerio de Salud y Protección Social tiene en consulta pública ciudadana, del 7 al 16 de diciembre de 2026, el proyecto de resolución «Por la cual se actualizan los servicios y tecnologías de salud financiados con recursos de la Unidad de Pago por Capitación (UPC)», con firma proyectada de la ministra Ana María Vesga Gaviria. Fue recomendado por la Sesión No. 54 de la Comisión Asesora (4 de diciembre de 2026), regiría desde el 1 de enero de 2027 y deroga la Resolución 2765 de 2025. Es una actualización específica (no integral) entre los ciclos bienales de la Ley 1438 de 2011.",
+  "El proyecto tiene 113 artículos en VII títulos y cuatro anexos: medicamentos y nutrición (1.225 ítems, con 79 subgrupos de referencia ATC), procedimientos CUPS, laboratorio clínico y programas de salud pública (57 tecnologías que el Ministerio suministra directamente: PAI, tuberculosis, lepra, malaria y Chagas).",
+  "Entre sus reglas críticas está el artículo 109: los servicios y tecnologías alternativos no listados explícitamente se financian con la UPC si su costo por evento o per cápita es igual o inferior al financiado explícitamente y cuentan con aval del INVIMA o habilitación. Por esa vía entran las preparaciones magistrales de cannabis, condicionadas al reporte exclusivo «Registro tipo 9» y a farmacovigilancia activa. Todo uso en lista UNIRS queda excluido de la financiación con UPC.",
+  "Puntos fuertes y viabilidad: enfoque en atención primaria, con acceso directo a pediatría, obstetricia y medicina familiar; flexibilidad terapéutica útil, que permite sustituciones por costo-eficiencia mediante validación directa del prestador; cobertura preferente infantil, con atenciones integrales para menores de 18 años y víctimas de violencia, y solidez metodológica técnica, respaldada en evaluaciones del IETS y la recomendación de la Comisión Asesora.",
+  "Debilidades y desafíos de implementación: carga administrativa para las IPS, obligadas a justificar y comparar costos tarifarios por cápita; barreras de oferta territorial, porque la falta de especialistas municipales limita el acceso directo estipulado; exigencia estricta de reporte, que condiciona la financiación a registros específicos como el tipo 9 para cannabis, y exclusión de usos UNIRS. La Fundación califica la viabilidad operativa para 2027 como media, condicionada a la suficiencia de la UPC, a las IPS y al Registro tipo 9.",
+  "Nota de autoría y rigor académico: esta es una propuesta analítica de la Fundación Observamed STAR elaborada con apoyo de inteligencia artificial (IA) a partir de los extractos disponibles del documento oficial. Su contenido es un insumo técnico de debate y está sujeto a revisión, contraste y verificación directa de la fuente normativa original y sus anexos completos."
+ ],
+ "imagenes": [
+  "medinfografia-proyecto-resolucion-upc-2027.jpg"
+ ],
+ "portada": 1,
+ "portada_pie": "MedInfoGrafía · Fundación Observamed STAR. Actualización de servicios y tecnologías financiados con la UPC: análisis normativo y viabilidad. Propuesta analítica desarrollada con apoyo de IA para debate técnico sectorial.",
+ "pdf": "ProyResActualizServTecnologSaludFinanciadConUPC_Pres_08dic26.pdf",
+ "pdf_titulo": "Presentación para el debate: análisis estratégico del proyecto de resolución (PDF, 15 láminas)",
+ "laminas_pdf": true,
+ "enlace": "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/MSyPS_FinanciamientoSistSalud/ProyResActualizServTecnologSaludFinanciadConUPC_MedInfoWeb08dic26.html",
+ "enlace_titulo": "Ver el análisis interactivo (MedInfoWeb) en observamed.org",
+ "datos": [
+  "BisCoM 50 de 2026",
+  "UPC 2027"
+ ]
+}

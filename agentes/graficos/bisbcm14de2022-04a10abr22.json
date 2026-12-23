@@ -1,0 +1,44 @@
+{
+ "edicion": "BisBcm14de2022_04a10abr22",
+ "graficos": [
+  {
+   "archivo": "img/graf/bisbcm14de2022-04a10abr22-g1.png",
+   "titular": "Genzyme reportó 147.455 unidades en 2021, frente a 73.961 en 2020",
+   "antetitulo": "BisBcm14de2022_04a10abr22 · Genzyme y Sismed",
+   "que_significa": "Las unidades que Genzyme reportó a Sismed en 2021 son 147.455; un año antes eran 73.961.",
+   "fuente": "Genzyme - Ventas Unidades y Valores Total Colombia 2012a2021 · BisBcm14de2022_04a10abr22",
+   "spec": "contra | 2020 :: 73.961 :: 2021 :: 147.455 :: Unidades reportadas",
+   "evidencia": [
+    "['2020', '73.961', '164.893.997.000']",
+    "['2021', '147.455', '352.478.865.783']"
+   ]
+  },
+  {
+   "archivo": "img/graf/bisbcm14de2022-04a10abr22-g2.png",
+   "titular": "Genzyme reportó 352.478.865.783 en valores en 2021; en 2020, 164.893.997.000",
+   "antetitulo": "BisBcm14de2022_04a10abr22 · Genzyme y Sismed",
+   "que_significa": "Los valores que Genzyme reportó a Sismed en 2021 son 352.478.865.783; en 2020 eran 164.893.997.000.",
+   "fuente": "Genzyme - Ventas Unidades y Valores Total Colombia 2012a2021 · BisBcm14de2022_04a10abr22",
+   "spec": "barras | 2019 :: 161.085.634.722 || 2020 :: 164.893.997.000 || 2021 :: 352.478.865.783",
+   "evidencia": [
+    "['2019', '80.351', '161.085.634.722']",
+    "['2020', '73.961', '164.893.997.000']",
+    "['2021', '147.455', '352.478.865.783']"
+   ]
+  },
+  {
+   "archivo": "img/graf/bisbcm14de2022-04a10abr22-g3.png",
+   "titular": "En 2021 Genzyme reportó 147.455 unidades, la cifra más alta de 2018 a 2021",
+   "antetitulo": "BisBcm14de2022_04a10abr22 · Genzyme y Sismed",
+   "que_significa": "De 2018 a 2021, el año con más unidades reportadas por Genzyme es 2021.",
+   "fuente": "Genzyme - Ventas Unidades y Valores Total Colombia 2012a2021 · BisBcm14de2022_04a10abr22",
+   "spec": "barras | 2018 :: 75.576 || 2019 :: 80.351 || 2020 :: 73.961 || 2021 :: 147.455",
+   "evidencia": [
+    "['2018', '75.576', '155.339.420.730']",
+    "['2019', '80.351', '161.085.634.722']",
+    "['2020', '73.961', '164.893.997.000']",
+    "['2021', '147.455', '352.478.865.783']"
+   ]
+  }
+ ]
+}

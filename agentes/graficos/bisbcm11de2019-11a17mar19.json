@@ -1,0 +1,55 @@
+{
+ "edicion": "BisBcm11de2019_11a17mar19",
+ "graficos": [
+  {
+   "archivo": "img/graf/bisbcm11de2019-11a17mar19-g1.png",
+   "titular": "El mercado farmacéutico pasó de COP 9,4 a 14,8 billones con unidades estables",
+   "antetitulo": "BisBcm11de2019_11a17mar19 · Mercado farmacéutico",
+   "que_significa": "Las ventas en pesos subieron, pero la cantidad de unidades vendidas se mantuvo estable.",
+   "fuente": "Intro y Gráfico N°1 · BisBcm11de2019_11a17mar19",
+   "spec": "contra | 2013 :: COP 9,4 billones :: 2018 :: COP 14,8 billones :: Unidades en promedio: 1.012 millones entre 2013 y 2018",
+   "evidencia": [
+    "intro: \"el mercado farmacéutico creció de COP 9,4 billones el 2013 a COP 14,8 billones el 2018, mientras en unidades “diversas” se mantuvo estable en un promedio de 1.012 millones en el mismo período (2013 a 2018)\""
+   ]
+  },
+  {
+   "archivo": "img/graf/bisbcm11de2019-11a17mar19-g2.png",
+   "titular": "Pregabalina 75 mg: el precio por unidad va de 167 a 1.248 pesos",
+   "antetitulo": "BisBcm11de2019_11a17mar19 · Precios de pregabalina",
+   "que_significa": "El mismo medicamento, en la misma concentración, tiene precios por unidad muy distintos.",
+   "fuente": "Gráfico N°4 (PPPS_UD) · BisBcm11de2019_11a17mar19",
+   "spec": "barras | Legabin (Legrand) :: 1.248 || Lyrica (Pfizer) :: 751 || Preludyo (Tecnoquímica) :: 669 || Pregalex (Andrómaco) :: 215 || Pregabalina (Ecar) :: 167",
+   "evidencia": [
+    "Gráfico N°4: LEGABIN 75 mg Cja.x 30 Cáps LEGRAND, PPPS_UD 1.248",
+    "LYRICA 75 mg Cja.x 30 Cáps PFIZER, PPPS_UD 751",
+    "PRELUDYO 75 mg Cja.x 14 Caps. TECNOQUIMICA, PPPS_UD 669",
+    "PREGALEX 75 mg Fco.x 30 Comp ANDROMACO, PPPS_UD 215",
+    "PREGABALINA 75 mg Cja.x 300 Cáps ECAR, PPPS_UD 167",
+    "demuestra: \"el precio por cápsula va de 167 a 1.248 pesos\""
+   ]
+  },
+  {
+   "archivo": "img/graf/bisbcm11de2019-11a17mar19-g3.png",
+   "titular": "En 2018 la pregabalina de 75 mg tuvo 150.529 prescripciones en MI-PRES",
+   "antetitulo": "BisBcm11de2019_11a17mar19 · Prescripciones de pregabalina",
+   "que_significa": "La presentación de 75 mg es, con distancia, la más recetada de pregabalina.",
+   "fuente": "Gráfico N°3 · BisBcm11de2019_11a17mar19",
+   "spec": "barras | 75mg/1U :: 150.529 || 150mg/1U :: 55.682 || 50mg/1U :: 19.195 || 25mg/1U :: 14.778 || 300mg/1U :: 10.598 || 100mg/5ml :: 3.101",
+   "evidencia": [
+    "Gráfico N°3, fila 2018: ['2018', '150.529', '55.682', '19.195', '14.778', '10.598', '3.101'] con columnas 75mg/1U, 150mg/1U, 50mg/1U, 25mg/1U, 300mg/1U, 100mg/5ml"
+   ]
+  },
+  {
+   "archivo": "img/graf/bisbcm11de2019-11a17mar19-g4.png",
+   "titular": "En 2018 lo importado vendió más en pesos que lo fabricado en Colombia",
+   "antetitulo": "BisBcm11de2019_11a17mar19 · Importados y nacional",
+   "que_significa": "En pesos, los medicamentos importados vendieron más que los fabricados en el país.",
+   "fuente": "Gráfico N°2 · BisBcm11de2019_11a17mar19",
+   "spec": "barras | Importado, billones COP :: 9,6 || Nacional, billones COP :: 5,2",
+   "evidencia": [
+    "Gráfico N°2 demuestra: \"9,6 billones en 2018 frente a 5,2 de lo nacional\"",
+    "Gráfico N°2, Valores (COP) 2018: NO 9.627.312.243.374; SI 5.226.432.498.677"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "edicion": "BisCoM23de2026_01a07jun26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom23de2026-01a07jun26-g1.png",
+   "titular": "Los antidiabéticos nuevos venden diecisiete veces más plata en 2025 que en 2016",
+   "antetitulo": "BisCoM 23 de 2026 · Antidiabéticos y financiamiento de la salud",
+   "que_significa": "Con ocho veces más unidades, el grupo de gliptinas, gliflozinas, glutidas y tirzepatida multiplicó su valor mucho más que su volumen.",
+   "fuente": "Fuente: Análisis N°2, ventas a SISMED de antidiabéticos y antiobesidad 2016 a 2025 · BisCoM 23 de 2026",
+   "spec": "contra | Ventas 2016 :: $132.767 millones :: Ventas 2025 :: $2.302.429 millones :: diecisiete veces más plata",
+   "evidencia": [
+    " pasó de 2.198.588 unidades diversas por COP 132.767 millones en 2016 a 18.358.804 unidades diver",
+    " 2016 a 18.358.804 unidades diversas por COP 2.302.429 millones en 2025 —ocho veces más unidades, d",
+    "nidades diversas por COP 132.767 millones en 2016 a 18.358.804 unidades diversas por COP 2.302",
+    " Melo Becerra, Ramos Forero y Silva Samudio (2025) en la Revista de Economía Institucional 27("
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom23de2026-01a07jun26-g2.png",
+   "titular": "Con la mitad de unidades, la metformina sola vale más: de $40.631 a $68.091 millones",
+   "antetitulo": "BisCoM 23 de 2026 · Antidiabéticos y financiamiento de la salud",
+   "que_significa": "La metformina, la más vieja y la más barata, retrocedió de 7.591.899 a 3.787.465 unidades, pero su valor subió.",
+   "fuente": "Fuente: Análisis N°2, tabla Metformina sola, ventas a SISMED 2016 a 2025 · BisCoM 23 de 2026",
+   "spec": "contra | Valores 2016 :: $40.631 millones :: Valores 2025 :: $68.091 millones :: la mitad de unidades",
+   "evidencia": [
+    "nidades diversas por COP 132.767 millones en 2016 a 18.358.804 unidades diversas por COP 2.302",
+    " Melo Becerra, Ramos Forero y Silva Samudio (2025) en la Revista de Economía Institucional 27(",
+    "o la mitad de unidades su valor subió de COP 40.631 millones a COP 68.091 millones. El juicio de",
+    " su valor subió de COP 40.631 millones a COP 68.091 millones. El juicio del doctor cierra la edi"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom23de2026-01a07jun26-g3.png",
+   "titular": "El aseguramiento absorbe el 80% del gasto total del sistema de salud",
+   "antetitulo": "BisCoM 23 de 2026 · Financiamiento de la salud",
+   "que_significa": "La mayor parte del dinero del sistema se va en pagar las UPC de los regímenes contributivo y subsidiado.",
+   "fuente": "Fuente: Infografía Financiamiento del Sistema de Salud en Colombia (Granger y otros, 2025) · BisCoM 23 de 2026",
+   "spec": "cifra | 80% :: del gasto total del sistema de salud se destina al aseguramiento (UPC)",
+   "evidencia": [
+    "as por COP 132.767 millones en 2016 a 18.358.804 unidades diversas por COP 2.302.429 millone"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom23de2026-01a07jun26-g4.png",
+   "titular": "El costo de la UPC de migrantes venezolanos pasó de $32,9 mil millones a $239 mil millones",
+   "antetitulo": "BisCoM 23 de 2026 · Financiamiento de la salud",
+   "que_significa": "La atención a la población migrante con permiso especial es una de las presiones recientes sobre las finanzas del sistema.",
+   "fuente": "Fuente: Infografía Financiamiento del Sistema de Salud en Colombia (Granger y otros, 2025) · BisCoM 23 de 2026",
+   "spec": "contra | UPC migrantes 2019 :: $32,9 mil millones :: UPC migrantes 2022 :: $239 mil millones :: costo en alza",
+   "evidencia": [
+    "RA — población migrante: $32,9 mil millones (2019) → $239 mil millones (2022) es un factor de ",
+    ") CIERRA — el aseguramiento UPC declarado en 2022 (Régimen Contributivo 2,1% del PIB + Régimen",
+    "ación migrante: $32,9 mil millones (2019) → $239 mil millones (2022) es un factor de 7,26; (d",
+    "es (2022); (c) CIERRA — población migrante: $32,9 mil millones (2019) → $239 mil millones (202"
+   ],
+   "operacion": ""
+  }
+ ]
+}

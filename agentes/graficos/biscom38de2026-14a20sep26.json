@@ -1,0 +1,52 @@
+{
+ "edicion": "BisCoM38de2026_14a20sep26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom38de2026-14a20sep26-g1.png",
+   "titular": "33 muestras médicas «sin valor comercial» tienen precio máximo regulado, algunos millonarios",
+   "antetitulo": "BisCoM 38 de 2026 · Listado de la CNPMyDM",
+   "que_significa": "Muestras «sin valor comercial» aparecen en el listado oficial con precio máximo de referencia, algunas de millones de pesos.",
+   "fuente": "Fuente: Tabla N°2, 33 CUMs de Muestras Médicas (PreMaxRef) · BisCoM 38 de 2026",
+   "spec": "barras | Pomalidomida (Imupamid) :: $190.589.540,00 || Taliglucerasa (Uplyso) :: $133.287.130,00 || Ustekinumab (Stelara) :: $102.023.307,00 || Trientina (Cuchel) :: $69.167.250,00 || Treprostinilo :: $60.681.396,00 || Crizotinib (Xalkori) :: $56.385.900,00",
+   "evidencia": [
+    "33 CUMs de Muestras Médicas",
+    "190.589.540,00",
+    "133.287.130,00",
+    "102.023.307,00",
+    "69.167.250,00",
+    "60.681.396,00",
+    "56.385.900,00"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom38de2026-14a20sep26-g3.png",
+   "titular": "35 registros del listado de la CNPMyDM no traen un CUM como identificador",
+   "antetitulo": "BisCoM 38 de 2026 · Listado de la CNPMyDM",
+   "que_significa": "El listado oficial incluye medicamentos de precio alto cuyo identificador no es un CUM.",
+   "fuente": "Fuente: Tabla N°3, 35 registros que NO son un CUM (PreMaxRef) · BisCoM 38 de 2026",
+   "spec": "barras | Metreleptina (Myalept) :: $251.906.964,21 || Volanesorsen (Waylivra) :: $75.259.895,85 || Vosoritida (Voxzogo) :: $69.757.871,64 || Elexacaftor-Tezacaftor (Trikafta) :: $68.416.128,85",
+   "evidencia": [
+    "35 registros del listado de la CNPMyDM cuyo identificador NO es un CUM",
+    "251.906.964,21",
+    "75.259.895,85",
+    "69.757.871,64",
+    "68.416.128,85"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom38de2026-14a20sep26-g4.png",
+   "titular": "119 precios máximos del listado superan los COP 100 millones",
+   "antetitulo": "BisCoM 38 de 2026 · Listado de la CNPMyDM",
+   "que_significa": "El listado que traduce la Circular 22 a códigos CUM incluye precios mayores de COP 100 millones.",
+   "fuente": "Fuente: Lista N°1, muestra de 119 precios · BisCoM 38 de 2026",
+   "spec": "cifra | 119 :: precios máximos de referencia y ajustados para prestadores mayores de COP 100 millones en el listado de la CNPMyDM",
+   "evidencia": [
+    "119",
+    "mayores de COP 100 millones"
+   ],
+   "operacion": ""
+  }
+ ]
+}

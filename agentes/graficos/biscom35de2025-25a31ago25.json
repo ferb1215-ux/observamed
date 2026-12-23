@@ -1,0 +1,67 @@
+{
+ "edicion": "BisCoM35de2025_25a31ago25",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom35de2025-25a31ago25-g1.png",
+   "titular": "Las ventas de Empagliflozina pasaron de $172.691.245 en 2015 a $391.112.000.857 en 2024",
+   "antetitulo": "BisCoM 35 de 2025 · Antidiabéticos y desabastecimiento",
+   "que_significa": "Entre 2015 y 2024 las ventas reportadas de este antidiabético oral pasaron de millones a cientos de miles de millones de pesos.",
+   "fuente": "Fuente: Gráfico N°1, ventas reportadas a SISMED 2015-2024 · BisCoM 35 de 2025",
+   "spec": "linea | 2015 :: $172.691.245 || 2018 :: $11.852.323.520 || 2021 :: $155.071.633.078 || 2024 :: $391.112.000.857",
+   "evidencia": [
+    "172.691.245",
+    "11.852.323.520",
+    "155.071.633.078",
+    "391.112.000.857"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom35de2025-25a31ago25-g2.png",
+   "titular": "Ventas 2024 en COP: la Empagliflozina superó a Liraglutida, Dapagliflozina y Semaglutida",
+   "antetitulo": "BisCoM 35 de 2025 · Antidiabéticos y desabastecimiento",
+   "que_significa": "Cuatro medicamentos para la diabetes y el control de peso concentran ventas de cientos de miles de millones de pesos al año.",
+   "fuente": "Fuente: Gráficos 1, 4, 6 y 7 (ventas 2024, SISMED) · BisCoM 35 de 2025",
+   "spec": "barras | Empagliflozina :: 391.112.000.857 || Liraglutida :: 258.938.601.930 || Dapagliflozina :: 246.088.709.264 || Semaglutida :: 242.284.665.191",
+   "evidencia": [
+    "391.112.000.857",
+    "258.938.601.930",
+    "246.088.709.264",
+    "242.284.665.191"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom35de2025-25a31ago25-g3.png",
+   "titular": "La Semaglutida pasó de $6.709.059.372 en 2020 a $242.284.665.191 en 2024",
+   "antetitulo": "BisCoM 35 de 2025 · Antidiabéticos y desabastecimiento",
+   "que_significa": "El medicamento para adelgazar es de los de mayor dinamismo en ventas.",
+   "fuente": "Fuente: Gráfico 7 (A10BJ06 Semaglutida, SISMED) · BisCoM 35 de 2025",
+   "spec": "linea | 2020 :: $6.709.059.372 || 2021 :: $42.930.066.446 || 2022 :: $115.295.114.882 || 2023 :: $191.872.944.291 || 2024 :: $242.284.665.191",
+   "evidencia": [
+    "6.709.059.372",
+    "42.930.066.446",
+    "115.295.114.882",
+    "191.872.944.291",
+    "242.284.665.191",
+    "los adelgazantes Liraglutida y Semaglutida los medicamentos de mayor dinamismo en ventas"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom35de2025-25a31ago25-g4.png",
+   "titular": "Hipoglicemiantes sin insulinas: de $136.726.412.948 en 2015 a $2.016.713.088.159 en 2024",
+   "antetitulo": "BisCoM 35 de 2025 · Antidiabéticos y desabastecimiento",
+   "que_significa": "Las ventas reportadas de este grupo de medicamentos para la diabetes se multiplicaron entre 2015 y 2024.",
+   "fuente": "Fuente: Gráfico 8 (A10B Hipoglicemiantes excl. insulinas, SISMED) · BisCoM 35 de 2025",
+   "spec": "linea | 2015 :: $136.726.412.948 || 2018 :: $359.600.746.281 || 2021 :: $969.136.327.229 || 2024 :: $2.016.713.088.159",
+   "evidencia": [
+    "136.726.412.948",
+    "359.600.746.281",
+    "969.136.327.229",
+    "2.016.713.088.159"
+   ],
+   "operacion": ""
+  }
+ ]
+}

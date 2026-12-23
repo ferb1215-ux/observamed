@@ -1,0 +1,19 @@
+{
+ "id": "analisis-res1809de2026",
+ "fecha": "2026-10-23",
+ "fecha_texto": "23 de octubre de 2026",
+ "titulo": "Giro directo y presupuestos máximos: la Resolución 1809 de 2026 y su prórroga",
+ "resumen": "Análisis de la Fundación sobre el mecanismo único de reporte para el giro directo, que se aplaza seis meses: del 1 de noviembre de 2026 al 3 de mayo de 2027.",
+ "parrafos": [
+  "La Resolución 1809 del 5 de agosto de 2026 del Ministerio de Salud y Protección Social crea un mecanismo único de reporte para el giro directo y los presupuestos máximos. Unifica y deroga las resoluciones 654 de 2014, 3503 de 2015, 1587 de 2016, 4621 de 2016 y 3110 de 2018.",
+  "Un proyecto de resolución modifica su artículo 14 y aplaza la entrada en vigencia seis meses: pasa del 1 de noviembre de 2026 al 3 de mayo de 2027.",
+  "Las EPS y entidades obligadas a compensar reportarán por la plataforma PISIS (SISPRO), en archivos planos con tres tipos de registro, y cada giro deberá llevar tres códigos: el del contrato (CUCON, SIIFA), el de la factura electrónica (CUFE, DIAN) y el de validación (CUV, FEV-RIPS).",
+  "Fortalezas que señala el análisis: centraliza un marco que estaba disperso, da flujo directo de recursos a la red prestadora, la ADRES publicará el listado de entidades y giros rechazados, y se articula con la Superintendencia de Salud para la vigilancia.",
+  "Debilidades: limitaciones técnicas en la estructura de los datos, exigencias altas de interoperabilidad (PISIS, SIIFA, DIAN, FEV-RIPS), riesgo de suspensión de giros cuando falta la factura electrónica, y responsabilidad exclusiva de la aseguradora por los errores de reporte."
+ ],
+ "imagenes": ["PHOTO-2026-10-23-18-53-22.jpg"],
+ "pdf": "MSyPS_Res1809de2026AnexoTyProrroga_22oct26.pdf",
+ "pdf_titulo": "Resolución 1809 de 2026, anexo técnico y proyecto de prórroga (PDF)",
+ "enlace": "",
+ "datos": ["Informe especial", "Giro directo"]
+}

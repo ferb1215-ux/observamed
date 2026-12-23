@@ -1,0 +1,52 @@
+{
+ "id": "analisis-vih-colombia-2025",
+ "fecha": "2026-11-27",
+ "fecha_texto": "27 de noviembre de 2026",
+ "titulo": "Situación del VIH en Colombia 2025: hallazgos clínicos, brechas de atención y el imperativo del acceso a medicamentos",
+ "resumen": "Más de 200.000 personas viven con VIH en Colombia y el sistema les prolonga la vida, pero el 87,52 % de los casos nuevos se diagnostica tarde y casi uno de cada cinco pacientes abandona el tratamiento. BisCoM 48 de 2026, del 23 al 29 de noviembre.",
+ "parrafos": [
+  "Presentación de la Fundación Observamed STAR en el evento «Medicamentos: propiedad intelectual, flexibilidades y otras herramientas para promover el acceso», organizado por IFARMA y la Universidad Nacional de Colombia el 27 de noviembre de 2026. Su fuente primaria es el informe de la Cuenta de Alto Costo (CAC) sobre la situación del VIH en Colombia en 2025.",
+  "La paradoja de 2025: 203.247 personas viven con VIH, un 8,18 % más que en 2024, mientras los casos nuevos bajaron a 14.169 (−2,65 %), la mortalidad se mantuvo en 3,92 por 100.000 habitantes y la letalidad cayó a 2,73 por cada 1.000 personas con VIH. El sistema prolonga la vida, pero enfrenta un volumen de pacientes crónicos sin precedentes.",
+  "El reto es el diagnóstico tardío: el 87,52 % de los casos nuevos llega con una carga viral de 1.000 copias/ml o más, y solo el 52,75 % inicia el tratamiento antirretroviral en las primeras cuatro semanas. En la cascada de ONUSIDA (metas 95-95-95), Colombia está en 84,79 % de diagnóstico, 81,30 % de cobertura de tratamiento y 89,49 % de supresión viral.",
+  "El 18,60 % abandona el tratamiento, con más del 50 % en Guaviare (62,19 %) y Guainía (57,58 %). Solo el 22,65 % de quienes presentan falla terapéutica accede a la prueba de genotipificación. El gran logro es la prevención materno-infantil: 7 casos positivos entre 891 hijos expuestos, una transmisión del 0,78 %.",
+  "La presentación incluye las ventas de antirretrovirales en Colombia entre 2016 y 2025: 7.428.788 unidades y $434.127 millones solo en 2025, y $2,3 billones en diez años. Su conclusión: «Las flexibilidades de propiedad intelectual no son meramente debates jurídicos; son herramientas clínicas habilitadoras para cerrar las brechas de los 95-95-95 que la epidemiología nacional nos muestra hoy estancadas»."
+ ],
+ "imagenes": [
+  "lamina-01.png",
+  "lamina-02.jpg",
+  "lamina-03.png",
+  "lamina-04.png",
+  "lamina-05.png",
+  "lamina-06.jpg",
+  "lamina-07.jpg",
+  "lamina-08.png",
+  "lamina-09.png",
+  "lamina-10.png",
+  "lamina-11.png",
+  "lamina-12.png",
+  "lamina-13.png",
+  "lamina-14.png",
+  "lamina-15.png",
+  "lamina-16.png",
+  "lamina-17.png",
+  "lamina-18.jpg",
+  "lamina-19.jpg",
+  "lamina-20.jpeg",
+  "lamina-21.jpg",
+  "lamina-22.jpg"
+ ],
+ "portada": 18,
+ "portada_pie": "MedInfoGrafía · Fundación Observamed STAR. Evaluación integral del VIH en Colombia, para el evento de IFARMA y la Universidad Nacional (27 de noviembre de 2026).",
+ "pdf": "IFARMA_SituacionVIHenColombia2025_MedInfoPresent27nov26.pptx",
+ "pdf_titulo": "MedInfoPresent: la presentación completa (PowerPoint, 12,7 MB)",
+ "enlaces": [
+  [
+   "Invitación: Día Mundial del VIH/SIDA en la Defensoría del Pueblo, 1 de diciembre",
+   "invitacion-dia-mundial-vih-2026.html"
+  ]
+ ],
+ "datos": [
+  "BisCoM 48 de 2026",
+  "VIH"
+ ]
+}

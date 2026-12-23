@@ -1,0 +1,27 @@
+{
+ "id": "analisis-aseguramiento-salud-2026",
+ "fecha": "2026-11-12",
+ "fecha_texto": "12 de noviembre de 2026",
+ "titulo": "Aseguramiento en salud en Colombia: EPS, medicina prepagada y pólizas de salud, frente a frente",
+ "resumen": "Matriz comparativa de la Fundación, a propósito de la solicitud de opiniones del Dr. Iván Jaramillo: qué cubre cada modelo, quién lo vigila, cuánto cuesta y sus fortalezas y debilidades.",
+ "parrafos": [
+  "MedInfoGrafía de la Fundación Observamed STAR a propósito de la solicitud de opiniones del Dr. Iván Jaramillo.",
+  "El sistema público (EPS) es un seguro social obligatorio, regulado por la Ley 100 de 1993 y vigilado por la Superintendencia Nacional de Salud: afiliación universal, sin selección de riesgo ni preexistencias, pero con demoras sistemáticas para acceder a especialistas (remisión de 45 a 90 días).",
+  "La medicina prepagada es un contrato civil, también vigilado por la Supersalud: acceso directo a la red en 24 a 72 horas, con evaluación médica previa, carencias y topes en las coberturas. Las pólizas de salud son contratos mercantiles vigilados por la Superintendencia Financiera: coberturas elevadas y libre elección, con deducibles, copagos y renovación que depende de la aseguradora.",
+  "El documento técnico, dirigido a médicos, especialistas en salud pública y tomadores de decisiones, compara su naturaleza jurídica, coberturas, acceso y costos."
+ ],
+ "imagenes": [
+  "AseguramientoEnSaludcoEPSvsPPvsHC_MedInfoGraf12nov26.jpg"
+ ],
+ "original": "https://www.observamed.org/PLUS/Educacion_Activa/AseguramientoSaludCo/AseguramientoEnSaludcoEPSvsPPvsHC_MedInfoGraf12nov26.jpg",
+ "portada_pie": "MedInfoGrafía · Fundación Observamed STAR. Toque la imagen para verla en tamaño original.",
+ "pdf": "AseguramientoEnSaludcoEPSvsPPvsHC_MedInfoPress12nov26.pdf",
+ "pdf_titulo": "MedInfoPresent: el documento técnico completo (PDF)",
+ "enlace": "https://www.observamed.org/PLUS/Educacion_Activa/AseguramientoSaludCo/AsegSaludcoEPSvsPPvsHC_MedInfoWeb12nov26.html",
+ "enlace_titulo": "MedInfoWeb: Observatorio técnico-jurídico del aseguramiento en observamed.org",
+ "laminas_pdf": true,
+ "datos": [
+  "Aseguramiento",
+  "Sistema de salud"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "edicion": "BisCoM22de2025_26may01jun25",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom22de2025-26may01jun25-g1.png",
+   "titular": "El mercado farmacéutico pasó de 11 Billones en 2015 a 27,3 Billones en 2024",
+   "antetitulo": "BisCoM 22 de 2025 · Ventas de medicamentos en SISMED",
+   "que_significa": "Lo que los laboratorios reportan vender, en pesos corrientes, pasó de 11 a 27,3 billones en esa década.",
+   "fuente": "Fuente: Gráfico N°1, ventas de unidades y valores reportadas a SISMED (2015 a 2024) · BisCoM 22 de 2025",
+   "spec": "contra | Valores 2015 :: 11 Billones :: Valores 2024 :: 27,3 Billones :: más del doble",
+   "evidencia": [
+    "orrientes, el incremento fue constante desde 11 Billones en 2015 hasta 15 Billones en 2020 y",
+    "raron un incremento superior al 50% frente a 2015 y luego se estabilizaron cerca del millón de",
+    "dicamentos a SISMED de trimestres 1° a 4° de 2024 ¿se evidencia la crisis?\",   \"intro\": \"Según",
+    "es en 2020 y creció dramáticamente hasta los 27,3 Billones de 2024. El crecimiento \\\"sincrónic"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom22de2025-26may01jun25-g2.png",
+   "titular": "Las unidades vendidas cayeron de 2.587.443.047 en 2022 a 1.116.689.566 en 2024",
+   "antetitulo": "BisCoM 22 de 2025 · Ventas de medicamentos en SISMED",
+   "que_significa": "Se vendieron menos medicamentos pero se pagó mucho más; el doctor lo atribuye a mayores precios y a más ventas de medicamentos de alto costo.",
+   "fuente": "Fuente: Gráfico N°1, ventas de unidades y valores reportadas a SISMED (2015 a 2024) · BisCoM 22 de 2025",
+   "spec": "contra | Unidades 2022 :: 2.587.443.047 :: Unidades 2024 :: 1.116.689.566 :: menos unidades",
+   "evidencia": [
+    "3\", \"23.530.339.083.240\"],         [\"2024\", \"1.116.689.566\", \"27.311.097.657.987\"],         [\"Total10A\"",
+    "tmética: en 2022 los laboratorios reportaron 2.587.443.047 unidades y en 2023 solo 1.068.588.623, menos",
+    "estión Santos/Gaviria. Entre los años 2019 y 2022 durante la gestión Duque/Ruiz, crecieron sig",
+    "dicamentos a SISMED de trimestres 1° a 4° de 2024 ¿se evidencia la crisis?\",   \"intro\": \"Según"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom22de2025-26may01jun25-g3.png",
+   "titular": "Keytruda, el medicamento más vendido del país, llegó a $749.651.108.000 en 2024",
+   "antetitulo": "BisCoM 22 de 2025 · Ventas de medicamentos en SISMED",
+   "que_significa": "Un solo medicamento oncológico (pembrolizumab) multiplicó por más de cinco sus ventas anuales entre 2020 y 2024, aunque en 2023 bajaron.",
+   "fuente": "Fuente: Gráfico 4, ventas de Pembrolizumab (Keytruda 100 mg) a SISMED, 2020 a 2024 · BisCoM 22 de 2025",
+   "spec": "barras | 2020 :: $144.545 millones || 2021 :: $203.307 millones || 2022 :: $343.095 millones || 2023 :: $282.521 millones || 2024 :: $749.651 millones",
+   "evidencia": [
+    "8.483.459.303\"],         [\"2020\", \"13.287\", \"144.545.338.355\"],         [\"2021\", \"18.738\", \"203.3",
+    "sde 11 Billones en 2015 hasta 15 Billones en 2020 y creció dramáticamente hasta los 27,3 Billo",
+    "5.361.224\", \"15.597.362.022.447\"],         [\"2021\", \"1.594.464.669\", \"19.118.609.429.016\"],   ",
+    "estión Santos/Gaviria. Entre los años 2019 y 2022 durante la gestión Duque/Ruiz, crecieron sig",
+    "bricantes e importadores de medicamentos, en 2023 y 2024 existió una drástica reducción de ven",
+    "dicamentos a SISMED de trimestres 1° a 4° de 2024 ¿se evidencia la crisis?\",   \"intro\": \"Según",
+    "4.545.338.355\"],         [\"2021\", \"18.738\", \"203.307.300.000\"],         [\"2022\", \"31.293\", \"343.0",
+    "yó en la misma proporción: pasó de 343.095 a 282.521 millones, apenas un 18% menos, mientras las ",
+    " 15.515 millones en 2017 a 31.293 unidades y 343.095 millones en 2022— y entonces se rompe: 2023 ",
+    "2.521.905.440\"],         [\"2024\", \"32.713\", \"749.651.108.000\"],         [\"Total10A\", \"122.186\", \"",
+    "2.521.905.440\"],         [\"2024\", \"32.713\", \"749.651.108.000\"],         [\"Total10A\", \"122.186\", \"1.873.80"
+   ],
+   "operacion": "valores expresados en millones truncando los 6 últimos dígitos (misma convención del doctor, ej. 2.302.429.792.266 = $2.302.429 millones); quintuplicado: 749.651.108.000 / 144.545.338.355 = 5,19 (verificado con python); se evitó poner la cifra en el gráfico"
+  }
+ ]
+}

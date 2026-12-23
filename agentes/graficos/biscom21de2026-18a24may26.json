@@ -1,0 +1,61 @@
+{
+ "edicion": "BisCoM21de2026_18a24may26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom21de2026-18a24may26-g1.png",
+   "titular": "7 de cada 10 medicamentos consumidos en Colombia son importados",
+   "antetitulo": "BisCoM 21 de 2026 · Soberanía farmacéutica",
+   "que_significa": "El país depende del exterior para la mayoría de sus medicamentos; la Ley 2386 y el CONPES 4170 buscan reducir esa dependencia.",
+   "fuente": "Fuente: Diagnóstico del CONPES 4170 de 2025 · BisCoM 21 de 2026",
+   "spec": "cifra | 7 de cada 10 :: medicamentos consumidos en Colombia son importados",
+   "evidencia": [
+    "nta ambos documentos es demoledor: 7 de cada 10 medicamentos consumidos en Colombia son impo",
+    "itulo_edicion\": \"Ley 2386 de 2024 y CONPES 4170 de 2025 sobre Soberanía Farmacéutica en Col"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom21de2026-18a24may26-g2.png",
+   "titular": "Colombia importó EUR 3.448 millones en medicamentos y exportó solo EUR 415 millones",
+   "antetitulo": "BisCoM 21 de 2026 · Soberanía farmacéutica",
+   "que_significa": "Por cada euro que el país vende al exterior en productos farmacéuticos, compra ocho; la balanza comercial del sector es muy desfavorable.",
+   "fuente": "Fuente: Diapositiva 3 del CONPES 4170 (déficit comercial, 2023) · BisCoM 21 de 2026",
+   "spec": "contra | Importaciones 2023 :: EUR 3.448 millones :: Exportaciones 2023 :: EUR 415 millones :: 8 veces más",
+   "evidencia": [
+    "UR 3.448 millones contra EUR 415 millones en 2023), de 6.090 registros sanitarios de fabricaci",
+    "s importa 8 veces más de lo que exporta (EUR 3.448 millones contra EUR 415 millones en 2023), d",
+    "o que exporta (EUR 3.448 millones contra EUR 415 millones en 2023), de 6.090 registros sanita",
+    "{   \"edicion\": \"BisCoM21de2026_18a24may26\",   \"titulo_edicion\": \"Ley 2386 de 2"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom21de2026-18a24may26-g3.png",
+   "titular": "Colombia invierte 0,31% del PIB en I+D, frente a 0,56% de América Latina y 2,7% de la OCDE",
+   "antetitulo": "BisCoM 21 de 2026 · Soberanía farmacéutica",
+   "que_significa": "La inversión en investigación y desarrollo es una fracción de la de otras regiones, lo que limita producir medicamentos propios.",
+   "fuente": "Fuente: Diapositiva 3 del CONPES 4170 (inversión en I+D, 2023) · BisCoM 21 de 2026",
+   "spec": "barras | OCDE :: 2,7% || América Latina :: 0,56% || Colombia :: 0,31%",
+   "evidencia": [
+    " Estado (0,2%), y la inversión en I+D es del 0,31% del PIB frente a 0,56% de América Latina y ",
+    "versión en I+D es del 0,31% del PIB frente a 0,56% de América Latina y 2,7% de la OCDE. El tem",
+    "% del PIB frente a 0,56% de América Latina y 2,7% de la OCDE. El temario de la edición es: 1."
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom21de2026-18a24may26-g4.png",
+   "titular": "Solo 12 de 6.090 registros sanitarios de fabricación pertenecen al Estado",
+   "antetitulo": "BisCoM 21 de 2026 · Soberanía farmacéutica",
+   "que_significa": "El Estado casi no produce medicamentos: la fabricación está en manos privadas, y el CONPES propone invertir 1,37 billones entre 2026 y 2035.",
+   "fuente": "Fuente: Diapositiva 3 del CONPES 4170 (déficit productivo) · BisCoM 21 de 2026",
+   "spec": "cifra | 12 de 6.090 :: registros sanitarios de fabricación pertenecen al Estado (0,2%)",
+   "evidencia": [
+    "de fabricación solo 12 pertenecen al Estado (0,2%), y la inversión en I+D es del 0,31% del PI",
+    "090 registros sanitarios de fabricación solo 12 pertenecen al Estado (0,2%), y la inversión ",
+    "illones contra EUR 415 millones en 2023), de 6.090 registros sanitarios de fabricación solo 12 "
+   ],
+   "operacion": ""
+  }
+ ]
+}

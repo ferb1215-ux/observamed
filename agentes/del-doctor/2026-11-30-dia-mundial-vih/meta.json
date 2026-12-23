@@ -1,0 +1,33 @@
+{
+ "id": "invitacion-dia-mundial-vih-2026",
+ "fecha": "2026-11-30",
+ "fecha_texto": "30 de noviembre de 2026",
+ "titulo": "Invitación: Día Mundial del VIH/SIDA. Acceso, derecho y soberanía",
+ "resumen": "Acto simbólico conmemorativo en la Defensoría del Pueblo: martes 1 de diciembre de 2026, 2:45 p. m., Auditorio Alfredo Molano, Calle 55 # 10-32, Bogotá.",
+ "parrafos": [
+  "La Defensoría del Pueblo invita al acto simbólico conmemorativo del Día Mundial del VIH/SIDA, bajo el lema «Acceso, derecho y soberanía».",
+  "Cuándo: martes 1 de diciembre de 2026, a las 2:45 p. m. Dónde: Auditorio Alfredo Molano, Sede Nacional de la Defensoría del Pueblo, Calle 55 # 10-32, Bogotá.",
+  "Como contexto, la Defensoría propone la Estrategia 4x4 por la Soberanía Sanitaria. Reconoce cuatro problemas que explican buena parte de las barreras de acceso a medicamentos: la inequidad en el acceso, la financiación inequitativa, el uso inapropiado e ineficiente de los medicamentos y las distorsiones del sistema por falta de gobernanza y opacidad en el flujo de los recursos.",
+  "Y plantea cuatro recomendaciones: redes territoriales de dispensación basadas en atención primaria, transparencia y trazabilidad de los recursos y del uso de medicamentos, nuevos modelos de gestión y financiación (listas regionales, producción local de genéricos, techos de precios y compras agregadas) y una gobernanza colectiva del sector.",
+  "Desde Observamed STAR nos unimos a la invitación. Nuestra presentación sobre la situación del VIH en Colombia en 2025 muestra por qué el acceso a los medicamentos es hoy el centro del debate."
+ ],
+ "imagenes": [
+  "dia-mundial-vih-defensoria.jpg",
+  "estrategia-4x4-soberania-sanitaria.jpg"
+ ],
+ "portada_pie": "Día Mundial del VIH/SIDA · Defensoría del Pueblo. Abajo, la MedInfoGrafía de la Estrategia 4x4 por la Soberanía Sanitaria.",
+ "pdf": "Defensoria_PactoSoberaniaSanitaria_Estrategia4x4_ResumenEjecutivo.pdf",
+ "pdf_titulo": "Pacto por la soberanía sanitaria: resumen ejecutivo de la Estrategia 4x4 (Defensoría del Pueblo, PDF)",
+ "enlaces": [
+  [
+   "Situación del VIH en Colombia 2025: la presentación de la Fundación",
+   "analisis-vih-colombia-2025.html"
+  ]
+ ],
+ "seccion": "Invitación",
+ "etiqueta": "Invitación · Defensoría del Pueblo",
+ "datos": [
+  "Defensoría del Pueblo",
+  "1 de diciembre"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "edicion": "BisCoM24de2026_08a14jun26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom24de2026-08a14jun26-g1.png",
+   "titular": "Circular 021: 3 meses de prueba y empalme de todo 2026 con plazo al 31 de diciembre",
+   "antetitulo": "BisCoM 24 de 2026 · Circular 021 de 2026 sobre SISMED",
+   "que_significa": "La nueva norma no entra de golpe: primero hay una etapa de pruebas y luego los reportantes deben re-enviar los datos de 2026 con el nuevo formato.",
+   "fuente": "Fuente: Diapositivas 1 y 13, Circular 000021 de 2026 · BisCoM 24 de 2026",
+   "spec": "linea | 09 JUN 2026 :: Se expide la Circular 000021 || 3 meses :: Periodo de prueba; el reporte oficial sigue con la regla antigua || 31 de diciembre de 2026 :: Vence el empalme: re-transmitir todos los meses de 2026",
+   "evidencia": [
+    "ndamento Normativo y Autoría\", \"Circular No. 000021 de 2026\", \"Emitida por la Comisión Nacional ",
+    "-2026) | Actualizado el 14jun26. La Circular 021 de 09jun26, expedida por la Comisión Naciona",
+    "| Actualizado el 14jun26. La Circular 021 de 09jun26, expedida por la Comisión Nacional de P",
+    "{   \"edicion\": \"BisCoM24de2026_08a14jun26\",   \"titulo_edicion\": \"Circular 2",
+    "derogan las Circulares 06 de 2018 y 17 de 2023 y se dictan otras disposiciones\\\"\",   \"serie",
+    "adístico de todos los meses de 2026 vence el 31 de diciembre de 2026; y el incumplimiento ac"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom24de2026-08a14jun26-g2.png",
+   "titular": "Fabricantes e importadores reportan cada mes; distribuidores e IPS, cada trimestre",
+   "antetitulo": "BisCoM 24 de 2026 · Circular 021 de 2026 sobre SISMED",
+   "que_significa": "Rol 1 (productores e importadores) reporta mensual y Rol 2 (otros actores de la cadena) reporta trimestral, ambos a mes vencido.",
+   "fuente": "Fuente: Infografía, Periodicidad y plazos de reporte, Circular 021 de 2026 · BisCoM 24 de 2026",
+   "spec": "contra | Rol 1 :: Mensual :: Rol 2 :: Trimestral :: dos ritmos",
+   "evidencia": [
+    "{   \"edicion\": \"BisCoM24de2026_08a14jun26\",   \"titulo_edicion\": \"Circular 21 de ",
+    "{   \"edicion\": \"BisCoM24de2026_08a14jun26\",   \"titulo_edicion\": \"Cir"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom24de2026-08a14jun26-g3.png",
+   "titular": "Los reportantes deberán custodiar los soportes durante 3 años para auditorías",
+   "antetitulo": "BisCoM 24 de 2026 · Circular 021 de 2026 sobre SISMED",
+   "que_significa": "Cada dato enviado a SISMED debe poder comprobarse con su factura electrónica y sus documentos de respaldo.",
+   "fuente": "Fuente: Diapositiva 10, Trazabilidad financiera e integración DIAN, Circular 021 de 2026 · BisCoM 24 de 2026",
+   "spec": "cifra | 3 años :: de custodia obligatoria de los soportes de cada reporte, para auditorías técnicas",
+   "evidencia": [
+    "derogan las Circulares 06 de 2018 y 17 de 2023 y se dictan otras disposiciones\\\"\",   \"serie"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom24de2026-08a14jun26-g4.png",
+   "titular": "Una sola Circular reemplaza a las Circulares 06 de 2018 y 17 de 2023",
+   "antetitulo": "BisCoM 24 de 2026 · Circular 021 de 2026 sobre SISMED",
+   "que_significa": "La Circular 021 unifica en un solo texto las reglas del reporte de precios de medicamentos.",
+   "fuente": "Fuente: Diapositiva 02, Ficha técnica del mandato regulatorio, Circular 021 de 2026 · BisCoM 24 de 2026",
+   "spec": "cifra | 2 circulares :: derogadas: la 06 de 2018 y la 17 de 2023, reemplazadas por un solo texto",
+   "evidencia": [
+    "camentos (SISMED), se derogan las Circulares 06 de 2018 y 17 de 2023 y se dictan otras dispo",
+    "MED), se derogan las Circulares 06 de 2018 y 17 de 2023 y se dictan otras disposiciones\\\"\", ",
+    "{   \"edicion\": \"BisCoM24de2026_08a14jun26\",   \"titulo_edicion\": \"Cir",
+    "os (SISMED), se derogan las Circulares 06 de 2018 y 17 de 2023 y se dictan otras disposiciones",
+    "se derogan las Circulares 06 de 2018 y 17 de 2023 y se dictan otras disposiciones\\\"\",   \"serie"
+   ],
+   "operacion": ""
+  }
+ ]
+}

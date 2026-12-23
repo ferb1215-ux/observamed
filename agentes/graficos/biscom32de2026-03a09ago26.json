@@ -1,0 +1,45 @@
+{
+ "edicion": "BisCoM32de2026_03a09ago26",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom32de2026-03a09ago26-g1.png",
+   "titular": "La Circular 22 reduce en promedio 7,43% los precios máximos de medicamentos",
+   "antetitulo": "BisCoM 32 de 2026 · Circular 22/2026: precios máximos",
+   "que_significa": "Los techos de precio de los medicamentos regulados bajan en promedio, según la Circular.",
+   "fuente": "Fuente: Introducción de la edición (Circular 022 de 2026, CNPMyDM)",
+   "spec": "cifra | 7,43% :: reducción promedio de los precios máximos de venta de los medicamentos regulados en Colombia",
+   "evidencia": [
+    "reduce en promedio 7,43% los precios máximos de venta PMV de medicamentos regulados en Colombia"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom32de2026-03a09ago26-g2.png",
+   "titular": "Circular 22: 528 mercados actualizados, 33 nuevos y 22 modificados",
+   "antetitulo": "BisCoM 32 de 2026 · Circular 22/2026: precios máximos",
+   "que_significa": "La mayoría de los mercados solo se actualiza; unos pocos entran o cambian de reglas.",
+   "fuente": "Fuente: El Tablero de Impacto Regulatorio · BisCoM 32 de 2026",
+   "spec": "barras | Actualizados (Art. 3) :: 528 || Nuevos (Art. 1) :: 33 || Modificados (Art. 2) :: 22",
+   "evidencia": [
+    "Mercados Relevantes Actualizados (Art. 3) | 528",
+    "Nuevos Mercados Relevantes Incorporados (Art. 1) | 33",
+    "Mercados Relevantes Modificados (Art. 2) | 22"
+   ],
+   "operacion": ""
+  },
+  {
+   "archivo": "img/graf/biscom32de2026-03a09ago26-g3.png",
+   "titular": "Los nuevos precios máximos rigen plenamente desde el 19 de agosto de 2026",
+   "antetitulo": "BisCoM 32 de 2026 · Circular 22/2026: precios máximos",
+   "que_significa": "Durante dos meses siguen vigentes los precios anteriores y luego rigen los nuevos.",
+   "fuente": "Fuente: Cronograma de Transición y Régimen Sancionatorio · BisCoM 32 de 2026",
+   "spec": "linea | 19 de Junio de 2026 :: Publicación oficial de la Circular 000022 || 19 de Junio de 2026 – 19 de Agosto de 2026 :: Transición de 2 meses con precios de la Circular 19 de 2024 || 19 de Agosto de 2026 :: Entrada en vigencia plena (proyectado)",
+   "evidencia": [
+    "19 de Junio de 2026",
+    "Ventana de adaptación de 2 meses. Los precios de la Circular 19 de 2024 mantienen su vigencia.",
+    "19 de Agosto de 2026 (Proyectado)"
+   ],
+   "operacion": ""
+  }
+ ]
+}

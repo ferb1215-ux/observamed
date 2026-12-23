@@ -1,0 +1,43 @@
+{
+ "edicion": "BisCoM24de2023_12a18jun23",
+ "graficos": [
+  {
+   "archivo": "img/graf/biscom24de2023-12a18jun23-g1.png",
+   "titular": "En el 2T22, las secundarias de dolutegravir y combinaciones superan a las primarias",
+   "antetitulo": "BisCoM 24 de 2023 · Calidad de datos SISMED",
+   "que_significa": "En un mismo trimestre, las ventas intermedias figuran muy por encima de las del laboratorio, lo que indica datos sin validar.",
+   "fuente": "Dolutegravir y Combinaciones, Transacciones Primarias vs Secundarias vs Finales · BisCoM 24 de 2023",
+   "spec": "barras | 2T22 Primarias :: 38.118.059.209 || 2T22 Secundarias :: 765.752.615.092",
+   "evidencia": [
+    "Fila 2T22 (tabla 'DOLUTEGRAVIR y Combinaciones - Transacciones Primarias vs Secundarias vs Finales'): Valores Primarias 38.118.059.209",
+    "Fila 2T22 (misma tabla): Valores Secundarias 765.752.615.092",
+    "Nota de la tabla: 'Resaltados en la imagen: 2T22 (Primarias 529.021 / 38.118.059.209; Secundarias 1.593.278 / 765.752.615.092...'"
+   ]
+  },
+  {
+   "archivo": "img/graf/biscom24de2023-12a18jun23-g2.png",
+   "titular": "El gasto en 4 anticuerpos monoclonales (3.158.924.112.278) supera al del dolutegravir",
+   "antetitulo": "BisCoM 24 de 2023 · Comparación de gasto",
+   "que_significa": "Se comparan ventas acumuladas en pesos; los períodos de cada medicamento figuran en la etiqueta.",
+   "fuente": "Ventas Unidades y Valores Total Colombia 2013a2022 · BisCoM 24 de 2023",
+   "spec": "barras | Dolutegravir (10 años) :: 287.012.539.590 || Pertuzumab (9 años) :: 470.825.087.600 || 4 anticuerpos (10 años) :: 3.158.924.112.278",
+   "evidencia": [
+    "Tabla 'DOLUTEGRAVIR y Combinaciones - Ventas Unidades y Valores Total Colombia 2013a2022', fila Total10A: 1.209.181 | 287.012.539.590",
+    "Tabla 'PERTUZUMAB - Ventas Unidades y Valores Total Colombia 2013a2022', fila Total9A: 65.982 | 470.825.087.600",
+    "Tabla 'TOP 4 MABs - Ventas Unidades y Valores Total Colombia 2013a2022', fila Total10A: 1.844.365 | 3.158.924.112.278"
+   ]
+  },
+  {
+   "archivo": "img/graf/biscom24de2023-12a18jun23-g3.png",
+   "titular": "El máximo regulado de TIVICAY (1.457.536) supera lo reportado (377.584) y el de farmacia",
+   "antetitulo": "BisCoM 24 de 2023 · Precios regulados",
+   "que_significa": "El tope oficial de precio queda por encima de lo que se reporta y de lo que cuesta en farmacia.",
+   "fuente": "TIVICAY 50 mg, Pr. REP. ENC. y REG., 1T2023y2P2023 · BisCoM 24 de 2023",
+   "spec": "barras | Reportado por GSK :: 377.584 || Precio en farmacia :: 873.546 || Máximo regulado :: 1.457.536",
+   "evidencia": [
+    "Tabla 'TIVICAY 50 mg (CUM 20071938-01) - Pr. REP. ENC. y REG.', fila 1T2023y2P2023: PPPS TPlyC 377.584; PPEFaPCRS 873.546; PMVuc 1.457.536",
+    "Campo demuestra: 'lo que GSK dice que vende (unos 377.000 a 398.000 pesos por caja), lo que cuesta en farmacia (474.600 a 873.546) y el precio máximo regulado (1.457.536...'"
+   ]
+  }
+ ]
+}
