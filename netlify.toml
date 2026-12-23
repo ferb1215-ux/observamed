@@ -3,3 +3,5 @@
 [build]
   publish = "prototipo"
   command = ""
+  # Never build on Netlify: the live site is uploaded by FTP to med-informatica.net/BisCoM.
+  ignore = "exit 0"
