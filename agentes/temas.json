@@ -2,6 +2,58 @@
  "_nota": "Temas de un solo asunto que manda el equipo del Dr. Andia, ya revisados por ellos. El primero sale como 'Tema de la semana' en la portada. Los textos se copian tal cual de su material; no se redactan con IA. Regenerar: python3 portada/hacer-portada.py",
  "temas": [
   {
+   "id": "barreras-acceso-salud-2026",
+   "visible": true,
+   "fecha": "28 de diciembre de 2026",
+   "antetitulo": "BisCoM 53 de 2026 · 28 de diciembre al 3 de enero · Pronunciamiento de la Defensoría del Pueblo",
+   "titulo": "Barreras de acceso a la salud y medicamentos en Colombia: el diagnóstico de la Defensoría del Pueblo",
+   "resumen": "La Defensoría del Pueblo verificó el derecho a la salud en puntos de dispensación de todo el país: el 78 % de los pacientes enfrentó dificultades de acceso en 2026, frente al 90 % en 2025, y las quejas de pacientes de alto costo en la Nueva EPS pasaron de 195 a más de 1.000. La Fundación Observamed STAR sintetiza el pronunciamiento: la crisis castiga a la periferia, la salud mental es prioridad nacional y la Defensoría propone una estrategia de tres peldaños hacia la soberanía sanitaria.",
+   "cifras": [
+    [
+     "78 %",
+     "De los pacientes encuestados enfrentó dificultades de acceso en 2026 (90 % en 2025)"
+    ],
+    [
+     "2.800",
+     "Usuarios encuestados en puntos de dispensación"
+    ],
+    [
+     ">1.000",
+     "Quejas de pacientes de alto costo en la Nueva EPS del 20 de noviembre al 15 de diciembre (195 en 2025)"
+    ],
+    [
+     "2 millones",
+     "De jóvenes en hogares bajo la línea de vulnerabilidad económica (DANE)"
+    ]
+   ],
+   "enlace": "",
+   "pagina": "boletines/analisis-barreras-acceso-salud-2026.html",
+   "enlace_texto": "Leer el tema completo",
+   "boton2": [
+    "Presentación (PDF)",
+    "docs/DDSyPS_BarrerasAccesoSalud_MedInfoPres28dic26.pdf"
+   ],
+   "medinfografia": {
+    "imagen": "img/medinfografias/barreras-acceso-salud-2026.jpg",
+    "titulo": "MedInfoGrafía: barreras de acceso a la salud y medicamentos en Colombia",
+    "credito": "MedInfoGrafía de la Fundación Observamed STAR sobre el pronunciamiento de la Defensoría del Pueblo (diciembre de 2026). Resumen elaborado con apoyo de IA, que debe validarse con el documento original"
+   },
+   "referencias": [
+    [
+     "Defensoría del Pueblo de Colombia, Delegada para los Derechos a la Salud y la Protección Social (DDSyPS). (2026). Pronunciamiento sobre barreras de acceso a la salud y medicamentos.",
+     ""
+    ],
+    [
+     "Fundación Observamed STAR. (28 de diciembre de 2026). Barreras de acceso a la salud y medicamentos en Colombia: síntesis analítica del pronunciamiento de la Defensoría del Pueblo [MedInfoWeb].",
+     "https://www.observamed.org/PLUS/Transparencia_Activa/ASPEEC/DefensoriaDelegadaSyPS/DDSyPS_BarrerasAccesoSalud_MedInfoWeb28dic26.html"
+    ],
+    [
+     "Fundación Observamed STAR. (28 de diciembre de 2026). Barreras de acceso a la salud y medicamentos: un diagnóstico institucional [presentación].",
+     "docs/DDSyPS_BarrerasAccesoSalud_MedInfoPres28dic26.pdf"
+    ]
+   ]
+  },
+  {
    "id": "medinfocomic-cancer-cuello-uterino",
    "visible": true,
    "fecha": "13 de diciembre de 2026",

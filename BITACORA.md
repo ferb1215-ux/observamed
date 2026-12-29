@@ -10,3 +10,4 @@ Una línea por cada cambio, la más nueva al final:
 - 2026-12-23 14:10 · Mac (Claude Code) · repo reorganizado: prototipo/, portada/, agentes/, bin/, README, netlify.toml (ignore = "exit 0") · zip enviado: no aplica
 - 2026-12-29 11:28 · Mac (Claude Code) · docs: shared log (BITACORA.md) and instructions for Claude Duet (CLAUDE.md)
 - 2026-12-29 11:35 · Mac (Claude Code) · feat: topic of the week BisCoM 53, Defensoría access barriers (zip sent to the group: yes)
+- 2026-12-29 11:35 · Mac (Claude Code) · fix: topic and editions data for BisCoM 53 (zip sent to the group: yes, same delivery)

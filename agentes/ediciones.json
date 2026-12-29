@@ -699,6 +699,20 @@
         "BisCoM 51 de 2026",
         "MedInfoComic"
       ]
+    },
+    {
+      "id": "analisis-barreras-acceso-salud-2026",
+      "tipo": "especial",
+      "etiqueta": "Análisis de la Fundación · Informe especial",
+      "fecha": "28 de diciembre de 2026",
+      "orden": "2026-12-28",
+      "titulo": "Barreras de acceso a la salud y medicamentos en Colombia: el diagnóstico de la Defensoría del Pueblo",
+      "resumen": "Síntesis de la Fundación Observamed STAR del pronunciamiento de la Defensoría del Pueblo (Delegada para los Derechos a la Salud y la Protección Social, DDSyPS) sobre las barreras de acceso a la salud, con énfasis en medicamentos: el 78 % de los usuarios encuestados en 2026 enfrentó dificultades de acceso (90 % en 2025) y las quejas de pacientes de alto costo en la Nueva EPS pasaron de 195 a más de 1.000. BisCoM 53 de 2026, del 28 de diciembre de 2026 al 3 de enero de 2027.",
+      "url": "analisis-barreras-acceso-salud-2026.html",
+      "datos": [
+        "BisCoM 53 de 2026",
+        "Defensoría del Pueblo"
+      ]
     }
   ]
 }
