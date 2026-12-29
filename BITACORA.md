@@ -9,3 +9,4 @@ Una línea por cada cambio, la más nueva al final:
 - 2026-12-23 11:12 · Mac (Claude Code) · banner → www.observamed.com (no Arteria) + revista PDF del BisCoM 51 · zip y PDF enviados: sí
 - 2026-12-23 14:10 · Mac (Claude Code) · repo reorganizado: prototipo/, portada/, agentes/, bin/, README, netlify.toml (ignore = "exit 0") · zip enviado: no aplica
 - 2026-12-29 11:28 · Mac (Claude Code) · docs: shared log (BITACORA.md) and instructions for Claude Duet (CLAUDE.md)
+- 2026-12-29 11:35 · Mac (Claude Code) · feat: topic of the week BisCoM 53, Defensoría access barriers (zip sent to the group: yes)
